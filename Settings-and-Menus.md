@@ -28,6 +28,8 @@
 
 | Item | What it does |
 |---|---|
+| **Manual** | This manual, in the web browser |
+| **Manual as PDF** | The same manual as one PDF, for printing or reading offline |
 | **Check for updates now...** | Look for a newer GAMGUI |
 | **Check for updates at startup** | Turn the startup check off or on |
 | **Check for new GAM versions (once a day)** | Turn the daily check for a newer GAM off or on |

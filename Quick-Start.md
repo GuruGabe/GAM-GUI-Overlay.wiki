@@ -5,8 +5,8 @@ one-time authorization of GAM.
 
 1. Open the [latest release](https://github.com/GuruGabe/GAM-GUI-Overlay/releases/latest).
 2. Under **Assets**, download the file for your computer:
-   - Windows: `GAMGUI-3.16-Setup.exe`
-   - macOS: `GAMGUI-3.16.dmg`
+   - Windows: `GAMGUI-3.17-Setup.exe`
+   - macOS: `GAMGUI-3.17.dmg`
    - Linux: the `.deb` or `.rpm` file
 3. Run it, then start GAMGUI from the Start menu, Applications or your application menu.
 

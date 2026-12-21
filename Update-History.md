@@ -1,5 +1,13 @@
 What changed in each version of GAMGUI, newest first. In the program: **Help > What's new**.
 
+## 3.17 - 12-21-2026
+
+**HELP &gt; MANUAL.**
+
+- The Help menu starts with Manual and Manual as PDF (Gabe). Manual opens the instruction manual (the program's GitHub wiki) in the web browser; Manual as PDF opens the same text as one PDF, for printing or reading offline. When no browser can be started, the address is shown instead.
+- The browser version has a Manual link at the top.
+- Test: tests/test\_v317\_help\_manual.py.
+
 ## 3.16 - 12-21-2026
 
 **DOWNLOAD AN OLDER VERSION OF A DRIVE FILE.**

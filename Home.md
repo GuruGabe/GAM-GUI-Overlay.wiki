@@ -3,7 +3,7 @@ command line tool that Google Workspace administrators use to manage accounts, G
 Chromebooks, Classroom and more. You pick a task, fill in a few boxes and click **Run**. GAMGUI
 writes the GAM command, shows it to you, runs it and displays the result.
 
-This manual describes **GAMGUI 3.16**: 899 tasks in 41 sections.
+This manual describes **GAMGUI 3.17**: 899 tasks in 41 sections.
 
 **[Download this manual as a PDF](https://github.com/GuruGabe/GAM-GUI-Overlay/wiki/GAMGUI-Manual.pdf)** - **[Download GAMGUI](https://github.com/GuruGabe/GAM-GUI-Overlay/releases/latest)**
 

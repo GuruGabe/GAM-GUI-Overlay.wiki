@@ -42,6 +42,7 @@ ssh -L 8080:127.0.0.1:8080 server
   to paste into a terminal there.
 - **Times are in your browser's time zone,** not the server's.
 - The page follows your computer's light or dark setting.
+- The **Manual** link at the top right opens this manual (the desktop program has **Help > Manual**).
 
 ## Security
 
