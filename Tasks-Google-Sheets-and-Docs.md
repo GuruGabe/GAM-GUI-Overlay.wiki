@@ -48,7 +48,7 @@ gam user <User with access to the Sheet> print sheet <Spreadsheet file ID> [todr
 
 ### Append rows to a Sheet from a JSON file
 
-Adds rows after the existing data in a Sheet, read from a JSON file shaped like {"range": "Sheet1!A1", "values": \[\["a","b"\],\["c","d"\]\]}
+Adds rows after the existing data in a Sheet, read from a JSON file shaped like `{"range": "Sheet1!A1", "values": [["a","b"],["c","d"]]}`
 
 Makes a change - Can *Run for each CSV row*.
 
@@ -64,7 +64,7 @@ gam user <User with access to the Sheet> append sheetrange <Spreadsheet file ID>
 
 ### Write values into a Sheet range from a JSON file (DESTRUCTIVE)
 
-Overwrites a range of a Sheet with values from a JSON file shaped like {"range": "Sheet1!A1:B2", "values": \[\["a","b"\],\["c","d"\]\]} Undo: open the Sheet's version history (File &gt; Version history).
+Overwrites a range of a Sheet with values from a JSON file shaped like `{"range": "Sheet1!A1:B2", "values": [["a","b"],["c","d"]]}` Undo: open the Sheet's version history (File &gt; Version history).
 
 **Asks "Are you sure?" first** - Can *Run for each CSV row*.
 

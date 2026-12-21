@@ -1,4 +1,4 @@
-The pages in this part describe every task in GAMGUI 3.15: 899 tasks in 41
+The pages in this part describe every task in GAMGUI 3.16: 899 tasks in 41
 sections. They are made from the program itself, so they match the version you are reading about.
 
 ## How to read a task

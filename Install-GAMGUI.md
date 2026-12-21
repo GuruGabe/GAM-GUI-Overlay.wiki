@@ -3,10 +3,10 @@ other software is needed for any of them.
 
 | System | Installer | Portable copy (nothing is installed) |
 |---|---|---|
-| Windows | `GAMGUI-3.15-Setup.exe` (recommended) | `GAMGUI-3.15-Windows.zip` |
-| macOS | `GAMGUI-3.15.dmg` | `GAMGUI-3.15-macOS.zip` |
-| Linux, Debian / Ubuntu | `gamgui_3.15_amd64.deb` | `GAMGUI-3.15-Linux.tar.gz` |
-| Linux, Fedora / RHEL | `gamgui-3.15-1.x86_64.rpm` | `GAMGUI-3.15-Linux.tar.gz` |
+| Windows | `GAMGUI-3.16-Setup.exe` (recommended) | `GAMGUI-3.16-Windows.zip` |
+| macOS | `GAMGUI-3.16.dmg` | `GAMGUI-3.16-macOS.zip` |
+| Linux, Debian / Ubuntu | `gamgui_3.16_amd64.deb` | `GAMGUI-3.16-Linux.tar.gz` |
+| Linux, Fedora / RHEL | `gamgui-3.16-1.x86_64.rpm` | `GAMGUI-3.16-Linux.tar.gz` |
 
 ## Check the download
 
@@ -16,18 +16,18 @@ was published.
 Windows (PowerShell):
 
 ```
-Get-FileHash .\GAMGUI-3.15-Setup.exe -Algorithm SHA256
+Get-FileHash .\GAMGUI-3.16-Setup.exe -Algorithm SHA256
 ```
 
 macOS and Linux:
 
 ```
-shasum -a 256 GAMGUI-3.15.dmg
+shasum -a 256 GAMGUI-3.16.dmg
 ```
 
 ## Windows
 
-1. Run `GAMGUI-3.15-Setup.exe`. It needs administrator rights.
+1. Run `GAMGUI-3.16-Setup.exe`. It needs administrator rights.
 2. If Windows shows *Windows protected your PC*, click **More info**, then **Run anyway**. GAMGUI
    is free and is not code-signed, so Windows does not recognize it.
 3. Follow the installer. GAMGUI goes into `C:\Program Files\GAMGUI`, with shortcuts in the Start
@@ -53,7 +53,7 @@ would run with your rights the next time you open it. Nothing would look differe
 
 ### The portable copy
 
-Unzip `GAMGUI-3.15-Windows.zip` and keep the whole `GAMGUI` folder together: `GAMGUI.exe`
+Unzip `GAMGUI-3.16-Windows.zip` and keep the whole `GAMGUI` folder together: `GAMGUI.exe`
 needs the `_internal` folder next to it. Put it in a folder only you can change, such as
 `C:\Users\<you>\GAMGUI`, or on a USB drive you keep. Do not put it at the top of `C:` or on a
 shared network folder.
@@ -93,14 +93,14 @@ Dock does not see the settings in your shell profile.
 ## Linux
 
 ```
-sudo apt install ./gamgui_3.15_amd64.deb
+sudo apt install ./gamgui_3.16_amd64.deb
 ```
 
 ```
-sudo dnf install ./gamgui-3.15-1.x86_64.rpm
+sudo dnf install ./gamgui-3.16-1.x86_64.rpm
 ```
 
-Either one installs to `/opt/GAMGUI`. For the portable copy, unpack `GAMGUI-3.15-Linux.tar.gz`
+Either one installs to `/opt/GAMGUI`. For the portable copy, unpack `GAMGUI-3.16-Linux.tar.gz`
 and run `GAMGUI` inside the folder.
 
 ## Installing with pip

@@ -787,7 +787,7 @@ gam user <User email> create drivefile localfile <File on this PC> [parentid <Fo
 
 ### Download a file
 
-Downloads a Drive file to disk. By default it lands in the current folder; add targetfolder C:\\path in the advanced box to choose where.
+Downloads a Drive file to disk. By default it lands in the current folder; add targetfolder C:\\path in the advanced box to choose where. 3.16: to get an OLDER version, put its revision ID in 'Which version' - 'List a file's revisions' shows the IDs and dates. This works for Google Docs, Google Sheets and ordinary files (PDF, Word...); Google does not offer it for Slides or Drawings. Google files are saved in Open Office format unless you add a format in the advanced box, e.g. format docx
 
 Only reads - Can *Run for each CSV row*.
 
@@ -795,9 +795,10 @@ Only reads - Can *Run for each CSV row*.
 |---|---|---|
 | File owner | Yes | *Pick...* lists them. |
 | File ID | Yes |  |
+| Which version (revision ID; blank = the current version) |  |  |
 
 ```
-gam user <File owner> get drivefile <File ID>
+gam user <File owner> get drivefile <File ID> [revision <Which version>]
 ```
 
 ### Create a folder path (nested folders)

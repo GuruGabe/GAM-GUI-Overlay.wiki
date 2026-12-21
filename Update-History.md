@@ -1,5 +1,17 @@
 What changed in each version of GAMGUI, newest first. In the program: **Help > What's new**.
 
+## 3.16 - 12-21-2026
+
+**DOWNLOAD AN OLDER VERSION OF A DRIVE FILE.**
+
+- Drive &gt; Download a file has a new optional box, "Which version" (Gabe). Put in a revision ID from "List a file's revisions" to get that version. Left blank, the current version is downloaded, as before. For Google Docs, Google Sheets and ordinary files; Google does not offer older versions of Slides or Drawings.
+- Before GAM 7.57.01, GAM saved the CURRENT version of a Google file whichever version was asked for, without an error. With an older GAM, GAMGUI now warns before running such a command - also for "Run for each CSV row" and typed commands, desktop and browser version.
+- Checked against GAM 7.57.01: every GAMGUI command still parses (tests/parse\_check\_gam.py).
+- SECURITY: the alerts of GitHub's code scanning. The checks for "is this an email address" stay fast on any text; before, a very long text made for it could keep the browser version busy (only someone already using the page could send one). They also refuse addresses like a@b..com now.
+- Browser version: arguments of a command must be plain texts and are only ever given to GAM itself, never to a shell. Google Cloud Shell's older preview addresses (...-dot-devshell.appspot.com) are checked exactly. Nothing changes in how tasks or typed commands work.
+- SECURITY.md says which version is supported and how to report a security problem privately.
+- Tests: tests/test\_v316\_file\_version.py, tests/test\_v316\_security.py.
+
 ## 3.15 - 12-18-2026
 
 **SUSPEND / UNSUSPEND USER CAN ALSO MOVE THE ACCOUNT TO AN OU.**
