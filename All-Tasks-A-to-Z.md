@@ -1,0 +1,937 @@
+Every task in GAMGUI 3.15, in alphabetical order, with the section it is in. In the program, type part of the name in the **Search** box instead.
+
+
+## 0-9
+
+- [2-Step Verification (2SV) enrollment report - CSV/Sheet](Tasks-Security#2-step-verification-2sv-enrollment-report---csvsheet) - Security
+
+## A
+
+- [A user's membership details in a group](Tasks-Groups#a-users-membership-details-in-a-group) - Groups
+- [Accept a course invitation for a user](Tasks-Classroom#accept-a-course-invitation-for-a-user) - Classroom
+- [Account-wipe mobile device (DESTRUCTIVE)](Tasks-Mobile-Devices#account-wipe-mobile-device-destructive) - Mobile Devices
+- [Activity report (advanced)](Tasks-Reports#activity-report-advanced) - Reports
+- [Add a calendar to a user's list](Tasks-Calendars#add-a-calendar-to-a-users-list) - Calendars
+- [Add a contact delegate](Tasks-Contacts#add-a-contact-delegate) - Contacts
+- [Add a custom Chat emoji](Tasks-Google-Chat#add-a-custom-chat-emoji) - Google Chat
+- [Add a field to a schema](Tasks-Custom-Schemas#add-a-field-to-a-schema) - Custom Schemas
+- [Add a member to a Chat space (admin)](Tasks-Google-Chat#add-a-member-to-a-chat-space-admin) - Google Chat
+- [Add a member who expires on a date](Tasks-Groups#add-a-member-who-expires-on-a-date) - Groups
+- [Add allowlisted domains](Tasks-Access-and-Identity-SSO-CAA-Policies#add-allowlisted-domains) - Access &amp; Identity (SSO, CAA, Policies)
+- [Add an SSO signing certificate](Tasks-Access-and-Identity-SSO-CAA-Policies#add-an-sso-signing-certificate) - Access &amp; Identity (SSO, CAA, Policies)
+- [Add course alias](Tasks-Classroom#add-course-alias) - Classroom
+- [Add delegate](Tasks-Gmail#add-delegate) - Gmail
+- [Add domain alias](Tasks-Domains-and-Domain-Aliases#add-domain-alias) - Domains &amp; Domain Aliases
+- [Add event](Tasks-Calendars#add-event) - Calendars
+- [Add group member](Tasks-Common-Tasks#add-group-member) - Common Tasks
+- [Add license to user](Tasks-Licenses#add-license-to-user) - Licenses
+- [Add member](Tasks-Groups#add-member) - Groups
+- [Add member to Shared Drive](Tasks-Shared-Drives#add-member-to-shared-drive) - Shared Drives
+- [Add members to a student group](Tasks-Classroom#add-members-to-a-student-group) - Classroom
+- [Add or remove a label on matching messages](Tasks-Gmail#add-or-remove-a-label-on-matching-messages) - Gmail
+- [Add secondary domain](Tasks-Domains-and-Domain-Aliases#add-secondary-domain) - Domains &amp; Domain Aliases
+- [Add send-as address](Tasks-Gmail#add-send-as-address) - Gmail
+- [Add student to course](Tasks-Classroom#add-student-to-course) - Classroom
+- [Add students from a group (adds only - no removals)](Tasks-Classroom#add-students-from-a-group-adds-only---no-removals) - Classroom
+- [Add students from an OU (adds only - no removals)](Tasks-Classroom#add-students-from-an-ou-adds-only---no-removals) - Classroom
+- [Add teacher to course](Tasks-Classroom#add-teacher-to-course) - Classroom
+- [Add teachers from a group (adds only - no removals)](Tasks-Classroom#add-teachers-from-a-group-adds-only---no-removals) - Classroom
+- [Add teachers from an OU (adds only - no removals)](Tasks-Classroom#add-teachers-from-an-ou-adds-only---no-removals) - Classroom
+- [Admin activity (7 days)](Tasks-Reports#admin-activity-7-days) - Reports
+- [Admin role details (privileges)](Tasks-Admin-Roles-and-Privileges#admin-role-details-privileges) - Admin Roles &amp; Privileges
+- [Admin role review - every role, 2-Step Verification, suspended, last sign-in (CSV)](Tasks-Admin-Roles-and-Privileges#admin-role-review---every-role-2-step-verification-suspended-last-sign-in-csv) - Admin Roles &amp; Privileges
+- [Alert details](Tasks-Security#alert-details) - Security
+- [Alias info](Tasks-Aliases#alias-info) - Aliases
+- [All My Drive file sharing (except the owner)](Tasks-GAM-Scripts-Ross-Scroggs#all-my-drive-file-sharing-except-the-owner) - GAM Scripts (Ross Scroggs)
+- [All Shared Drive file sharing](Tasks-GAM-Scripts-Ross-Scroggs#all-shared-drive-file-sharing) - GAM Scripts (Ross Scroggs)
+- [ALL users - usage &amp; activity report (CSV/Sheet)](Tasks-Reports#all-users---usage--activity-report-csvsheet) - Reports
+- [Append rows to a Sheet from a JSON file](Tasks-Google-Sheets-and-Docs#append-rows-to-a-sheet-from-a-json-file) - Google Sheets &amp; Docs
+- [Apply or remove a Drive label on a file](Tasks-Drive#apply-or-remove-a-drive-label-on-a-file) - Drive
+- [Approve a device user](Tasks-Cloud-Identity-Devices#approve-a-device-user) - Cloud Identity Devices
+- [Approve mobile device](Tasks-Mobile-Devices#approve-mobile-device) - Mobile Devices
+- [Archive / unarchive user](Tasks-Users#archive--unarchive-user) - Users
+- [Archive ALL active Classrooms (end of year) (DESTRUCTIVE)](Tasks-Classroom#archive-all-active-classrooms-end-of-year-destructive) - Classroom
+- [Archive course](Tasks-Classroom#archive-course) - Classroom
+- [Archive messages into a Google Group](Tasks-Gmail#archive-messages-into-a-google-group) - Gmail
+- [Archived users report - CSV/Sheet](Tasks-Users#archived-users-report---csvsheet) - Users
+- [Assign a TEMPORARY admin role (scoped to an OU)](Tasks-Admin-Roles-and-Privileges#assign-a-temporary-admin-role-scoped-to-an-ou) - Admin Roles &amp; Privileges
+- [Assign a TEMPORARY admin role (whole domain)](Tasks-Admin-Roles-and-Privileges#assign-a-temporary-admin-role-whole-domain) - Admin Roles &amp; Privileges
+- [Assign admin role (scoped to an OU)](Tasks-Admin-Roles-and-Privileges#assign-admin-role-scoped-to-an-ou) - Admin Roles &amp; Privileges
+- [Assign admin role (whole domain)](Tasks-Admin-Roles-and-Privileges#assign-admin-role-whole-domain) - Admin Roles &amp; Privileges
+- [Auto-Update Expiration (AUE) dates - CSV/Sheet](Tasks-Chromebooks#auto-update-expiration-aue-dates---csvsheet) - Chromebooks
+
+## B
+
+- [Block a device user](Tasks-Cloud-Identity-Devices#block-a-device-user) - Cloud Identity Devices
+- [Block mobile device](Tasks-Mobile-Devices#block-mobile-device) - Mobile Devices
+- [Block outside (external) members in a group](Tasks-Groups#block-outside-external-members-in-a-group) - Groups
+- [Building info](Tasks-Buildings-Features-and-Rooms#building-info) - Buildings, Features &amp; Rooms
+- [Bulk add students from a CSV (adds only)](Tasks-Classroom#bulk-add-students-from-a-csv-adds-only) - Classroom
+- [Bulk add teachers from a CSV (adds only)](Tasks-Classroom#bulk-add-teachers-from-a-csv-adds-only) - Classroom
+- [Bulk add/remove licenses (from CSV file)](Tasks-Licenses#bulk-addremove-licenses-from-csv-file) - Licenses
+- [Bulk add/remove licenses (from Google Sheet)](Tasks-Licenses#bulk-addremove-licenses-from-google-sheet) - Licenses
+- [Bulk create courses from a CSV](Tasks-Classroom#bulk-create-courses-from-a-csv) - Classroom
+- [Bulk delete aliases from a CSV (DESTRUCTIVE)](Tasks-Aliases#bulk-delete-aliases-from-a-csv-destructive) - Aliases
+- [Bulk delete users from a CSV (DESTRUCTIVE)](Tasks-Users#bulk-delete-users-from-a-csv-destructive) - Users
+- [Bulk GRANT calendar access from a CSV](Tasks-Calendars#bulk-grant-calendar-access-from-a-csv) - Calendars
+- [Bulk invite guardians from a CSV](Tasks-Classroom#bulk-invite-guardians-from-a-csv) - Classroom
+- [Bulk REMOVE calendar access from a CSV (DESTRUCTIVE)](Tasks-Calendars#bulk-remove-calendar-access-from-a-csv-destructive) - Calendars
+- [Bulk SHARE files matching a query (add a person)](Tasks-Drive#bulk-share-files-matching-a-query-add-a-person) - Drive
+- [Bulk show/hide calendars in a user's list from a CSV](Tasks-Calendars#bulk-showhide-calendars-in-a-users-list-from-a-csv) - Calendars
+- [Bulk UNSHARE files matching a query (remove a person) (DESTRUCTIVE)](Tasks-Drive#bulk-unshare-files-matching-a-query-remove-a-person-destructive) - Drive
+- [BULK: add a delegate to many mailboxes](Tasks-Gmail#bulk-add-a-delegate-to-many-mailboxes) - Gmail
+- [BULK: add a member to Shared Drives from a CSV](Tasks-Shared-Drives#bulk-add-a-member-to-shared-drives-from-a-csv) - Shared Drives
+- [BULK: add members to a group (from a group / OU / CSV) - adds only](Tasks-Groups#bulk-add-members-to-a-group-from-a-group--ou--csv---adds-only) - Groups
+- [BULK: add ONE user to MANY groups (from a CSV of groups)](Tasks-Groups#bulk-add-one-user-to-many-groups-from-a-csv-of-groups) - Groups
+- [BULK: archive users (by OU / group / query / CSV) (DESTRUCTIVE)](Tasks-Users#bulk-archive-users-by-ou--group--query--csv-destructive) - Users
+- [BULK: assign a license to many users (by OU / group / query / CSV)](Tasks-Licenses#bulk-assign-a-license-to-many-users-by-ou--group--query--csv) - Licenses
+- [BULK: change group settings - from a CSV](Tasks-Groups#bulk-change-group-settings---from-a-csv) - Groups
+- [BULK: change group settings - from a Google Sheet](Tasks-Groups#bulk-change-group-settings---from-a-google-sheet) - Groups
+- [BULK: change users (any attribute) (by OU / group / query / CSV)](Tasks-Users#bulk-change-users-any-attribute-by-ou--group--query--csv) - Users
+- [BULK: change who can post - from a CSV](Tasks-Groups#bulk-change-who-can-post---from-a-csv) - Groups
+- [BULK: change who can post - from a Google Sheet](Tasks-Groups#bulk-change-who-can-post---from-a-google-sheet) - Groups
+- [BULK: create aliases from a CSV](Tasks-Aliases#bulk-create-aliases-from-a-csv) - Aliases
+- [BULK: create groups from a CSV](Tasks-Groups#bulk-create-groups-from-a-csv) - Groups
+- [BULK: create OUs from a CSV](Tasks-Org-Units#bulk-create-ous-from-a-csv) - Org Units
+- [BULK: create Shared Drives from a CSV](Tasks-Shared-Drives#bulk-create-shared-drives-from-a-csv) - Shared Drives
+- [BULK: create users from a CSV](Tasks-Users#bulk-create-users-from-a-csv) - Users
+- [BULK: delete groups from a CSV (DESTRUCTIVE)](Tasks-Groups#bulk-delete-groups-from-a-csv-destructive) - Groups
+- [BULK: delete OUs from a CSV (DESTRUCTIVE)](Tasks-Org-Units#bulk-delete-ous-from-a-csv-destructive) - Org Units
+- [BULK: delete Shared Drives from a CSV (DESTRUCTIVE)](Tasks-Shared-Drives#bulk-delete-shared-drives-from-a-csv-destructive) - Shared Drives
+- [BULK: deprovision devices (retire) (DESTRUCTIVE)](Tasks-Chromebooks#bulk-deprovision-devices-retire-destructive) - Chromebooks
+- [BULK: disable / re-enable devices](Tasks-Chromebooks#bulk-disable--re-enable-devices) - Chromebooks
+- [BULK: email many users (one message each)](Tasks-Gmail#bulk-email-many-users-one-message-each) - Gmail
+- [BULK: import shared contacts from a CSV](Tasks-Contacts#bulk-import-shared-contacts-from-a-csv) - Contacts
+- [BULK: move devices to an OU](Tasks-Chromebooks#bulk-move-devices-to-an-ou) - Chromebooks
+- [BULK: move Shared Drives to an OU from a CSV](Tasks-Shared-Drives#bulk-move-shared-drives-to-an-ou-from-a-csv) - Shared Drives
+- [BULK: move users to an OU (by OU / group / query / CSV)](Tasks-Users#bulk-move-users-to-an-ou-by-ou--group--query--csv) - Users
+- [BULK: powerwash devices (DESTRUCTIVE)](Tasks-Chromebooks#bulk-powerwash-devices-destructive) - Chromebooks
+- [BULK: reboot devices](Tasks-Chromebooks#bulk-reboot-devices) - Chromebooks
+- [BULK: remove a delegate from many mailboxes (DESTRUCTIVE)](Tasks-Gmail#bulk-remove-a-delegate-from-many-mailboxes-destructive) - Gmail
+- [BULK: remove a license from many users (DESTRUCTIVE)](Tasks-Licenses#bulk-remove-a-license-from-many-users-destructive) - Licenses
+- [BULK: remove a member from Shared Drives from a CSV (DESTRUCTIVE)](Tasks-Shared-Drives#bulk-remove-a-member-from-shared-drives-from-a-csv-destructive) - Shared Drives
+- [BULK: remove members from a group (from a group / OU / CSV) (DESTRUCTIVE)](Tasks-Groups#bulk-remove-members-from-a-group-from-a-group--ou--csv-destructive) - Groups
+- [BULK: remove ONE user from MANY groups (from a CSV of groups) (DESTRUCTIVE)](Tasks-Groups#bulk-remove-one-user-from-many-groups-from-a-csv-of-groups-destructive) - Groups
+- [Bulk: run a command for each CSV row](Tasks-Bulk-Batch#bulk-run-a-command-for-each-csv-row) - Bulk / Batch
+- [Bulk: run a command for each Google Sheet row](Tasks-Bulk-Batch#bulk-run-a-command-for-each-google-sheet-row) - Bulk / Batch
+- [BULK: set a schema field for many users from a CSV](Tasks-Custom-Schemas#bulk-set-a-schema-field-for-many-users-from-a-csv) - Custom Schemas
+- [BULK: set device fields (asset tag / user / location / notes)](Tasks-Chromebooks#bulk-set-device-fields-asset-tag--user--location--notes) - Chromebooks
+- [BULK: set email signature for many users](Tasks-Gmail#bulk-set-email-signature-for-many-users) - Gmail
+- [BULK: set profile photos from a folder](Tasks-Users#bulk-set-profile-photos-from-a-folder) - Users
+- [BULK: set vacation / auto-reply for many users](Tasks-Gmail#bulk-set-vacation--auto-reply-for-many-users) - Gmail
+- [BULK: show / hide / recolor a calendar for many users](Tasks-Calendars#bulk-show--hide--recolor-a-calendar-for-many-users) - Calendars
+- [BULK: subscribe many users to a calendar](Tasks-Calendars#bulk-subscribe-many-users-to-a-calendar) - Calendars
+- [BULK: suspend users (by OU / group / query / CSV) (DESTRUCTIVE)](Tasks-Users#bulk-suspend-users-by-ou--group--query--csv-destructive) - Users
+- [BULK: swap a license for many users (move A -&gt; B)](Tasks-Licenses#bulk-swap-a-license-for-many-users-move-a---b) - Licenses
+- [BULK: sync a license - exact match (DESTRUCTIVE)](Tasks-Licenses#bulk-sync-a-license---exact-match-destructive) - Licenses
+- [BULK: turn OFF auto-forwarding for many users (security)](Tasks-Gmail#bulk-turn-off-auto-forwarding-for-many-users-security) - Gmail
+- [BULK: turn OFF vacation / auto-reply for many users](Tasks-Gmail#bulk-turn-off-vacation--auto-reply-for-many-users) - Gmail
+- [BULK: unarchive users (by OU / group / query / CSV)](Tasks-Users#bulk-unarchive-users-by-ou--group--query--csv) - Users
+- [BULK: unsubscribe many users from a calendar (DESTRUCTIVE)](Tasks-Calendars#bulk-unsubscribe-many-users-from-a-calendar-destructive) - Calendars
+- [BULK: unsuspend users (by OU / group / query / CSV)](Tasks-Users#bulk-unsuspend-users-by-ou--group--query--csv) - Users
+- [BULK: update asset tags from a CSV](Tasks-Chromebooks#bulk-update-asset-tags-from-a-csv) - Chromebooks
+- [BULK: update users from a CSV (per-row values)](Tasks-Users#bulk-update-users-from-a-csv-per-row-values) - Users
+- [BULK: wipe users from devices (DESTRUCTIVE)](Tasks-Chromebooks#bulk-wipe-users-from-devices-destructive) - Chromebooks
+
+## C
+
+- [Calendar events - one attendee per row (CSV)](Tasks-Calendars#calendar-events---one-attendee-per-row-csv) - Calendars
+- [Calendar info (in a user's list)](Tasks-Calendars#calendar-info-in-a-users-list) - Calendars
+- [Can this address be invited? (unmanaged account check)](Tasks-Users#can-this-address-be-invited-unmanaged-account-check) - Users
+- [Cancel a pending device wipe](Tasks-Cloud-Identity-Devices#cancel-a-pending-device-wipe) - Cloud Identity Devices
+- [Cancel a pending device-user wipe](Tasks-Cloud-Identity-Devices#cancel-a-pending-device-user-wipe) - Cloud Identity Devices
+- [Cancel a pending guardian invitation](Tasks-Classroom#cancel-a-pending-guardian-invitation) - Classroom
+- [Cancel a user's course invitation](Tasks-Classroom#cancel-a-users-course-invitation) - Classroom
+- [Cancel an invitation](Tasks-Users#cancel-an-invitation) - Users
+- [Cancel, downgrade, or transfer a subscription (DESTRUCTIVE)](Tasks-Reseller-Channel#cancel-downgrade-or-transfer-a-subscription-destructive) - Reseller / Channel
+- [Change a CAA level's rule](Tasks-Access-and-Identity-SSO-CAA-Policies#change-a-caa-levels-rule) - Access &amp; Identity (SSO, CAA, Policies)
+- [Change a form's title or description](Tasks-Google-Forms#change-a-forms-title-or-description) - Google Forms
+- [Change a group's settings](Tasks-Groups#change-a-groups-settings) - Groups
+- [Change a Meet space's settings](Tasks-Google-Meet#change-a-meet-spaces-settings) - Google Meet
+- [Change a member's role in a Chat space (admin)](Tasks-Google-Chat#change-a-members-role-in-a-chat-space-admin) - Google Chat
+- [Change a subscription's plan](Tasks-Reseller-Channel#change-a-subscriptions-plan) - Reseller / Channel
+- [Change a subscription's renewal setting](Tasks-Reseller-Channel#change-a-subscriptions-renewal-setting) - Reseller / Channel
+- [Change a subscription's seats](Tasks-Reseller-Channel#change-a-subscriptions-seats) - Reseller / Channel
+- [Change an attendee domain on events (e.g. after a domain rename) (DESTRUCTIVE)](Tasks-Calendars#change-an-attendee-domain-on-events-eg-after-a-domain-rename-destructive) - Calendars
+- [Change calendar access level](Tasks-Calendars#change-calendar-access-level) - Calendars
+- [Change course owner](Tasks-Classroom#change-course-owner) - Classroom
+- [Change member role](Tasks-Groups#change-member-role) - Groups
+- [Change member role on Shared Drive](Tasks-Shared-Drives#change-member-role-on-shared-drive) - Shared Drives
+- [Change primary email](Tasks-Users#change-primary-email) - Users
+- [Change who can post to a group](Tasks-Groups#change-who-can-post-to-a-group) - Groups
+- [Chat message details](Tasks-Google-Chat#chat-message-details) - Google Chat
+- [Chat space info (admin)](Tasks-Google-Chat#chat-space-info-admin) - Google Chat
+- [Check a matter and download its exports (workflow)](Tasks-Vault#check-a-matter-and-download-its-exports-workflow) - Vault
+- [Check a request and download its exports (workflow)](Tasks-Public-Information-Requests#check-a-request-and-download-its-exports-workflow) - Public Information Requests
+- [Check auto-forwarding for EVERYONE (security sweep) - CSV/Sheet](Tasks-Gmail#check-auto-forwarding-for-everyone-security-sweep---csvsheet) - Gmail
+- [Check serial number validity (enrollable?) - CSV/Sheet](Tasks-Chromebooks#check-serial-number-validity-enrollable---csvsheet) - Chromebooks
+- [Check service account](Tasks-Diagnostics#check-service-account) - Diagnostics
+- [Check service account (domain-wide delegation)](Tasks-OAuth-Setup#check-service-account-domain-wide-delegation) - OAuth Setup
+- [Chrome app / extension info](Tasks-Chrome-Browsers-and-Policies#chrome-app--extension-info) - Chrome Browsers &amp; Policies
+- [Chrome browser extension report](Tasks-GAM-Scripts-Ross-Scroggs#chrome-browser-extension-report) - GAM Scripts (Ross Scroggs)
+- [Chrome browser info](Tasks-Chrome-Browsers-and-Policies#chrome-browser-info) - Chrome Browsers &amp; Policies
+- [Chrome extensions on managed browsers - which machines have each (CSV)](Tasks-Chrome-Browsers-and-Policies#chrome-extensions-on-managed-browsers---which-machines-have-each-csv) - Chrome Browsers &amp; Policies
+- [Chrome policy schema details](Tasks-Chrome-Browsers-and-Policies#chrome-policy-schema-details) - Chrome Browsers &amp; Policies
+- [Chrome profile info](Tasks-Chrome-Browsers-and-Policies#chrome-profile-info) - Chrome Browsers &amp; Policies
+- [Chrome version history - CSV/Sheet](Tasks-Chrome-Browsers-and-Policies#chrome-version-history---csvsheet) - Chrome Browsers &amp; Policies
+- [ChromeOS version report (patch compliance) - CSV/Sheet](Tasks-Chromebooks#chromeos-version-report-patch-compliance---csvsheet) - Chromebooks
+- [Claim ownership of a file/folder](Tasks-Drive#claim-ownership-of-a-filefolder) - Drive
+- [Clean up users' contacts - departed accounts, a name or addresses - find, clean (workflow)](Tasks-Contacts#clean-up-users-contacts---departed-accounts-a-name-or-addresses---find-clean-workflow) - Contacts
+- [Clear a range in a Sheet (DESTRUCTIVE)](Tasks-Google-Sheets-and-Docs#clear-a-range-in-a-sheet-destructive) - Google Sheets &amp; Docs
+- [Clear completed tasks from a list (DESTRUCTIVE)](Tasks-Google-Tasks-and-Keep#clear-completed-tasks-from-a-list-destructive) - Google Tasks &amp; Keep
+- [Close a matter - remove its holds, close it (DESTRUCTIVE)](Tasks-Vault#close-a-matter---remove-its-holds-close-it-destructive) - Vault
+- [Close a request - remove its holds, close the matter (DESTRUCTIVE)](Tasks-Public-Information-Requests#close-a-request---remove-its-holds-close-the-matter-destructive) - Public Information Requests
+- [Close matter](Tasks-Vault#close-matter) - Vault
+- [Cloud Identity policy info](Tasks-Access-and-Identity-SSO-CAA-Policies#cloud-identity-policy-info) - Access &amp; Identity (SSO, CAA, Policies)
+- [Collect orphaned files](Tasks-Drive#collect-orphaned-files) - Drive
+- [Collect orphaned files into a folder](Tasks-Drive#collect-orphaned-files-into-a-folder) - Drive
+- [Compare users (an OU, a query...) with a group's members (CSV)](Tasks-Groups#compare-users-an-ou-a-query-with-a-groups-members-csv) - Groups
+- [Complete, rename, or edit a task](Tasks-Google-Tasks-and-Keep#complete-rename-or-edit-a-task) - Google Tasks &amp; Keep
+- [Compromised account checklist (steps GAM cannot do)](Tasks-Compromised-Account#compromised-account-checklist-steps-gam-cannot-do) - Compromised Account
+- [Contact info](Tasks-Contacts#contact-info) - Contacts
+- [Convert vacation messages to HTML](Tasks-GAM-Scripts-Ross-Scroggs#convert-vacation-messages-to-html) - GAM Scripts (Ross Scroggs)
+- [Copy a file/folder](Tasks-Drive#copy-a-filefolder) - Drive
+- [Copy a saved search to another matter](Tasks-Vault#copy-a-saved-search-to-another-matter) - Vault
+- [Copy a Takeout bucket to your own bucket](Tasks-Vault#copy-a-takeout-bucket-to-your-own-bucket) - Vault
+- [Copy all mail to another user (workflow)](Tasks-Gmail#copy-all-mail-to-another-user-workflow) - Gmail
+- [Copy email attachments to the user's Google Drive](Tasks-Gmail#copy-email-attachments-to-the-users-google-drive) - Gmail
+- [Copy one Shared Drive's members to another](Tasks-Shared-Drives#copy-one-shared-drives-members-to-another) - Shared Drives
+- [Copy or move 'Other contacts' into My Contacts](Tasks-Contacts#copy-or-move-other-contacts-into-my-contacts) - Contacts
+- [Count a user's files](Tasks-Drive#count-a-users-files) - Drive
+- [Count courses per student or teacher (CSV/Sheet)](Tasks-Classroom#count-courses-per-student-or-teacher-csvsheet) - Classroom
+- [Count devices in a scope](Tasks-Chromebooks#count-devices-in-a-scope) - Chromebooks
+- [Count matching items (before exporting)](Tasks-Vault#count-matching-items-before-exporting) - Vault
+- [Count matching messages per label - CSV/Sheet](Tasks-Gmail#count-matching-messages-per-label---csvsheet) - Gmail
+- [Count users by OU](Tasks-Users#count-users-by-ou) - Users
+- [Course info](Tasks-Classroom#course-info) - Classroom
+- [Create / authorize a GAM admin account](Tasks-OAuth-Setup#create--authorize-a-gam-admin-account) - OAuth Setup
+- [Create a browser enrollment token](Tasks-Chrome-Browsers-and-Policies#create-a-browser-enrollment-token) - Chrome Browsers &amp; Policies
+- [Create a CAA level - allowed countries](Tasks-Access-and-Identity-SSO-CAA-Policies#create-a-caa-level---allowed-countries) - Access &amp; Identity (SSO, CAA, Policies)
+- [Create a CAA level - allowed IP ranges](Tasks-Access-and-Identity-SSO-CAA-Policies#create-a-caa-level---allowed-ip-ranges) - Access &amp; Identity (SSO, CAA, Policies)
+- [Create a CAA level - custom rule (advanced)](Tasks-Access-and-Identity-SSO-CAA-Policies#create-a-caa-level---custom-rule-advanced) - Access &amp; Identity (SSO, CAA, Policies)
+- [Create a Chat space](Tasks-Google-Chat#create-a-chat-space) - Google Chat
+- [Create a Chrome network (Wi-Fi / Ethernet / VPN) from JSON](Tasks-Chrome-Browsers-and-Policies#create-a-chrome-network-wi-fi--ethernet--vpn-from-json) - Chrome Browsers &amp; Policies
+- [Create a contact group (for a user)](Tasks-Contacts#create-a-contact-group-for-a-user) - Contacts
+- [Create a course](Tasks-Classroom#create-a-course) - Classroom
+- [Create a course topic](Tasks-Classroom#create-a-course-topic) - Classroom
+- [Create a CSE identity from a key pair](Tasks-Security#create-a-cse-identity-from-a-key-pair) - Security
+- [Create a CSE key pair (advanced)](Tasks-Security#create-a-cse-key-pair-advanced) - Security
+- [Create a draft in a user's mailbox](Tasks-Gmail#create-a-draft-in-a-users-mailbox) - Gmail
+- [Create a dynamic group (members by query)](Tasks-Groups#create-a-dynamic-group-members-by-query) - Groups
+- [Create a folder path (nested folders)](Tasks-Drive#create-a-folder-path-nested-folders) - Drive
+- [Create a form](Tasks-Google-Forms#create-a-form) - Google Forms
+- [Create a Keep note](Tasks-Google-Tasks-and-Keep#create-a-keep-note) - Google Tasks &amp; Keep
+- [Create a matter - searches, holds and exports (workflow)](Tasks-Vault#create-a-matter---searches-holds-and-exports-workflow) - Vault
+- [Create a Meet meeting space](Tasks-Google-Meet#create-a-meet-meeting-space) - Google Meet
+- [Create a reseller customer](Tasks-Reseller-Channel#create-a-reseller-customer) - Reseller / Channel
+- [Create a reseller subscription](Tasks-Reseller-Channel#create-a-reseller-subscription) - Reseller / Channel
+- [Create a SAML SSO profile](Tasks-Access-and-Identity-SSO-CAA-Policies#create-a-saml-sso-profile) - Access &amp; Identity (SSO, CAA, Policies)
+- [Create a saved search query](Tasks-Vault#create-a-saved-search-query) - Vault
+- [Create a secondary calendar (for a user)](Tasks-Calendars#create-a-secondary-calendar-for-a-user) - Calendars
+- [Create a security group](Tasks-Groups#create-a-security-group) - Groups
+- [Create a shortcut to a file or folder](Tasks-Drive#create-a-shortcut-to-a-file-or-folder) - Drive
+- [Create a spreadsheet from JSON (advanced)](Tasks-Google-Sheets-and-Docs#create-a-spreadsheet-from-json-advanced) - Google Sheets &amp; Docs
+- [Create a student group](Tasks-Classroom#create-a-student-group) - Classroom
+- [Create a task](Tasks-Google-Tasks-and-Keep#create-a-task) - Google Tasks &amp; Keep
+- [Create a task list](Tasks-Google-Tasks-and-Keep#create-a-task-list) - Google Tasks &amp; Keep
+- [Create alias](Tasks-Aliases#create-alias) - Aliases
+- [Create an email monitor (copy a mailbox's mail) (DESTRUCTIVE)](Tasks-Security#create-an-email-monitor-copy-a-mailboxs-mail-destructive) - Security
+- [Create an out-of-office block](Tasks-Calendars#create-an-out-of-office-block) - Calendars
+- [Create building](Tasks-Buildings-Features-and-Rooms#create-building) - Buildings, Features &amp; Rooms
+- [Create calendar resource (room)](Tasks-Buildings-Features-and-Rooms#create-calendar-resource-room) - Buildings, Features &amp; Rooms
+- [Create custom admin role](Tasks-Admin-Roles-and-Privileges#create-custom-admin-role) - Admin Roles &amp; Privileges
+- [Create export](Tasks-Vault#create-export) - Vault
+- [Create feature](Tasks-Buildings-Features-and-Rooms#create-feature) - Buildings, Features &amp; Rooms
+- [Create filter](Tasks-Gmail#create-filter) - Gmail
+- [Create focus time](Tasks-Calendars#create-focus-time) - Calendars
+- [Create group](Tasks-Groups#create-group) - Groups
+- [Create hold](Tasks-Vault#create-hold) - Vault
+- [Create label](Tasks-Gmail#create-label) - Gmail
+- [Create matter](Tasks-Vault#create-matter) - Vault
+- [Create or update a Cloud Identity policy from JSON](Tasks-Access-and-Identity-SSO-CAA-Policies#create-or-update-a-cloud-identity-policy-from-json) - Access &amp; Identity (SSO, CAA, Policies)
+- [Create OU](Tasks-Org-Units#create-ou) - Org Units
+- [Create printer (advanced)](Tasks-Chrome-Printers#create-printer-advanced) - Chrome Printers
+- [Create schema (advanced)](Tasks-Custom-Schemas#create-schema-advanced) - Custom Schemas
+- [Create shared contact (advanced)](Tasks-Contacts#create-shared-contact-advanced) - Contacts
+- [Create Shared Drive](Tasks-Shared-Drives#create-shared-drive) - Shared Drives
+- [Create user](Tasks-Users#create-user) - Users
+- [CSV - add Chromebook device IDs (by a serial number column) (AddCrosIDfromSN)](Tasks-GAM-Scripts-Ross-Scroggs#csv---add-chromebook-device-ids-by-a-serial-number-column-addcrosidfromsn) - GAM Scripts (Ross Scroggs)
+- [CSV - add each user's OU (by an email column) (AddOrgUnit)](Tasks-GAM-Scripts-Ross-Scroggs#csv---add-each-users-ou-by-an-email-column-addorgunit) - GAM Scripts (Ross Scroggs)
+- [CSV - combine rows - one row per key, values joined (CSVKMD / CombineKeyValues / CombineCourseParticipants)](Tasks-GAM-Scripts-Ross-Scroggs#csv---combine-rows---one-row-per-key-values-joined-csvkmd--combinekeyvalues--combinecourseparticipants) - GAM Scripts (Ross Scroggs)
+- [CSV - count rows (CountCSVRows)](Tasks-GAM-Scripts-Ross-Scroggs#csv---count-rows-countcsvrows) - GAM Scripts (Ross Scroggs)
+- [CSV - count rows per value (CountKeyValues)](Tasks-GAM-Scripts-Ross-Scroggs#csv---count-rows-per-value-countkeyvalues) - GAM Scripts (Ross Scroggs)
+- [CSV - join two files on a column (MergeUserData / AppendUserData / MergeGroupInfoMembers)](Tasks-GAM-Scripts-Ross-Scroggs#csv---join-two-files-on-a-column-mergeuserdata--appenduserdata--mergegroupinfomembers) - GAM Scripts (Ross Scroggs)
+- [CSV - JSON column to a .json file (ConvertCSVtoJSON)](Tasks-GAM-Scripts-Ross-Scroggs#csv---json-column-to-a-json-file-convertcsvtojson) - GAM Scripts (Ross Scroggs)
+- [CSV - one row per numbered item (e.g. parents.0, parents.1) (MakeOneParentPerRow)](Tasks-GAM-Scripts-Ross-Scroggs#csv---one-row-per-numbered-item-eg-parents0-parents1-makeoneparentperrow) - GAM Scripts (Ross Scroggs)
+- [CSV - remove duplicate rows (by a column) (DeleteDuplicateRows)](Tasks-GAM-Scripts-Ross-Scroggs#csv---remove-duplicate-rows-by-a-column-deleteduplicaterows) - GAM Scripts (Ross Scroggs)
+- [CSV - values found in every file (e.g. emails) (FindCommonEmails)](Tasks-GAM-Scripts-Ross-Scroggs#csv---values-found-in-every-file-eg-emails-findcommonemails) - GAM Scripts (Ross Scroggs)
+- [CSV: add Chromebook device IDs (by a serial number column)](Tasks-Bulk-Batch#csv-add-chromebook-device-ids-by-a-serial-number-column) - Bulk / Batch
+- [CSV: add each user's OU (by an email column)](Tasks-Bulk-Batch#csv-add-each-users-ou-by-an-email-column) - Bulk / Batch
+- [CSV: combine rows - one row per key, values joined](Tasks-Bulk-Batch#csv-combine-rows---one-row-per-key-values-joined) - Bulk / Batch
+- [CSV: count rows](Tasks-Bulk-Batch#csv-count-rows) - Bulk / Batch
+- [CSV: count rows per value](Tasks-Bulk-Batch#csv-count-rows-per-value) - Bulk / Batch
+- [CSV: join two files on a column](Tasks-Bulk-Batch#csv-join-two-files-on-a-column) - Bulk / Batch
+- [CSV: JSON column to a .json file](Tasks-Bulk-Batch#csv-json-column-to-a-json-file) - Bulk / Batch
+- [CSV: one row per numbered item (e.g. parents.0, parents.1)](Tasks-Bulk-Batch#csv-one-row-per-numbered-item-eg-parents0-parents1) - Bulk / Batch
+- [CSV: remove duplicate rows (by a column)](Tasks-Bulk-Batch#csv-remove-duplicate-rows-by-a-column) - Bulk / Batch
+- [CSV: values found in every file (e.g. emails)](Tasks-Bulk-Batch#csv-values-found-in-every-file-eg-emails) - Bulk / Batch
+- [Customer info](Tasks-Customer-Settings#customer-info) - Customer / Settings
+- [Customer usage snapshot](Tasks-Reports#customer-usage-snapshot) - Reports
+
+## D
+
+- [Data transfer info](Tasks-Data-Transfers#data-transfer-info) - Data Transfers
+- [Delete / copy protected ranges in Sheets](Tasks-GAM-Scripts-Ross-Scroggs#delete--copy-protected-ranges-in-sheets) - GAM Scripts (Ross Scroggs)
+- [Delete a CAA level (DESTRUCTIVE)](Tasks-Access-and-Identity-SSO-CAA-Policies#delete-a-caa-level-destructive) - Access &amp; Identity (SSO, CAA, Policies)
+- [Delete a Chat message (DESTRUCTIVE)](Tasks-Google-Chat#delete-a-chat-message-destructive) - Google Chat
+- [Delete a Chat space (admin) (DESTRUCTIVE)](Tasks-Google-Chat#delete-a-chat-space-admin-destructive) - Google Chat
+- [Delete a Chrome browser (DESTRUCTIVE)](Tasks-Chrome-Browsers-and-Policies#delete-a-chrome-browser-destructive) - Chrome Browsers &amp; Policies
+- [Delete a Chrome network (DESTRUCTIVE)](Tasks-Chrome-Browsers-and-Policies#delete-a-chrome-network-destructive) - Chrome Browsers &amp; Policies
+- [Delete a Cloud Identity policy (DESTRUCTIVE)](Tasks-Access-and-Identity-SSO-CAA-Policies#delete-a-cloud-identity-policy-destructive) - Access &amp; Identity (SSO, CAA, Policies)
+- [Delete a contact group (DESTRUCTIVE)](Tasks-Contacts#delete-a-contact-group-destructive) - Contacts
+- [Delete a course topic (DESTRUCTIVE)](Tasks-Classroom#delete-a-course-topic-destructive) - Classroom
+- [Delete a CSE identity (DESTRUCTIVE)](Tasks-Security#delete-a-cse-identity-destructive) - Security
+- [Delete a custom admin role (DESTRUCTIVE)](Tasks-Admin-Roles-and-Privileges#delete-a-custom-admin-role-destructive) - Admin Roles &amp; Privileges
+- [Delete a custom Chat emoji (DESTRUCTIVE)](Tasks-Google-Chat#delete-a-custom-chat-emoji-destructive) - Google Chat
+- [Delete a device (DESTRUCTIVE)](Tasks-Cloud-Identity-Devices#delete-a-device-destructive) - Cloud Identity Devices
+- [Delete a device user (DESTRUCTIVE)](Tasks-Cloud-Identity-Devices#delete-a-device-user-destructive) - Cloud Identity Devices
+- [Delete a feature (DESTRUCTIVE)](Tasks-Buildings-Features-and-Rooms#delete-a-feature-destructive) - Buildings, Features &amp; Rooms
+- [Delete a file/folder (DESTRUCTIVE)](Tasks-Drive#delete-a-filefolder-destructive) - Drive
+- [Delete a forwarding address (DESTRUCTIVE)](Tasks-Gmail#delete-a-forwarding-address-destructive) - Gmail
+- [Delete a Keep note (DESTRUCTIVE)](Tasks-Google-Tasks-and-Keep#delete-a-keep-note-destructive) - Google Tasks &amp; Keep
+- [Delete a managed Chrome profile (DESTRUCTIVE)](Tasks-Chrome-Browsers-and-Policies#delete-a-managed-chrome-profile-destructive) - Chrome Browsers &amp; Policies
+- [Delete a saved query (DESTRUCTIVE)](Tasks-Vault#delete-a-saved-query-destructive) - Vault
+- [Delete a secondary calendar (DESTRUCTIVE)](Tasks-Calendars#delete-a-secondary-calendar-destructive) - Calendars
+- [Delete a student group (DESTRUCTIVE)](Tasks-Classroom#delete-a-student-group-destructive) - Classroom
+- [Delete a task (DESTRUCTIVE)](Tasks-Google-Tasks-and-Keep#delete-a-task-destructive) - Google Tasks &amp; Keep
+- [Delete a task list (DESTRUCTIVE)](Tasks-Google-Tasks-and-Keep#delete-a-task-list-destructive) - Google Tasks &amp; Keep
+- [Delete a user's backup codes (DESTRUCTIVE)](Tasks-Security#delete-a-users-backup-codes-destructive) - Security
+- [Delete a user's own future events (DESTRUCTIVE)](Tasks-Calendars#delete-a-users-own-future-events-destructive) - Calendars
+- [Delete a user's profile photo (DESTRUCTIVE)](Tasks-Users#delete-a-users-profile-photo-destructive) - Users
+- [Delete alias](Tasks-Aliases#delete-alias) - Aliases
+- [Delete all app passwords (DESTRUCTIVE)](Tasks-Security#delete-all-app-passwords-destructive) - Security
+- [Delete ALL of a user's labels (DESTRUCTIVE)](Tasks-Gmail#delete-all-of-a-users-labels-destructive) - Gmail
+- [Delete all student groups in a course (DESTRUCTIVE)](Tasks-Classroom#delete-all-student-groups-in-a-course-destructive) - Classroom
+- [Delete an alert](Tasks-Security#delete-an-alert) - Security
+- [Delete an announcement (DESTRUCTIVE)](Tasks-Classroom#delete-an-announcement-destructive) - Classroom
+- [Delete an email monitor (DESTRUCTIVE)](Tasks-Security#delete-an-email-monitor-destructive) - Security
+- [Delete an S/MIME certificate (DESTRUCTIVE)](Tasks-Security#delete-an-smime-certificate-destructive) - Security
+- [Delete an SSO profile (DESTRUCTIVE)](Tasks-Access-and-Identity-SSO-CAA-Policies#delete-an-sso-profile-destructive) - Access &amp; Identity (SSO, CAA, Policies)
+- [Delete an SSO signing certificate (DESTRUCTIVE)](Tasks-Access-and-Identity-SSO-CAA-Policies#delete-an-sso-signing-certificate-destructive) - Access &amp; Identity (SSO, CAA, Policies)
+- [Delete building (DESTRUCTIVE)](Tasks-Buildings-Features-and-Rooms#delete-building-destructive) - Buildings, Features &amp; Rooms
+- [Delete calendar resource (DESTRUCTIVE)](Tasks-Buildings-Features-and-Rooms#delete-calendar-resource-destructive) - Buildings, Features &amp; Rooms
+- [Delete course (DESTRUCTIVE)](Tasks-Classroom#delete-course-destructive) - Classroom
+- [Delete domain (DESTRUCTIVE)](Tasks-Domains-and-Domain-Aliases#delete-domain-destructive) - Domains &amp; Domain Aliases
+- [Delete domain alias (DESTRUCTIVE)](Tasks-Domains-and-Domain-Aliases#delete-domain-alias-destructive) - Domains &amp; Domain Aliases
+- [Delete empty folders in a user's Drive (cleanup) (DESTRUCTIVE)](Tasks-Drive#delete-empty-folders-in-a-users-drive-cleanup-destructive) - Drive
+- [Delete event(s) (DESTRUCTIVE)](Tasks-Calendars#delete-events-destructive) - Calendars
+- [Delete export (DESTRUCTIVE)](Tasks-Vault#delete-export-destructive) - Vault
+- [Delete filter](Tasks-Gmail#delete-filter) - Gmail
+- [Delete from mailboxes (DESTRUCTIVE)](Tasks-Email-Cleanup#delete-from-mailboxes-destructive) - Email Cleanup
+- [Delete from ONE mailbox (DESTRUCTIVE)](Tasks-Email-Cleanup#delete-from-one-mailbox-destructive) - Email Cleanup
+- [Delete group (DESTRUCTIVE)](Tasks-Groups#delete-group-destructive) - Groups
+- [Delete hold (DESTRUCTIVE)](Tasks-Vault#delete-hold-destructive) - Vault
+- [Delete label](Tasks-Gmail#delete-label) - Gmail
+- [Delete labels whose name matches a pattern (DESTRUCTIVE)](Tasks-Gmail#delete-labels-whose-name-matches-a-pattern-destructive) - Gmail
+- [Delete matter (DESTRUCTIVE)](Tasks-Vault#delete-matter-destructive) - Vault
+- [Delete mobile device (DESTRUCTIVE)](Tasks-Mobile-Devices#delete-mobile-device-destructive) - Mobile Devices
+- [Delete old contacts](Tasks-GAM-Scripts-Ross-Scroggs#delete-old-contacts) - GAM Scripts (Ross Scroggs)
+- [Delete old file revisions (DESTRUCTIVE)](Tasks-Drive#delete-old-file-revisions-destructive) - Drive
+- [Delete OU (DESTRUCTIVE)](Tasks-Org-Units#delete-ou-destructive) - Org Units
+- [Delete printer (DESTRUCTIVE)](Tasks-Chrome-Printers#delete-printer-destructive) - Chrome Printers
+- [Delete schema (DESTRUCTIVE)](Tasks-Custom-Schemas#delete-schema-destructive) - Custom Schemas
+- [Delete send-as address](Tasks-Gmail#delete-send-as-address) - Gmail
+- [Delete shared contact (DESTRUCTIVE)](Tasks-Contacts#delete-shared-contact-destructive) - Contacts
+- [Delete Shared Drive (DESTRUCTIVE)](Tasks-Shared-Drives#delete-shared-drive-destructive) - Shared Drives
+- [Delete user (DESTRUCTIVE)](Tasks-Users#delete-user-destructive) - Users
+- [Deprovision (offboarding)](Tasks-Security#deprovision-offboarding) - Security
+- [Deprovision candidates: accounts suspended or archived for a while - CSV/Sheet](Tasks-Users#deprovision-candidates-accounts-suspended-or-archived-for-a-while---csvsheet) - Users
+- [Deprovision device (retire) (DESTRUCTIVE)](Tasks-Chromebooks#deprovision-device-retire-destructive) - Chromebooks
+- [Deprovision user (offboarding) (DESTRUCTIVE)](Tasks-Users#deprovision-user-offboarding-destructive) - Users
+- [Device activity report](Tasks-Chromebooks#device-activity-report) - Chromebooks
+- [Device counts (by OU / model / version) - CSV/Sheet](Tasks-Chromebooks#device-counts-by-ou--model--version---csvsheet) - Chromebooks
+- [Device info](Tasks-Cloud-Identity-Devices#device-info) - Cloud Identity Devices
+- [Device info by serial](Tasks-Chromebooks#device-info-by-serial) - Chromebooks
+- [Device telemetry (battery, storage, CPU, memory)](Tasks-Chromebooks#device-telemetry-battery-storage-cpu-memory) - Chromebooks
+- [Device user info](Tasks-Cloud-Identity-Devices#device-user-info) - Cloud Identity Devices
+- [Devices needing attention - CSV/Sheet](Tasks-Chromebooks#devices-needing-attention---csvsheet) - Chromebooks
+- [Disable / re-enable device](Tasks-Chromebooks#disable--re-enable-device) - Chromebooks
+- [Domain alias info](Tasks-Domains-and-Domain-Aliases#domain-alias-info) - Domains &amp; Domain Aliases
+- [Domain info](Tasks-Diagnostics#domain-info) - Diagnostics
+- [Domain info](Tasks-Domains-and-Domain-Aliases#domain-info) - Domains &amp; Domain Aliases
+- [Dormant / never-signed-in users report - CSV/Sheet](Tasks-Users#dormant--never-signed-in-users-report---csvsheet) - Users
+- [Download a file](Tasks-Drive#download-a-file) - Drive
+- [Download a Google Doc as JSON (Docs API)](Tasks-Google-Sheets-and-Docs#download-a-google-doc-as-json-docs-api) - Google Sheets &amp; Docs
+- [Download a Keep note's attachments](Tasks-Google-Tasks-and-Keep#download-a-keep-notes-attachments) - Google Tasks &amp; Keep
+- [Download a Takeout export bucket](Tasks-Vault#download-a-takeout-export-bucket) - Vault
+- [Download a user's profile photo](Tasks-Users#download-a-users-profile-photo) - Users
+- [Download device files (logs / screenshots)](Tasks-Chromebooks#download-device-files-logs--screenshots) - Chromebooks
+- [Download export](Tasks-Vault#download-export) - Vault
+- [Download one Cloud Storage file](Tasks-Vault#download-one-cloud-storage-file) - Vault
+- [Drive activity (7 days)](Tasks-Reports#drive-activity-7-days) - Reports
+- [Drive label info](Tasks-Drive#drive-label-info) - Drive
+- [Duplicate files (find, trash, put back)](Tasks-GAM-Scripts-Ross-Scroggs#duplicate-files-find-trash-put-back) - GAM Scripts (Ross Scroggs)
+- [Duplicate files in My Drive - find, trash, put back (workflow)](Tasks-Drive#duplicate-files-in-my-drive---find-trash-put-back-workflow) - Drive
+
+## E
+
+- [Edit a Chat message](Tasks-Google-Chat#edit-a-chat-message) - Google Chat
+- [Edit a DLP detector's URL or word list](Tasks-Access-and-Identity-SSO-CAA-Policies#edit-a-dlp-detectors-url-or-word-list) - Access &amp; Identity (SSO, CAA, Policies)
+- [Edit or publish an announcement](Tasks-Classroom#edit-or-publish-an-announcement) - Classroom
+- [Empty a calendar's trash (DESTRUCTIVE)](Tasks-Calendars#empty-a-calendars-trash-destructive) - Calendars
+- [Empty a Shared Drive - move everything to its trash, put back (workflow)](Tasks-Shared-Drives#empty-a-shared-drive---move-everything-to-its-trash-put-back-workflow) - Shared Drives
+- [Empty a user's Drive trash](Tasks-Drive#empty-a-users-drive-trash) - Drive
+- [Empty a user's Drive trash (DESTRUCTIVE)](Tasks-Drive#empty-a-users-drive-trash-destructive) - Drive
+- [Empty EVERYONE's Drive trash (reclaim storage) (DESTRUCTIVE)](Tasks-Drive#empty-everyones-drive-trash-reclaim-storage-destructive) - Drive
+- [Empty groups - no members, managers or owners (CSV/Sheet)](Tasks-Groups#empty-groups---no-members-managers-or-owners-csvsheet) - Groups
+- [Enable forwarding](Tasks-Gmail#enable-forwarding) - Gmail
+- [Enable or disable a CSE key pair](Tasks-Security#enable-or-disable-a-cse-key-pair) - Security
+- [End the meeting running in a space (DESTRUCTIVE)](Tasks-Google-Meet#end-the-meeting-running-in-a-space-destructive) - Google Meet
+- [Event details](Tasks-Calendars#event-details) - Calendars
+- [Events with one attendee per row](Tasks-GAM-Scripts-Ross-Scroggs#events-with-one-attendee-per-row) - GAM Scripts (Ross Scroggs)
+- [Every user with their groups - one row per user (CSV/Sheet)](Tasks-Groups#every-user-with-their-groups---one-row-per-user-csvsheet) - Groups
+- [Export a form's responses - CSV/Sheet](Tasks-Google-Forms#export-a-forms-responses---csvsheet) - Google Forms
+- [Export all aliases](Tasks-Aliases#export-all-aliases) - Aliases
+- [Export all groups](Tasks-Groups#export-all-groups) - Groups
+- [Export all groups + members](Tasks-Groups#export-all-groups--members) - Groups
+- [Export calendar sharing (CSV/Sheet)](Tasks-Calendars#export-calendar-sharing-csvsheet) - Calendars
+- [Export delegates (whole domain)](Tasks-Gmail#export-delegates-whole-domain) - Gmail
+- [Export devices to CSV/Sheet](Tasks-Chromebooks#export-devices-to-csvsheet) - Chromebooks
+- [Export EVERY address in the domain (users+groups+aliases) - CSV/Sheet](Tasks-Users#export-every-address-in-the-domain-usersgroupsaliases---csvsheet) - Users
+- [Export forwarding addresses (whole domain)](Tasks-Gmail#export-forwarding-addresses-whole-domain) - Gmail
+- [Export IMAP access status (whole domain) - CSV/Sheet](Tasks-Gmail#export-imap-access-status-whole-domain---csvsheet) - Gmail
+- [Export info](Tasks-Vault#export-info) - Vault
+- [Export matching messages to .eml files](Tasks-Gmail#export-matching-messages-to-eml-files) - Gmail
+- [Export POP access status (whole domain) - CSV/Sheet](Tasks-Gmail#export-pop-access-status-whole-domain---csvsheet) - Gmail
+- [Export users - advanced (query / fields / OU)](Tasks-Users#export-users---advanced-query--fields--ou) - Users
+- [Export users to CSV/Sheet](Tasks-Users#export-users-to-csvsheet) - Users
+
+## F
+
+- [Failed sign-in attempts (7 days)](Tasks-Reports#failed-sign-in-attempts-7-days) - Reports
+- [File details (full, with its folder path)](Tasks-Drive#file-details-full-with-its-folder-path) - Drive
+- [File info](Tasks-Drive#file-info) - Drive
+- [Files created per day by type](Tasks-GAM-Scripts-Ross-Scroggs#files-created-per-day-by-type) - GAM Scripts (Ross Scroggs)
+- [Files created per day, by type (CSV)](Tasks-Drive#files-created-per-day-by-type-csv) - Drive
+- [Files in a user's 'Shared with me' - owner and path (CSV/Sheet)](Tasks-Drive#files-in-a-users-shared-with-me---owner-and-path-csvsheet) - Drive
+- [Files that are NOT shared with anyone (CSV/Sheet)](Tasks-Drive#files-that-are-not-shared-with-anyone-csvsheet) - Drive
+- [Files that are shared - one row per file (CSV/Sheet)](Tasks-Drive#files-that-are-shared---one-row-per-file-csvsheet) - Drive
+- [Find &amp; PERMANENTLY delete a message from ONLY the mailboxes that have it](Tasks-Email-Cleanup#find--permanently-delete-a-message-from-only-the-mailboxes-that-have-it) - Email Cleanup
+- [Find devices (query)](Tasks-Chromebooks#find-devices-query) - Chromebooks
+- [Find dormant Drives (last-modified per user) - CSV/Sheet](Tasks-Drive#find-dormant-drives-last-modified-per-user---csvsheet) - Drive
+- [Find empty folders in a user's Drive - CSV/Sheet](Tasks-Drive#find-empty-folders-in-a-users-drive---csvsheet) - Drive
+- [Find outside sharing on Shared Drives - CSV report](Tasks-Drive#find-outside-sharing-on-shared-drives---csv-report) - Drive
+- [Find sharing (Shared Drives or users' My Drive) - CSV report](Tasks-Drive#find-sharing-shared-drives-or-users-my-drive---csv-report) - Drive
+- [Forward matching messages to someone](Tasks-Gmail#forward-matching-messages-to-someone) - Gmail
+- [Forwarding address info](Tasks-Gmail#forwarding-address-info) - Gmail
+- [Full incident-response workflow](Tasks-Email-Cleanup#full-incident-response-workflow) - Email Cleanup
+
+## G
+
+- [GAM version](Tasks-Diagnostics#gam-version) - Diagnostics
+- [GAM version (extended)](Tasks-Diagnostics#gam-version-extended) - Diagnostics
+- [Generate backup codes](Tasks-Security#generate-backup-codes) - Security
+- [Get a domain verification token](Tasks-Domains-and-Domain-Aliases#get-a-domain-verification-token) - Domains &amp; Domain Aliases
+- [Get the result of a device command](Tasks-Chromebooks#get-the-result-of-a-device-command) - Chromebooks
+- [Gmail filter details](Tasks-Gmail#gmail-filter-details) - Gmail
+- [Gmail filters forwarding outside your domains](Tasks-GAM-Scripts-Ross-Scroggs#gmail-filters-forwarding-outside-your-domains) - GAM Scripts (Ross Scroggs)
+- [Gmail filters that forward mail outside your domains (workflow)](Tasks-Gmail#gmail-filters-that-forward-mail-outside-your-domains-workflow) - Gmail
+- [Google Takeout exports - whole domain (CSV/Sheet)](Tasks-Compromised-Account#google-takeout-exports---whole-domain-csvsheet) - Compromised Account
+- [Grant calendar access](Tasks-Calendars#grant-calendar-access) - Calendars
+- [Group info](Tasks-Groups#group-info) - Groups
+- [Group info (Cloud Identity view)](Tasks-Groups#group-info-cloud-identity-view) - Groups
+- [Group members outside your domains - one per row (CSV/Sheet)](Tasks-Groups#group-members-outside-your-domains---one-per-row-csvsheet) - Groups
+- [Group settings - every group - CSV/Sheet](Tasks-Groups#group-settings---every-group---csvsheet) - Groups
+- [Group settings - one group (join, see, contact, find, post)](Tasks-Groups#group-settings---one-group-join-see-contact-find-post) - Groups
+- [Groups a user owns (CSV/Sheet)](Tasks-Groups#groups-a-user-owns-csvsheet) - Groups
+- [Groups with ONLY outside members (CSV/Sheet)](Tasks-Groups#groups-with-only-outside-members-csvsheet) - Groups
+- [Guardians with student emails (CSV/Sheet)](Tasks-GAM-Scripts-Ross-Scroggs#guardians-with-student-emails-csvsheet) - GAM Scripts (Ross Scroggs)
+
+## H
+
+- [Hide Shared Drive](Tasks-Shared-Drives#hide-shared-drive) - Shared Drives
+- [Hide/show in Global Address List](Tasks-Users#hideshow-in-global-address-list) - Users
+- [Hold info](Tasks-Vault#hold-info) - Vault
+- [How big is a folder? (disk usage) - CSV/Sheet](Tasks-Drive#how-big-is-a-folder-disk-usage---csvsheet) - Drive
+- [How many groups a domain has](Tasks-Groups#how-many-groups-a-domain-has) - Groups
+- [How many users and groups are in each group (CSV/Sheet)](Tasks-Groups#how-many-users-and-groups-are-in-each-group-csvsheet) - Groups
+
+## I
+
+- [Import a message from a file into a mailbox](Tasks-Gmail#import-a-message-from-a-file-into-a-mailbox) - Gmail
+- [Import an event by iCalUID (advanced)](Tasks-Calendars#import-an-event-by-icaluid-advanced) - Calendars
+- [Instance info](Tasks-Customer-Settings#instance-info) - Customer / Settings
+- [Invitation status for an address](Tasks-Users#invitation-status-for-an-address) - Users
+- [Invite a user to a course (invitation)](Tasks-Classroom#invite-a-user-to-a-course-invitation) - Classroom
+- [Invite an unmanaged account to join the organization](Tasks-Users#invite-an-unmanaged-account-to-join-the-organization) - Users
+- [Invite guardian](Tasks-Classroom#invite-guardian) - Classroom
+- [Is a user in a group? (check membership)](Tasks-Groups#is-a-user-in-a-group-check-membership) - Groups
+- [Is a user shown in the directory?](Tasks-Users#is-a-user-shown-in-the-directory) - Users
+- [Is a user suspended?](Tasks-Users#is-a-user-suspended) - Users
+- [Is mail being auto-forwarded out? (security check)](Tasks-Gmail#is-mail-being-auto-forwarded-out-security-check) - Gmail
+- [Is this a shortcut? (check)](Tasks-Drive#is-this-a-shortcut-check) - Drive
+- [Is this OU empty? (check before deleting)](Tasks-Org-Units#is-this-ou-empty-check-before-deleting) - Org Units
+
+## K
+
+- [Keep note details](Tasks-Google-Tasks-and-Keep#keep-note-details) - Google Tasks &amp; Keep
+
+## L
+
+- [Labels with message counts - CSV/Sheet](Tasks-Gmail#labels-with-message-counts---csvsheet) - Gmail
+- [Last message sent to each group](Tasks-GAM-Scripts-Ross-Scroggs#last-message-sent-to-each-group) - GAM Scripts (Ross Scroggs)
+- [Last message sent to each group - find unused groups (CSV)](Tasks-Groups#last-message-sent-to-each-group---find-unused-groups-csv) - Groups
+- [Let a group have outside (external) members](Tasks-Groups#let-a-group-have-outside-external-members) - Groups
+- [Let a user or group use a Drive label](Tasks-Drive#let-a-user-or-group-use-a-drive-label) - Drive
+- [Licenses held by a set of users (CSV/Sheet)](Tasks-Licenses#licenses-held-by-a-set-of-users-csvsheet) - Licenses
+- [List a file's revisions (CSV/Sheet)](Tasks-Drive#list-a-files-revisions-csvsheet) - Drive
+- [List a file's sharing (ACLs)](Tasks-Drive#list-a-files-sharing-acls) - Drive
+- [List a user's 'Other contacts' (CSV/Sheet)](Tasks-Contacts#list-a-users-other-contacts-csvsheet) - Contacts
+- [List a user's Analytics account summaries - CSV/Sheet](Tasks-Marketing-and-Analytics#list-a-users-analytics-account-summaries---csvsheet) - Marketing &amp; Analytics
+- [List a user's Analytics data streams - CSV/Sheet](Tasks-Marketing-and-Analytics#list-a-users-analytics-data-streams---csvsheet) - Marketing &amp; Analytics
+- [List a user's Analytics properties - CSV/Sheet](Tasks-Marketing-and-Analytics#list-a-users-analytics-properties---csvsheet) - Marketing &amp; Analytics
+- [List a user's Business Profile accounts - CSV/Sheet](Tasks-Marketing-and-Analytics#list-a-users-business-profile-accounts---csvsheet) - Marketing &amp; Analytics
+- [List a user's calendars (CSV/Sheet)](Tasks-Calendars#list-a-users-calendars-csvsheet) - Calendars
+- [List a user's contact delegates - CSV/Sheet](Tasks-Contacts#list-a-users-contact-delegates---csvsheet) - Contacts
+- [List a user's contact groups (CSV/Sheet)](Tasks-Contacts#list-a-users-contact-groups-csvsheet) - Contacts
+- [List a user's CSE identities - CSV/Sheet](Tasks-Security#list-a-users-cse-identities---csvsheet) - Security
+- [List a user's CSE key pairs - CSV/Sheet](Tasks-Security#list-a-users-cse-key-pairs---csvsheet) - Security
+- [List a user's Data Studio (Looker Studio) permissions - CSV/Sheet](Tasks-Marketing-and-Analytics#list-a-users-data-studio-looker-studio-permissions---csvsheet) - Marketing &amp; Analytics
+- [List a user's files](Tasks-Drive#list-a-users-files) - Drive
+- [List a user's Google Analytics accounts - CSV/Sheet](Tasks-Marketing-and-Analytics#list-a-users-google-analytics-accounts---csvsheet) - Marketing &amp; Analytics
+- [List a user's Google Keep notes - CSV/Sheet](Tasks-Google-Tasks-and-Keep#list-a-users-google-keep-notes---csvsheet) - Google Tasks &amp; Keep
+- [List a user's Google Tasks - CSV/Sheet](Tasks-Google-Tasks-and-Keep#list-a-users-google-tasks---csvsheet) - Google Tasks &amp; Keep
+- [List a user's Google Tasks lists - CSV/Sheet](Tasks-Google-Tasks-and-Keep#list-a-users-google-tasks-lists---csvsheet) - Google Tasks &amp; Keep
+- [List a user's Meet conferences - CSV/Sheet](Tasks-Google-Meet#list-a-users-meet-conferences---csvsheet) - Google Meet
+- [List a user's personal contacts (CSV/Sheet)](Tasks-Contacts#list-a-users-personal-contacts-csvsheet) - Contacts
+- [List a user's S/MIME certificates - CSV/Sheet](Tasks-Security#list-a-users-smime-certificates---csvsheet) - Security
+- [List a user's Search Console sites - CSV/Sheet](Tasks-Marketing-and-Analytics#list-a-users-search-console-sites---csvsheet) - Marketing &amp; Analytics
+- [List a user's Tag Manager accounts - CSV/Sheet](Tasks-Marketing-and-Analytics#list-a-users-tag-manager-accounts---csvsheet) - Marketing &amp; Analytics
+- [List a user's verified web resources - CSV/Sheet](Tasks-Marketing-and-Analytics#list-a-users-verified-web-resources---csvsheet) - Marketing &amp; Analytics
+- [List a user's YouTube channels - CSV/Sheet](Tasks-Marketing-and-Analytics#list-a-users-youtube-channels---csvsheet) - Marketing &amp; Analytics
+- [List admin role assignments](Tasks-Admin-Roles-and-Privileges#list-admin-role-assignments) - Admin Roles &amp; Privileges
+- [List admin roles](Tasks-Admin-Roles-and-Privileges#list-admin-roles) - Admin Roles &amp; Privileges
+- [List alert feedback - CSV/Sheet](Tasks-Security#list-alert-feedback---csvsheet) - Security
+- [List all Chat spaces (admin) - CSV/Sheet](Tasks-Google-Chat#list-all-chat-spaces-admin---csvsheet) - Google Chat
+- [List allowlisted domains - CSV/Sheet](Tasks-Access-and-Identity-SSO-CAA-Policies#list-allowlisted-domains---csvsheet) - Access &amp; Identity (SSO, CAA, Policies)
+- [List announcements (CSV/Sheet)](Tasks-Classroom#list-announcements-csvsheet) - Classroom
+- [List available license SKUs (names GAM accepts)](Tasks-Licenses#list-available-license-skus-names-gam-accepts) - Licenses
+- [List browser enrollment tokens - CSV/Sheet](Tasks-Chrome-Browsers-and-Policies#list-browser-enrollment-tokens---csvsheet) - Chrome Browsers &amp; Policies
+- [List buildings](Tasks-Buildings-Features-and-Rooms#list-buildings) - Buildings, Features &amp; Rooms
+- [List calendar resources (rooms)](Tasks-Buildings-Features-and-Rooms#list-calendar-resources-rooms) - Buildings, Features &amp; Rooms
+- [List channel customer entitlements - CSV/Sheet](Tasks-Reseller-Channel#list-channel-customer-entitlements---csvsheet) - Reseller / Channel
+- [List channel customers - CSV/Sheet](Tasks-Reseller-Channel#list-channel-customers---csvsheet) - Reseller / Channel
+- [List channel offers - CSV/Sheet](Tasks-Reseller-Channel#list-channel-offers---csvsheet) - Reseller / Channel
+- [List channel products - CSV/Sheet](Tasks-Reseller-Channel#list-channel-products---csvsheet) - Reseller / Channel
+- [List channel SKUs - CSV/Sheet](Tasks-Reseller-Channel#list-channel-skus---csvsheet) - Reseller / Channel
+- [List Cloud Identity policies - CSV/Sheet](Tasks-Access-and-Identity-SSO-CAA-Policies#list-cloud-identity-policies---csvsheet) - Access &amp; Identity (SSO, CAA, Policies)
+- [List comments on a file - CSV/Sheet](Tasks-Drive#list-comments-on-a-file---csvsheet) - Drive
+- [List Context-Aware Access levels - CSV/Sheet](Tasks-Access-and-Identity-SSO-CAA-Policies#list-context-aware-access-levels---csvsheet) - Access &amp; Identity (SSO, CAA, Policies)
+- [List course materials (CSV/Sheet)](Tasks-Classroom#list-course-materials-csvsheet) - Classroom
+- [List course participants](Tasks-Classroom#list-course-participants) - Classroom
+- [List courses (by teacher)](Tasks-Classroom#list-courses-by-teacher) - Classroom
+- [List coursework/assignments (CSV/Sheet)](Tasks-Classroom#list-courseworkassignments-csvsheet) - Classroom
+- [List custom Chat emoji - CSV/Sheet](Tasks-Google-Chat#list-custom-chat-emoji---csvsheet) - Google Chat
+- [List data transfers](Tasks-Data-Transfers#list-data-transfers) - Data Transfers
+- [List device users (CSV/Sheet)](Tasks-Cloud-Identity-Devices#list-device-users-csvsheet) - Cloud Identity Devices
+- [List devices (CSV/Sheet)](Tasks-Cloud-Identity-Devices#list-devices-csvsheet) - Cloud Identity Devices
+- [List directory profiles (People API) - CSV/Sheet](Tasks-Users#list-directory-profiles-people-api---csvsheet) - Users
+- [List domain aliases](Tasks-Domains-and-Domain-Aliases#list-domain-aliases) - Domains &amp; Domain Aliases
+- [List domain contacts - People API (CSV/Sheet)](Tasks-Contacts#list-domain-contacts---people-api-csvsheet) - Contacts
+- [List domain shared contacts](Tasks-Contacts#list-domain-shared-contacts) - Contacts
+- [List domains](Tasks-Domains-and-Domain-Aliases#list-domains) - Domains &amp; Domain Aliases
+- [List Drive labels (classification labels) - CSV/Sheet](Tasks-Drive#list-drive-labels-classification-labels---csvsheet) - Drive
+- [List email monitors on a mailbox](Tasks-Security#list-email-monitors-on-a-mailbox) - Security
+- [List enrolled Chrome BROWSERS (not Chromebooks) - CSV/Sheet](Tasks-Chromebooks#list-enrolled-chrome-browsers-not-chromebooks---csvsheet) - Chromebooks
+- [List events](Tasks-Calendars#list-events) - Calendars
+- [List EVERYONE in a group, including nested groups - CSV/Sheet](Tasks-Groups#list-everyone-in-a-group-including-nested-groups---csvsheet) - Groups
+- [List exports](Tasks-Vault#list-exports) - Vault
+- [List features](Tasks-Buildings-Features-and-Rooms#list-features) - Buildings, Features &amp; Rooms
+- [List group members](Tasks-Common-Tasks#list-group-members) - Common Tasks
+- [List group members with expirations - CSV/Sheet](Tasks-Groups#list-group-members-with-expirations---csvsheet) - Groups
+- [List groups with Cloud Identity details - CSV/Sheet](Tasks-Groups#list-groups-with-cloud-identity-details---csvsheet) - Groups
+- [List guardians](Tasks-Classroom#list-guardians) - Classroom
+- [List holds](Tasks-Vault#list-holds) - Vault
+- [List inbound SSO profiles - CSV/Sheet](Tasks-Access-and-Identity-SSO-CAA-Policies#list-inbound-sso-profiles---csvsheet) - Access &amp; Identity (SSO, CAA, Policies)
+- [List installed Chrome apps &amp; extensions - CSV/Sheet](Tasks-Chrome-Browsers-and-Policies#list-installed-chrome-apps--extensions---csvsheet) - Chrome Browsers &amp; Policies
+- [List managed Chrome profiles - CSV/Sheet](Tasks-Chrome-Browsers-and-Policies#list-managed-chrome-profiles---csvsheet) - Chrome Browsers &amp; Policies
+- [List matters](Tasks-Vault#list-matters) - Vault
+- [List members](Tasks-Groups#list-members) - Groups
+- [List members by ROLE (one or more groups) - CSV/Sheet](Tasks-Groups#list-members-by-role-one-or-more-groups---csvsheet) - Groups
+- [List members of a Chat space (admin) - CSV/Sheet](Tasks-Google-Chat#list-members-of-a-chat-space-admin---csvsheet) - Google Chat
+- [List members of a Shared Drive](Tasks-Shared-Drives#list-members-of-a-shared-drive) - Shared Drives
+- [List messages in a Chat space - CSV/Sheet](Tasks-Google-Chat#list-messages-in-a-chat-space---csvsheet) - Google Chat
+- [List mobile devices](Tasks-Mobile-Devices#list-mobile-devices) - Mobile Devices
+- [List OUs (CSV/Sheet)](Tasks-Org-Units#list-ous-csvsheet) - Org Units
+- [List participants of a meeting (attendance) - CSV/Sheet](Tasks-Google-Meet#list-participants-of-a-meeting-attendance---csvsheet) - Google Meet
+- [List pending Classroom invitations (CSV/Sheet)](Tasks-Classroom#list-pending-classroom-invitations-csvsheet) - Classroom
+- [List pending user invitations - CSV/Sheet](Tasks-Users#list-pending-user-invitations---csvsheet) - Users
+- [List printer models](Tasks-Chrome-Printers#list-printer-models) - Chrome Printers
+- [List printers](Tasks-Chrome-Printers#list-printers) - Chrome Printers
+- [List privileges](Tasks-Admin-Roles-and-Privileges#list-privileges) - Admin Roles &amp; Privileges
+- [List recordings of a meeting - CSV/Sheet](Tasks-Google-Meet#list-recordings-of-a-meeting---csvsheet) - Google Meet
+- [List requests (CSV)](Tasks-Public-Information-Requests#list-requests-csv) - Public Information Requests
+- [List reseller subscriptions - CSV/Sheet](Tasks-Reseller-Channel#list-reseller-subscriptions---csvsheet) - Reseller / Channel
+- [List saved queries (CSV/Sheet)](Tasks-Vault#list-saved-queries-csvsheet) - Vault
+- [List schemas](Tasks-Custom-Schemas#list-schemas) - Custom Schemas
+- [List Shared Drive memberships (ACLs)](Tasks-Shared-Drives#list-shared-drive-memberships-acls) - Shared Drives
+- [List Shared Drive organizers/managers (CSV/Sheet)](Tasks-Shared-Drives#list-shared-drive-organizersmanagers-csvsheet) - Shared Drives
+- [List Shared Drives](Tasks-Shared-Drives#list-shared-drives) - Shared Drives
+- [List Shared Drives grouped by OU (CSV/Sheet)](Tasks-Shared-Drives#list-shared-drives-grouped-by-ou-csvsheet) - Shared Drives
+- [List SSO assignments - CSV/Sheet](Tasks-Access-and-Identity-SSO-CAA-Policies#list-sso-assignments---csvsheet) - Access &amp; Identity (SSO, CAA, Policies)
+- [List SSO signing certificates](Tasks-Access-and-Identity-SSO-CAA-Policies#list-sso-signing-certificates) - Access &amp; Identity (SSO, CAA, Policies)
+- [List student groups (CSV/Sheet)](Tasks-Classroom#list-student-groups-csvsheet) - Classroom
+- [List student work submissions (CSV/Sheet)](Tasks-Classroom#list-student-work-submissions-csvsheet) - Classroom
+- [List student-group members in a course - CSV/Sheet](Tasks-Classroom#list-student-group-members-in-a-course---csvsheet) - Classroom
+- [List Tag Manager containers - CSV/Sheet](Tasks-Marketing-and-Analytics#list-tag-manager-containers---csvsheet) - Marketing &amp; Analytics
+- [List Tag Manager tags - CSV/Sheet](Tasks-Marketing-and-Analytics#list-tag-manager-tags---csvsheet) - Marketing &amp; Analytics
+- [List Tag Manager user permissions - CSV/Sheet](Tasks-Marketing-and-Analytics#list-tag-manager-user-permissions---csvsheet) - Marketing &amp; Analytics
+- [List Tag Manager workspaces - CSV/Sheet](Tasks-Marketing-and-Analytics#list-tag-manager-workspaces---csvsheet) - Marketing &amp; Analytics
+- [List the Chat spaces a user is in - CSV/Sheet](Tasks-Google-Chat#list-the-chat-spaces-a-user-is-in---csvsheet) - Google Chat
+- [List topics (CSV/Sheet)](Tasks-Classroom#list-topics-csvsheet) - Classroom
+- [List transcripts of a meeting - CSV/Sheet](Tasks-Google-Meet#list-transcripts-of-a-meeting---csvsheet) - Google Meet
+- [List transferable apps](Tasks-Data-Transfers#list-transferable-apps) - Data Transfers
+- [List usage report parameters - CSV/Sheet](Tasks-Reports#list-usage-report-parameters---csvsheet) - Reports
+- [List users with a specific license](Tasks-Licenses#list-users-with-a-specific-license) - Licenses
+- [List verified sites and domains](Tasks-Domains-and-Domain-Aliases#list-verified-sites-and-domains) - Domains &amp; Domain Aliases
+- [List who can use a Drive label - CSV/Sheet](Tasks-Drive#list-who-can-use-a-drive-label---csvsheet) - Drive
+- [Lock or unlock a group](Tasks-Groups#lock-or-unlock-a-group) - Groups
+- [Lock out several compromised accounts at once (DESTRUCTIVE)](Tasks-Compromised-Account#lock-out-several-compromised-accounts-at-once-destructive) - Compromised Account
+- [Login activity (3 days)](Tasks-Reports#login-activity-3-days) - Reports
+- [Look up Chrome policy schemas](Tasks-Chrome-Browsers-and-Policies#look-up-chrome-policy-schemas) - Chrome Browsers &amp; Policies
+
+## M
+
+- [Mailbox takeover audit (one user)](Tasks-Security#mailbox-takeover-audit-one-user) - Security
+- [Make a domain the primary domain (DESTRUCTIVE)](Tasks-Domains-and-Domain-Aliases#make-a-domain-the-primary-domain-destructive) - Domains &amp; Domain Aliases
+- [Make an existing group a security group (DESTRUCTIVE)](Tasks-Groups#make-an-existing-group-a-security-group-destructive) - Groups
+- [Make an S/MIME certificate the default](Tasks-Security#make-an-smime-certificate-the-default) - Security
+- [Mark messages as spam (DESTRUCTIVE)](Tasks-Gmail#mark-messages-as-spam-destructive) - Gmail
+- [Matter info](Tasks-Vault#matter-info) - Vault
+- [Meet space info](Tasks-Google-Meet#meet-space-info) - Google Meet
+- [Members of every Shared Drive - one per row (CSV/Sheet)](Tasks-Shared-Drives#members-of-every-shared-drive---one-per-row-csvsheet) - Shared Drives
+- [Messages per sender](Tasks-GAM-Scripts-Ross-Scroggs#messages-per-sender) - GAM Scripts (Ross Scroggs)
+- [Mobile device info](Tasks-Mobile-Devices#mobile-device-info) - Mobile Devices
+- [Modify a calendar's settings (advanced)](Tasks-Calendars#modify-a-calendars-settings-advanced) - Calendars
+- [Move 'Class of' Chromebook OUs up a grade (yearly rollover)](Tasks-Chromebooks#move-class-of-chromebook-ous-up-a-grade-yearly-rollover) - Chromebooks
+- [Move a file/folder](Tasks-Drive#move-a-filefolder) - Drive
+- [Move a task (reorder or make it a subtask)](Tasks-Google-Tasks-and-Keep#move-a-task-reorder-or-make-it-a-subtask) - Google Tasks &amp; Keep
+- [Move a user's Drive INTO a NEW Shared Drive (workflow)](Tasks-Shared-Drives#move-a-users-drive-into-a-new-shared-drive-workflow) - Shared Drives
+- [Move a user's events to another calendar (e.g. a leaving staff member)](Tasks-Calendars#move-a-users-events-to-another-calendar-eg-a-leaving-staff-member) - Calendars
+- [Move an alias to another user or group](Tasks-Aliases#move-an-alias-to-another-user-or-group) - Aliases
+- [Move Chrome browsers to an OU](Tasks-Chrome-Browsers-and-Policies#move-chrome-browsers-to-an-ou) - Chrome Browsers &amp; Policies
+- [Move Chromebooks up a grade in grade-named OUs (yearly rollover)](Tasks-Chromebooks#move-chromebooks-up-a-grade-in-grade-named-ous-yearly-rollover) - Chromebooks
+- [Move device to OU](Tasks-Chromebooks#move-device-to-ou) - Chromebooks
+- [Move event(s) to another calendar (advanced)](Tasks-Calendars#move-events-to-another-calendar-advanced) - Calendars
+- [Move user to OU](Tasks-Users#move-user-to-ou) - Users
+- [Move users into OU](Tasks-Org-Units#move-users-into-ou) - Org Units
+- [My Drive files anyone or a domain can find](Tasks-GAM-Scripts-Ross-Scroggs#my-drive-files-anyone-or-a-domain-can-find) - GAM Scripts (Ross Scroggs)
+- [My Drive files shared by link](Tasks-GAM-Scripts-Ross-Scroggs#my-drive-files-shared-by-link) - GAM Scripts (Ross Scroggs)
+- [My Drive files shared only with suspended or archived users](Tasks-GAM-Scripts-Ross-Scroggs#my-drive-files-shared-only-with-suspended-or-archived-users) - GAM Scripts (Ross Scroggs)
+- [My Drive files shared outside your domains](Tasks-GAM-Scripts-Ross-Scroggs#my-drive-files-shared-outside-your-domains) - GAM Scripts (Ross Scroggs)
+- [My Drive files shared with anyone](Tasks-GAM-Scripts-Ross-Scroggs#my-drive-files-shared-with-anyone) - GAM Scripts (Ross Scroggs)
+- [My Drive files shared with chosen domains](Tasks-GAM-Scripts-Ross-Scroggs#my-drive-files-shared-with-chosen-domains) - GAM Scripts (Ross Scroggs)
+- [My Drive files shared with chosen groups](Tasks-GAM-Scripts-Ross-Scroggs#my-drive-files-shared-with-chosen-groups) - GAM Scripts (Ross Scroggs)
+- [My Drive files shared with chosen users (or a CSV list)](Tasks-GAM-Scripts-Ross-Scroggs#my-drive-files-shared-with-chosen-users-or-a-csv-list) - GAM Scripts (Ross Scroggs)
+- [My Drive files shared with people who have no account here](Tasks-GAM-Scripts-Ross-Scroggs#my-drive-files-shared-with-people-who-have-no-account-here) - GAM Scripts (Ross Scroggs)
+- [My Drive sharing with deleted users or groups](Tasks-GAM-Scripts-Ross-Scroggs#my-drive-sharing-with-deleted-users-or-groups) - GAM Scripts (Ross Scroggs)
+
+## O
+
+- [OAuth info](Tasks-Diagnostics#oauth-info) - Diagnostics
+- [Open or close a form for responses](Tasks-Google-Forms#open-or-close-a-form-for-responses) - Google Forms
+- [OU info (details and users)](Tasks-Org-Units#ou-info-details-and-users) - Org Units
+
+## P
+
+- [Password, recovery and 2SV changes - whole domain (CSV/Sheet)](Tasks-Compromised-Account#password-recovery-and-2sv-changes---whole-domain-csvsheet) - Compromised Account
+- [PERMANENTLY delete a file from EVERYONE's Drive (by name or ID)](Tasks-Drive#permanently-delete-a-file-from-everyones-drive-by-name-or-id) - Drive
+- [Permanently destroy a CSE key pair (DESTRUCTIVE)](Tasks-Security#permanently-destroy-a-cse-key-pair-destructive) - Security
+- [Permanently purge a trashed file (DESTRUCTIVE)](Tasks-Drive#permanently-purge-a-trashed-file-destructive) - Drive
+- [Plain-text vacation replies to HTML - find, convert, put back (workflow)](Tasks-Gmail#plain-text-vacation-replies-to-html---find-convert-put-back-workflow) - Gmail
+- [Post a message as the GAM Chat bot](Tasks-Google-Chat#post-a-message-as-the-gam-chat-bot) - Google Chat
+- [Post a message in a Chat space (as a user)](Tasks-Google-Chat#post-a-message-in-a-chat-space-as-a-user) - Google Chat
+- [Post an announcement to a class](Tasks-Classroom#post-an-announcement-to-a-class) - Classroom
+- [Powerwash device (DESTRUCTIVE)](Tasks-Chromebooks#powerwash-device-destructive) - Chromebooks
+- [Printer info](Tasks-Chrome-Printers#printer-info) - Chrome Printers
+- [Protected ranges in Google Sheets - find, remove, put back, copy editors (workflow)](Tasks-Google-Sheets-and-Docs#protected-ranges-in-google-sheets---find-remove-put-back-copy-editors-workflow) - Google Sheets &amp; Docs
+- [Purge specific events permanently (DESTRUCTIVE)](Tasks-Calendars#purge-specific-events-permanently-destructive) - Calendars
+- [Put back sharing from an undo file](Tasks-Drive#put-back-sharing-from-an-undo-file) - Drive
+
+## R
+
+- [Rate an alert (feedback)](Tasks-Security#rate-an-alert-feedback) - Security
+- [Reactivate (restore) an archived course](Tasks-Classroom#reactivate-restore-an-archived-course) - Classroom
+- [Read a range from a Sheet - CSV/Sheet](Tasks-Google-Sheets-and-Docs#read-a-range-from-a-sheet---csvsheet) - Google Sheets &amp; Docs
+- [Reboot device](Tasks-Chromebooks#reboot-device) - Chromebooks
+- [Register a company-owned device (advanced)](Tasks-Cloud-Identity-Devices#register-a-company-owned-device-advanced) - Cloud Identity Devices
+- [Remove a bad address from EVERYONE's 'Other contacts' (DESTRUCTIVE)](Tasks-Contacts#remove-a-bad-address-from-everyones-other-contacts-destructive) - Contacts
+- [Remove a calendar from a user's list](Tasks-Calendars#remove-a-calendar-from-a-users-list) - Calendars
+- [Remove a Chrome policy from an OU (inherit again) (DESTRUCTIVE)](Tasks-Chrome-Browsers-and-Policies#remove-a-chrome-policy-from-an-ou-inherit-again-destructive) - Chrome Browsers &amp; Policies
+- [Remove a contact delegate (DESTRUCTIVE)](Tasks-Contacts#remove-a-contact-delegate-destructive) - Contacts
+- [Remove a field from a schema (DESTRUCTIVE)](Tasks-Custom-Schemas#remove-a-field-from-a-schema-destructive) - Custom Schemas
+- [Remove a guardian link (DESTRUCTIVE)](Tasks-Classroom#remove-a-guardian-link-destructive) - Classroom
+- [Remove a member from a Chat space (admin) (DESTRUCTIVE)](Tasks-Google-Chat#remove-a-member-from-a-chat-space-admin-destructive) - Google Chat
+- [Remove a member from a student group](Tasks-Classroom#remove-a-member-from-a-student-group) - Classroom
+- [Remove a person from everyone's contacts (DESTRUCTIVE)](Tasks-Contacts#remove-a-person-from-everyones-contacts-destructive) - Contacts
+- [Remove a person from future events (DESTRUCTIVE)](Tasks-Calendars#remove-a-person-from-future-events-destructive) - Calendars
+- [Remove a student's guardians (DESTRUCTIVE)](Tasks-Classroom#remove-a-students-guardians-destructive) - Classroom
+- [Remove a user or group from a Drive label (DESTRUCTIVE)](Tasks-Drive#remove-a-user-or-group-from-a-drive-label-destructive) - Drive
+- [Remove access to an OUTSIDE file (not owned by us) - by name or ID](Tasks-Drive#remove-access-to-an-outside-file-not-owned-by-us---by-name-or-id) - Drive
+- [Remove admin assignment (DESTRUCTIVE)](Tasks-Admin-Roles-and-Privileges#remove-admin-assignment-destructive) - Admin Roles &amp; Privileges
+- [Remove ALL members (DESTRUCTIVE)](Tasks-Groups#remove-all-members-destructive) - Groups
+- [Remove an allowlisted domain (DESTRUCTIVE)](Tasks-Access-and-Identity-SSO-CAA-Policies#remove-an-allowlisted-domain-destructive) - Access &amp; Identity (SSO, CAA, Policies)
+- [Remove an event from EVERYONE's calendar (phishing invite) (DESTRUCTIVE)](Tasks-Calendars#remove-an-event-from-everyones-calendar-phishing-invite-destructive) - Calendars
+- [Remove an SSO assignment (DESTRUCTIVE)](Tasks-Access-and-Identity-SSO-CAA-Policies#remove-an-sso-assignment-destructive) - Access &amp; Identity (SSO, CAA, Policies)
+- [Remove calendar access (DESTRUCTIVE)](Tasks-Calendars#remove-calendar-access-destructive) - Calendars
+- [Remove course alias](Tasks-Classroom#remove-course-alias) - Classroom
+- [Remove Data Studio (Looker Studio) sharing (DESTRUCTIVE)](Tasks-Marketing-and-Analytics#remove-data-studio-looker-studio-sharing-destructive) - Marketing &amp; Analytics
+- [Remove delegate](Tasks-Gmail#remove-delegate) - Gmail
+- [Remove duplicate personal contacts (DESTRUCTIVE)](Tasks-Contacts#remove-duplicate-personal-contacts-destructive) - Contacts
+- [Remove license from user](Tasks-Licenses#remove-license-from-user) - Licenses
+- [Remove member](Tasks-Groups#remove-member) - Groups
+- [Remove member from Shared Drive (DESTRUCTIVE)](Tasks-Shared-Drives#remove-member-from-shared-drive-destructive) - Shared Drives
+- [Remove old addresses from users' contacts - find, delete (workflow)](Tasks-Contacts#remove-old-addresses-from-users-contacts---find-delete-workflow) - Contacts
+- [Remove out-of-office / working location / focus time (DESTRUCTIVE)](Tasks-Calendars#remove-out-of-office--working-location--focus-time-destructive) - Calendars
+- [Remove outside sharing listed in a report (DESTRUCTIVE)](Tasks-Drive#remove-outside-sharing-listed-in-a-report-destructive) - Drive
+- [Remove student from course](Tasks-Classroom#remove-student-from-course) - Classroom
+- [Remove teacher from course](Tasks-Classroom#remove-teacher-from-course) - Classroom
+- [Rename a feature](Tasks-Buildings-Features-and-Rooms#rename-a-feature) - Buildings, Features &amp; Rooms
+- [Rename a file or folder](Tasks-Drive#rename-a-file-or-folder) - Drive
+- [Rename a Gmail label](Tasks-Gmail#rename-a-gmail-label) - Gmail
+- [Rename a student group](Tasks-Classroom#rename-a-student-group) - Classroom
+- [Rename a task list](Tasks-Google-Tasks-and-Keep#rename-a-task-list) - Google Tasks &amp; Keep
+- [Rename or describe a Chat space](Tasks-Google-Chat#rename-or-describe-a-chat-space) - Google Chat
+- [Rename or edit a custom admin role](Tasks-Admin-Roles-and-Privileges#rename-or-edit-a-custom-admin-role) - Admin Roles &amp; Privileges
+- [Rename or merge labels by pattern (advanced)](Tasks-Gmail#rename-or-merge-labels-by-pattern-advanced) - Gmail
+- [Rename Shared Drive](Tasks-Shared-Drives#rename-shared-drive) - Shared Drives
+- [Rename user (display name)](Tasks-Users#rename-user-display-name) - Users
+- [Reopen matter](Tasks-Vault#reopen-matter) - Vault
+- [Replace a domain in a user's contacts](Tasks-Contacts#replace-a-domain-in-a-users-contacts) - Contacts
+- [Replace a file's contents from a file on this PC](Tasks-Drive#replace-a-files-contents-from-a-file-on-this-pc) - Drive
+- [Reseller customer info](Tasks-Reseller-Channel#reseller-customer-info) - Reseller / Channel
+- [Reseller subscription info](Tasks-Reseller-Channel#reseller-subscription-info) - Reseller / Channel
+- [Reset password](Tasks-Users#reset-password) - Users
+- [Respond to a compromised account (guided)](Tasks-Compromised-Account#respond-to-a-compromised-account-guided) - Compromised Account
+- [Restore (untrash) a file](Tasks-Drive#restore-untrash-a-file) - Drive
+- [Restore (untrash) files matching a query](Tasks-Drive#restore-untrash-files-matching-a-query) - Drive
+- [Restore (untrash) messages](Tasks-Gmail#restore-untrash-messages) - Gmail
+- [Restore a deleted alert](Tasks-Security#restore-a-deleted-alert) - Security
+- [Retire Chromebooks: wipe, then deprovision (DESTRUCTIVE)](Tasks-Chromebooks#retire-chromebooks-wipe-then-deprovision-destructive) - Chromebooks
+- [Revoke a browser enrollment token (DESTRUCTIVE)](Tasks-Chrome-Browsers-and-Policies#revoke-a-browser-enrollment-token-destructive) - Chrome Browsers &amp; Policies
+- [Revoke one app's access](Tasks-Security#revoke-one-apps-access) - Security
+- [Room / resource info](Tasks-Buildings-Features-and-Rooms#room--resource-info) - Buildings, Features &amp; Rooms
+- [Rotate GAM's service-account key (DESTRUCTIVE)](Tasks-OAuth-Setup#rotate-gams-service-account-key-destructive) - OAuth Setup
+
+## S
+
+- [Saved query info](Tasks-Vault#saved-query-info) - Vault
+- [Schema info](Tasks-Custom-Schemas#schema-info) - Custom Schemas
+- [Search a user's Chat messages - CSV/Sheet](Tasks-Google-Chat#search-a-users-chat-messages---csvsheet) - Google Chat
+- [Search mailboxes (preview)](Tasks-Email-Cleanup#search-mailboxes-preview) - Email Cleanup
+- [Search messages (preview)](Tasks-Gmail#search-messages-preview) - Gmail
+- [Security settings by OU - 2-Step Verification, passwords, sessions (CSV)](Tasks-Access-and-Identity-SSO-CAA-Policies#security-settings-by-ou---2-step-verification-passwords-sessions-csv) - Access &amp; Identity (SSO, CAA, Policies)
+- [Send a command to a Chrome profile (clear cache / cookies)](Tasks-Chrome-Browsers-and-Policies#send-a-command-to-a-chrome-profile-clear-cache--cookies) - Chrome Browsers &amp; Policies
+- [Send alerts to a Pub/Sub topic](Tasks-Security#send-alerts-to-a-pubsub-topic) - Security
+- [Send an email as a user](Tasks-Gmail#send-an-email-as-a-user) - Gmail
+- [Send-as info](Tasks-Gmail#send-as-info) - Gmail
+- [Set a Chrome policy for an OU](Tasks-Chrome-Browsers-and-Policies#set-a-chrome-policy-for-an-ou) - Chrome Browsers &amp; Policies
+- [Set a user's Chat status](Tasks-Google-Chat#set-a-users-chat-status) - Google Chat
+- [Set a user's profile photo from a file](Tasks-Users#set-a-users-profile-photo-from-a-file) - Users
+- [Set a user's schema value](Tasks-Custom-Schemas#set-a-users-schema-value) - Custom Schemas
+- [Set a user's working location](Tasks-Calendars#set-a-users-working-location) - Calendars
+- [Set device volume](Tasks-Chromebooks#set-device-volume) - Chromebooks
+- [Set mailbox language](Tasks-Gmail#set-mailbox-language) - Gmail
+- [Set recovery email](Tasks-Users#set-recovery-email) - Users
+- [Set recovery phone](Tasks-Users#set-recovery-phone) - Users
+- [Set signature](Tasks-Gmail#set-signature) - Gmail
+- [Set up an administrator (account, roles, OUs)](Tasks-Users#set-up-an-administrator-account-roles-ous) - Users
+- [Set vacation responder](Tasks-Gmail#set-vacation-responder) - Gmail
+- [Share a file/folder](Tasks-Drive#share-a-filefolder) - Drive
+- [Share a Keep note](Tasks-Google-Tasks-and-Keep#share-a-keep-note) - Google Tasks &amp; Keep
+- [Share Data Studio (Looker Studio) assets with someone](Tasks-Marketing-and-Analytics#share-data-studio-looker-studio-assets-with-someone) - Marketing &amp; Analytics
+- [Shared Drive details (admin)](Tasks-Shared-Drives#shared-drive-details-admin) - Shared Drives
+- [Shared Drive file counts and storage](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-file-counts-and-storage) - GAM Scripts (Ross Scroggs)
+- [Shared Drive file lists](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-file-lists) - GAM Scripts (Ross Scroggs)
+- [Shared Drive files shared by link](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-files-shared-by-link) - GAM Scripts (Ross Scroggs)
+- [Shared Drive files shared only with suspended or archived users](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-files-shared-only-with-suspended-or-archived-users) - GAM Scripts (Ross Scroggs)
+- [Shared Drive files shared outside your domains](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-files-shared-outside-your-domains) - GAM Scripts (Ross Scroggs)
+- [Shared Drive files shared with anyone](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-files-shared-with-anyone) - GAM Scripts (Ross Scroggs)
+- [Shared Drive files shared with chosen domains](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-files-shared-with-chosen-domains) - GAM Scripts (Ross Scroggs)
+- [Shared Drive files shared with chosen groups](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-files-shared-with-chosen-groups) - GAM Scripts (Ross Scroggs)
+- [Shared Drive files shared with chosen users (or a CSV list)](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-files-shared-with-chosen-users-or-a-csv-list) - GAM Scripts (Ross Scroggs)
+- [Shared Drive guests - file access without drive membership](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-guests---file-access-without-drive-membership) - GAM Scripts (Ross Scroggs)
+- [Shared Drive info](Tasks-Shared-Drives#shared-drive-info) - Shared Drives
+- [Shared Drive last changed file](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-last-changed-file) - GAM Scripts (Ross Scroggs)
+- [Shared Drive members by role](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-members-by-role) - GAM Scripts (Ross Scroggs)
+- [Shared Drive members by role - one row per drive (CSV)](Tasks-Shared-Drives#shared-drive-members-by-role---one-row-per-drive-csv) - Shared Drives
+- [Shared Drive members outside your domains (CSV/Sheet)](Tasks-Shared-Drives#shared-drive-members-outside-your-domains-csvsheet) - Shared Drives
+- [Shared Drive members with groups expanded](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-members-with-groups-expanded) - GAM Scripts (Ross Scroggs)
+- [Shared Drive members with groups expanded - CSV](Tasks-Shared-Drives#shared-drive-members-with-groups-expanded---csv) - Shared Drives
+- [Shared Drive memberships of deleted users or groups (CSV/Sheet)](Tasks-Shared-Drives#shared-drive-memberships-of-deleted-users-or-groups-csvsheet) - Shared Drives
+- [Shared Drive reports: file counts, storage, last change, file lists (CSV)](Tasks-Shared-Drives#shared-drive-reports-file-counts-storage-last-change-file-lists-csv) - Shared Drives
+- [Shared Drive sharing with deleted users or groups](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-sharing-with-deleted-users-or-groups) - GAM Scripts (Ross Scroggs)
+- [Shared Drive sharing with suspended or archived users](Tasks-GAM-Scripts-Ross-Scroggs#shared-drive-sharing-with-suspended-or-archived-users) - GAM Scripts (Ross Scroggs)
+- [Shared Drives with no members or no organizers (CSV/Sheet)](Tasks-Shared-Drives#shared-drives-with-no-members-or-no-organizers-csvsheet) - Shared Drives
+- [Sharing counts per user (sharing / DLP audit) - CSV/Sheet](Tasks-Drive#sharing-counts-per-user-sharing--dlp-audit---csvsheet) - Drive
+- [Sharing counts per user - inside vs outside your domains (CSV/Sheet)](Tasks-Drive#sharing-counts-per-user---inside-vs-outside-your-domains-csvsheet) - Drive
+- [Sharing with folder paths - one row per permission (CSV/Sheet)](Tasks-Drive#sharing-with-folder-paths---one-row-per-permission-csvsheet) - Drive
+- [Show / hide or recolor a calendar in a user's list](Tasks-Calendars#show--hide-or-recolor-a-calendar-in-a-users-list) - Calendars
+- [Show a Chrome profile's command results](Tasks-Chrome-Browsers-and-Policies#show-a-chrome-profiles-command-results) - Chrome Browsers &amp; Policies
+- [Show a file's folder tree - CSV/Sheet](Tasks-Drive#show-a-files-folder-tree---csvsheet) - Drive
+- [Show a form's questions / structure - CSV/Sheet](Tasks-Google-Forms#show-a-forms-questions--structure---csvsheet) - Google Forms
+- [Show a group's nested tree (sub-groups) - CSV/Sheet](Tasks-Groups#show-a-groups-nested-tree-sub-groups---csvsheet) - Groups
+- [Show a mailbox's vacation / auto-reply](Tasks-Gmail#show-a-mailboxs-vacation--auto-reply) - Gmail
+- [Show a spreadsheet's tabs and properties - CSV/Sheet](Tasks-Google-Sheets-and-Docs#show-a-spreadsheets-tabs-and-properties---csvsheet) - Google Sheets &amp; Docs
+- [Show a user's calendar settings](Tasks-Calendars#show-a-users-calendar-settings) - Calendars
+- [Show a user's calendar settings (timezone etc) - CSV/Sheet](Tasks-Calendars#show-a-users-calendar-settings-timezone-etc---csvsheet) - Calendars
+- [Show a user's Chat status - CSV/Sheet](Tasks-Google-Chat#show-a-users-chat-status---csvsheet) - Google Chat
+- [Show a user's Classroom profile (CSV/Sheet)](Tasks-Classroom#show-a-users-classroom-profile-csvsheet) - Classroom
+- [Show a user's Data Studio (Looker Studio) assets](Tasks-Marketing-and-Analytics#show-a-users-data-studio-looker-studio-assets) - Marketing &amp; Analytics
+- [Show a user's Drive settings - CSV/Sheet](Tasks-Drive#show-a-users-drive-settings---csvsheet) - Drive
+- [Show a user's folder tree (CSV/Sheet)](Tasks-Drive#show-a-users-folder-tree-csvsheet) - Drive
+- [Show a user's Gmail profile (message/thread counts) - CSV/Sheet](Tasks-Gmail#show-a-users-gmail-profile-messagethread-counts---csvsheet) - Gmail
+- [Show a user's language setting - CSV/Sheet](Tasks-Gmail#show-a-users-language-setting---csvsheet) - Gmail
+- [Show a user's out-of-office / working location / focus time](Tasks-Calendars#show-a-users-out-of-office--working-location--focus-time) - Calendars
+- [Show a user's signature](Tasks-Gmail#show-a-users-signature) - Gmail
+- [Show Alert Center settings](Tasks-Security#show-alert-center-settings) - Security
+- [Show app passwords (ASPs)](Tasks-Security#show-app-passwords-asps) - Security
+- [Show backup codes](Tasks-Security#show-backup-codes) - Security
+- [Show Chrome policies for an OU - CSV/Sheet](Tasks-Chrome-Browsers-and-Policies#show-chrome-policies-for-an-ou---csvsheet) - Chrome Browsers &amp; Policies
+- [Show delegates](Tasks-Gmail#show-delegates) - Gmail
+- [Show filters](Tasks-Gmail#show-filters) - Gmail
+- [Show forwarding addresses](Tasks-Gmail#show-forwarding-addresses) - Gmail
+- [Show GAM's service-account keys](Tasks-OAuth-Setup#show-gams-service-account-keys) - OAuth Setup
+- [Show labels](Tasks-Gmail#show-labels) - Gmail
+- [Show license counts](Tasks-Licenses#show-license-counts) - Licenses
+- [Show mailbox rules (Gmail filters)](Tasks-Security#show-mailbox-rules-gmail-filters) - Security
+- [Show OAuth tokens](Tasks-Security#show-oauth-tokens) - Security
+- [Show or hide a user in the directory](Tasks-Users#show-or-hide-a-user-in-the-directory) - Users
+- [Show OU tree](Tasks-Org-Units#show-ou-tree) - Org Units
+- [Show out-of-office / working location / focus time](Tasks-Calendars#show-out-of-office--working-location--focus-time) - Calendars
+- [Show security &amp; admin alerts - CSV/Sheet](Tasks-Security#show-security--admin-alerts---csvsheet) - Security
+- [Show send-as addresses](Tasks-Gmail#show-send-as-addresses) - Gmail
+- [Sign out many users at once (revoke sessions)](Tasks-Compromised-Account#sign-out-many-users-at-once-revoke-sessions) - Compromised Account
+- [Sign out user (revoke sessions)](Tasks-Users#sign-out-user-revoke-sessions) - Users
+- [Sign user out everywhere](Tasks-Security#sign-user-out-everywhere) - Security
+- [Sign-ins from outside your countries - whole domain (CSV)](Tasks-Compromised-Account#sign-ins-from-outside-your-countries---whole-domain-csv) - Compromised Account
+- [SSO profile info](Tasks-Access-and-Identity-SSO-CAA-Policies#sso-profile-info) - Access &amp; Identity (SSO, CAA, Policies)
+- [Staff departure hand-off (mailbox, calendar, Drive) (DESTRUCTIVE)](Tasks-Users#staff-departure-hand-off-mailbox-calendar-drive-destructive) - Users
+- [Start a request - search and export (workflow)](Tasks-Public-Information-Requests#start-a-request---search-and-export-workflow) - Public Information Requests
+- [Stop sending alerts to Pub/Sub](Tasks-Security#stop-sending-alerts-to-pubsub) - Security
+- [Stop sharing a Keep note (DESTRUCTIVE)](Tasks-Google-Tasks-and-Keep#stop-sharing-a-keep-note-destructive) - Google Tasks &amp; Keep
+- [Suspend / unsuspend user](Tasks-Users#suspend--unsuspend-user) - Users
+- [Suspend, activate, or start paid service (DESTRUCTIVE)](Tasks-Reseller-Channel#suspend-activate-or-start-paid-service-destructive) - Reseller / Channel
+- [Suspended users report - CSV/Sheet](Tasks-Users#suspended-users-report---csvsheet) - Users
+- [Suspicious sign-ins - whole domain (CSV/Sheet)](Tasks-Compromised-Account#suspicious-sign-ins---whole-domain-csvsheet) - Compromised Account
+- [Swap an attendee on events (replace one person with another) (DESTRUCTIVE)](Tasks-Calendars#swap-an-attendee-on-events-replace-one-person-with-another-destructive) - Calendars
+- [Sync a student group's members (exact match) (DESTRUCTIVE)](Tasks-Classroom#sync-a-student-groups-members-exact-match-destructive) - Classroom
+- [Sync a student's guardians - exact match (DESTRUCTIVE)](Tasks-Classroom#sync-a-students-guardians---exact-match-destructive) - Classroom
+- [Sync a user's groups - exact list (DESTRUCTIVE)](Tasks-Groups#sync-a-users-groups---exact-list-destructive) - Groups
+- [Sync group from OU (DESTRUCTIVE)](Tasks-Groups#sync-group-from-ou-destructive) - Groups
+- [Sync group members from a CSV (DESTRUCTIVE)](Tasks-Groups#sync-group-members-from-a-csv-destructive) - Groups
+- [Sync Shared Drive members - exact match (DESTRUCTIVE)](Tasks-Shared-Drives#sync-shared-drive-members---exact-match-destructive) - Shared Drives
+- [Sync students from a group (DESTRUCTIVE)](Tasks-Classroom#sync-students-from-a-group-destructive) - Classroom
+- [Sync students from an OU (DESTRUCTIVE)](Tasks-Classroom#sync-students-from-an-ou-destructive) - Classroom
+- [Sync teachers from a group (DESTRUCTIVE)](Tasks-Classroom#sync-teachers-from-a-group-destructive) - Classroom
+- [Sync teachers from an OU (DESTRUCTIVE)](Tasks-Classroom#sync-teachers-from-an-ou-destructive) - Classroom
+
+## T
+
+- [Take a screenshot](Tasks-Chromebooks#take-a-screenshot) - Chromebooks
+- [Task details](Tasks-Google-Tasks-and-Keep#task-details) - Google Tasks &amp; Keep
+- [Telemetry report (battery/CPU/network/storage) - CSV/Sheet](Tasks-Chromebooks#telemetry-report-batterycpunetworkstorage---csvsheet) - Chromebooks
+- [Token (OAuth) activity (7 days)](Tasks-Reports#token-oauth-activity-7-days) - Reports
+- [Trace an IP address - every account it touched, in every log (CSV)](Tasks-Compromised-Account#trace-an-ip-address---every-account-it-touched-in-every-log-csv) - Compromised Account
+- [Transfer a calendar to another user](Tasks-Calendars#transfer-a-calendar-to-another-user) - Calendars
+- [Transfer a user's ENTIRE Drive to another user (offboarding)](Tasks-Drive#transfer-a-users-entire-drive-to-another-user-offboarding) - Drive
+- [Transfer data to another user](Tasks-Data-Transfers#transfer-data-to-another-user) - Data Transfers
+- [Transfer My Drive to another user](Tasks-Drive#transfer-my-drive-to-another-user) - Drive
+- [Transfer ownership of a file/folder](Tasks-Drive#transfer-ownership-of-a-filefolder) - Drive
+- [Transfer ownership of files matching a query (to another user)](Tasks-Drive#transfer-ownership-of-files-matching-a-query-to-another-user) - Drive
+- [Trash files matching a query (from a user's Drive) (DESTRUCTIVE)](Tasks-Drive#trash-files-matching-a-query-from-a-users-drive-destructive) - Drive
+- [Trash from mailboxes (DESTRUCTIVE)](Tasks-Email-Cleanup#trash-from-mailboxes-destructive) - Email Cleanup
+- [Trash messages (DESTRUCTIVE)](Tasks-Gmail#trash-messages-destructive) - Gmail
+- [Turn 2-Step Verification OFF (DESTRUCTIVE)](Tasks-Security#turn-2-step-verification-off-destructive) - Security
+- [Turn forwarding off](Tasks-Gmail#turn-forwarding-off) - Gmail
+- [Turn forwarding on (after registering)](Tasks-Gmail#turn-forwarding-on-after-registering) - Gmail
+- [Turn IMAP on/off](Tasks-Gmail#turn-imap-onoff) - Gmail
+- [Turn on SSO (or off) for a group](Tasks-Access-and-Identity-SSO-CAA-Policies#turn-on-sso-or-off-for-a-group) - Access &amp; Identity (SSO, CAA, Policies)
+- [Turn on SSO (or off) for an OU](Tasks-Access-and-Identity-SSO-CAA-Policies#turn-on-sso-or-off-for-an-ou) - Access &amp; Identity (SSO, CAA, Policies)
+- [Turn POP on/off](Tasks-Gmail#turn-pop-onoff) - Gmail
+
+## U
+
+- [Undelete matter](Tasks-Vault#undelete-matter) - Vault
+- [Undelete user](Tasks-Users#undelete-user) - Users
+- [Unhide Shared Drive](Tasks-Shared-Drives#unhide-shared-drive) - Shared Drives
+- [Unshare a file/folder (DESTRUCTIVE)](Tasks-Drive#unshare-a-filefolder-destructive) - Drive
+- [Update / add scopes to a GAM account](Tasks-OAuth-Setup#update--add-scopes-to-a-gam-account) - OAuth Setup
+- [Update / rename OU](Tasks-Org-Units#update--rename-ou) - Org Units
+- [Update a building](Tasks-Buildings-Features-and-Rooms#update-a-building) - Buildings, Features &amp; Rooms
+- [Update a Chrome browser's asset ID / location / notes / user](Tasks-Chrome-Browsers-and-Policies#update-a-chrome-browsers-asset-id--location--notes--user) - Chrome Browsers &amp; Policies
+- [Update a printer](Tasks-Chrome-Printers#update-a-printer) - Chrome Printers
+- [Update a reseller customer](Tasks-Reseller-Channel#update-a-reseller-customer) - Reseller / Channel
+- [Update a room / resource](Tasks-Buildings-Features-and-Rooms#update-a-room--resource) - Buildings, Features &amp; Rooms
+- [Update an SSO profile](Tasks-Access-and-Identity-SSO-CAA-Policies#update-an-sso-profile) - Access &amp; Identity (SSO, CAA, Policies)
+- [Update course details (advanced)](Tasks-Classroom#update-course-details-advanced) - Classroom
+- [Update customer settings (advanced)](Tasks-Customer-Settings#update-customer-settings-advanced) - Customer / Settings
+- [Update device (asset tag / user / location / notes)](Tasks-Chromebooks#update-device-asset-tag--user--location--notes) - Chromebooks
+- [Update event(s) (advanced)](Tasks-Calendars#update-events-advanced) - Calendars
+- [Update group name / description / email](Tasks-Groups#update-group-name--description--email) - Groups
+- [Update group settings (advanced)](Tasks-Groups#update-group-settings-advanced) - Groups
+- [Update hold (add/remove accounts)](Tasks-Vault#update-hold-addremove-accounts) - Vault
+- [Update job info (title + department)](Tasks-Users#update-job-info-title--department) - Users
+- [Update matter (name / description / collaborators)](Tasks-Vault#update-matter-name--description--collaborators) - Vault
+- [Update send-as (name / signature) (advanced)](Tasks-Gmail#update-send-as-name--signature-advanced) - Gmail
+- [Update shared contact (advanced)](Tasks-Contacts#update-shared-contact-advanced) - Contacts
+- [Update user - any attribute (advanced)](Tasks-Users#update-user---any-attribute-advanced) - Users
+- [Upgrade Shared Drive Contributors to Content managers (workflow)](Tasks-Shared-Drives#upgrade-shared-drive-contributors-to-content-managers-workflow) - Shared Drives
+- [Upgrade Shared Drive writers to content managers](Tasks-GAM-Scripts-Ross-Scroggs#upgrade-shared-drive-writers-to-content-managers) - GAM Scripts (Ross Scroggs)
+- [Upload a file from this PC](Tasks-Drive#upload-a-file-from-this-pc) - Drive
+- [Upload a wallpaper / avatar image for Chrome policy](Tasks-Chrome-Browsers-and-Policies#upload-a-wallpaper--avatar-image-for-chrome-policy) - Chrome Browsers &amp; Policies
+- [Upload an S/MIME certificate](Tasks-Security#upload-an-smime-certificate) - Security
+- [Usage report - users over a date range - CSV/Sheet](Tasks-Reports#usage-report---users-over-a-date-range---csvsheet) - Reports
+- [Usage report - whole organization over a date range - CSV/Sheet](Tasks-Reports#usage-report---whole-organization-over-a-date-range---csvsheet) - Reports
+- [User and group file access counts](Tasks-GAM-Scripts-Ross-Scroggs#user-and-group-file-access-counts) - GAM Scripts (Ross Scroggs)
+- [User info](Tasks-Users#user-info) - Users
+- [User usage snapshot](Tasks-Reports#user-usage-snapshot) - Reports
+- [Users and Chromebooks per OU](Tasks-GAM-Scripts-Ross-Scroggs#users-and-chromebooks-per-ou) - GAM Scripts (Ross Scroggs)
+- [Users and Chromebooks per OU - counts (CSV)](Tasks-Org-Units#users-and-chromebooks-per-ou---counts-csv) - Org Units
+- [Users not in a group / OU vs group membership](Tasks-GAM-Scripts-Ross-Scroggs#users-not-in-a-group--ou-vs-group-membership) - GAM Scripts (Ross Scroggs)
+- [Users who are in many groups (CSV/Sheet)](Tasks-Groups#users-who-are-in-many-groups-csvsheet) - Groups
+- [Users who are in no group at all (CSV/Sheet)](Tasks-Groups#users-who-are-in-no-group-at-all-csvsheet) - Groups
+- [Users' groups and the groups above them (CSV/Sheet)](Tasks-Groups#users-groups-and-the-groups-above-them-csvsheet) - Groups
+
+## V
+
+- [Vacation responder off](Tasks-Gmail#vacation-responder-off) - Gmail
+- [Verify a domain](Tasks-Domains-and-Domain-Aliases#verify-a-domain) - Domains &amp; Domain Aliases
+
+## W
+
+- [What groups is a user in? (their memberships) - CSV/Sheet](Tasks-Groups#what-groups-is-a-user-in-their-memberships---csvsheet) - Groups
+- [What has a user been doing in Drive? (activity log) - CSV/Sheet](Tasks-Drive#what-has-a-user-been-doing-in-drive-activity-log---csvsheet) - Drive
+- [What is this address?](Tasks-Aliases#what-is-this-address) - Aliases
+- [Where does a file live? (its folder path) - CSV/Sheet](Tasks-Drive#where-does-a-file-live-its-folder-path---csvsheet) - Drive
+- [Which devices have an app / extension installed - CSV/Sheet](Tasks-Chrome-Browsers-and-Policies#which-devices-have-an-app--extension-installed---csvsheet) - Chrome Browsers &amp; Policies
+- [Which of a user's Docs, Sheets and Slides have comments? (counts) - CSV/Sheet](Tasks-Drive#which-of-a-users-docs-sheets-and-slides-have-comments-counts---csvsheet) - Drive
+- [Who appears on the most files - users and groups (CSV)](Tasks-Drive#who-appears-on-the-most-files---users-and-groups-csv) - Drive
+- [Who can access a calendar? (sharing)](Tasks-Calendars#who-can-access-a-calendar-sharing) - Calendars
+- [Who can access a user's calendar? (ACLs) - CSV/Sheet](Tasks-Calendars#who-can-access-a-users-calendar-acls---csvsheet) - Calendars
+- [Who can post - every group - CSV/Sheet](Tasks-Groups#who-can-post---every-group---csvsheet) - Groups
+- [Who can post to a group? (one group)](Tasks-Groups#who-can-post-to-a-group-one-group) - Groups
+- [Who clicked a phishing link (Gmail log) - CSV](Tasks-Compromised-Account#who-clicked-a-phishing-link-gmail-log---csv) - Compromised Account
+- [Who has access to each file (by type and role)](Tasks-GAM-Scripts-Ross-Scroggs#who-has-access-to-each-file-by-type-and-role) - GAM Scripts (Ross Scroggs)
+- [Who has access to each file - one row per file (CSV)](Tasks-Drive#who-has-access-to-each-file---one-row-per-file-csv) - Drive
+- [Who has auto-reply ON? (whole domain) - CSV/Sheet](Tasks-Gmail#who-has-auto-reply-on-whole-domain---csvsheet) - Gmail
+- [Who is GAM authorized as? (oauth info)](Tasks-OAuth-Setup#who-is-gam-authorized-as-oauth-info) - OAuth Setup
+- [Who owns this file? (by ID) - CSV/Sheet](Tasks-Drive#who-owns-this-file-by-id---csvsheet) - Drive
+- [Who owns this file? (by name) - CSV/Sheet](Tasks-Drive#who-owns-this-file-by-name---csvsheet) - Drive
+- [Who sends the most mail - messages per sender (CSV)](Tasks-Gmail#who-sends-the-most-mail---messages-per-sender-csv) - Gmail
+- [Who used this Chromebook last?](Tasks-Chromebooks#who-used-this-chromebook-last) - Chromebooks
+- [Wipe a device (DESTRUCTIVE)](Tasks-Cloud-Identity-Devices#wipe-a-device-destructive) - Cloud Identity Devices
+- [Wipe a device user (DESTRUCTIVE)](Tasks-Cloud-Identity-Devices#wipe-a-device-user-destructive) - Cloud Identity Devices
+- [Wipe ALL events from a calendar (DESTRUCTIVE)](Tasks-Calendars#wipe-all-events-from-a-calendar-destructive) - Calendars
+- [Wipe users from device (DESTRUCTIVE)](Tasks-Chromebooks#wipe-users-from-device-destructive) - Chromebooks
+- [Write values into a Sheet range from a JSON file (DESTRUCTIVE)](Tasks-Google-Sheets-and-Docs#write-values-into-a-sheet-range-from-a-json-file-destructive) - Google Sheets &amp; Docs

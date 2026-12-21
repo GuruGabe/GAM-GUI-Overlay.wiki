@@ -1,0 +1,1292 @@
+What changed in each version of GAMGUI, newest first. In the program: **Help > What's new**.
+
+## 3.15 - 12-18-2026
+
+**SUSPEND / UNSUSPEND USER CAN ALSO MOVE THE ACCOUNT TO AN OU.**
+
+- Users &gt; Suspend / unsuspend user (and the same task in Common Tasks) has a new optional box, "Also move to OU", with a Browse OUs... button (Gabe). Filled in, the account is suspended (or unsuspended) and moved in one step - for example into an OU for suspended accounts. Left blank, nothing changes from before.
+- The two bulk tasks, "BULK: suspend users" and "BULK: unsuspend users", have the same optional box: every account in the chosen set is moved too (Gabe).
+- Test: tests/test\_v315\_suspend\_ou.py.
+
+## 3.14 - 12-18-2026
+
+**GAM 7.56.03 - 7.57.00: GEMINI IN WORKSPACE APPS IN VAULT; 3072-BIT KEYS.**
+
+- Vault: the new data type "Gemini in Workspace apps" (Gemini in Gmail, Docs and the other Workspace apps; GAM 7.57.00) on Create hold, Create saved query and Create export, and as a service in Public Information Requests and Create a matter (off unless chosen). Its exports are JSON. Create hold and Create export also offer the Gemini app now.
+- Rotate service account key: 3072 bit (GAM 7.56.03 and newer; GAM no longer makes 1024-bit keys).
+- GAMGUI asks before running either with an older GAM.
+- A plain-English hint for GAM 7.56.04's "YubiKey - Is YubiKey inserted?".
+- Checked against GAM 7.57.00: every GAMGUI command still parses (tests/parse\_check\_gam.py).
+- Test: tests/test\_v314\_gam757.py.
+
+## 3.13 - 12-17-2026
+
+**A WARNING WHEN GAMGUI OR GAM RUNS FROM A FOLDER OTHERS CAN CHANGE.**
+
+- Windows: a moment after GAMGUI starts, it checks whether other people who sign in to the computer (Everyone, Authenticated Users, Users, Domain Users...) can change the folder GAMGUI or GAM runs from - for example C:\\GAM7, which every signed-in user can change. Anyone who can could swap in their own program, which would then run with your Google administrator sign-in. GAMGUI only reads the permissions; it never changes them.
+- The window names the folder and the group. How to fix... shows two ways: install with Setup.exe (Program Files), or secure the folder with five icacls commands (Copy the commands button; Command Prompt as administrator).
+- Remind me next time; Don't warn me about these folders (a different folder still warns); Help &gt; Warn at startup about folders other people can change (off / on for good); Help &gt; Check for folders other people can change... (any time). The browser version shows a banner.
+- README: Setup.exe is now the recommended Windows download, with a section on why (Gabe 12-10).
+- Tests: tests/test\_v313\_folder\_safety.py (40 checks, real permissions on a test folder) and tests/test\_v313\_folder\_warning.py.
+
+## 3.12 - 12-14-2026
+
+**VAULT: GUIDED 'CREATE A MATTER'; SEARCH OPERATORS IN CAPITALS.**
+
+- Vault &gt; Matters &gt; 'Create a matter - searches, holds and exports (workflow)' (Gabe): like Public Information Requests &gt; 'Start a request', for any Vault matter. Asks for the matter name and description, the services (Gmail, Drive, Chat, Calendar, Groups, Gemini), whose data, the search words and dates (plus From / To / Subject for Gmail), an optional hold and the collaborators, shows what it will create and asks first, then makes the matter, a saved search per service, the holds, Gmail / Groups counts and - unless 'No exports now' is chosen - an export per service that GAMGUI waits for and downloads. Hold starts at No; exports at 'wait here and download them'. The matter's folder gets matter.json and Matter summary.txt.
+- 'Check a matter and download its exports' and 'Close a matter - remove its holds, close it' (DESTRUCTIVE, type CLOSE) are the matter versions of Check / Close a request. 'Finish the matter' also makes the exports of a matter created with 'No exports now'.
+- Vault's search operators AND, OR, NOT and AROUND work only in CAPITALS - a lowercase 'or' is searched as an ordinary word (Google's Vault help). Said on Create hold, Create a saved search query, Count matching items, Create export, Start a request and Create a matter; Start a request and Create a matter also point out a lowercase and / or / not / around in the search words before anything is made.
+- Tests: tests/test\_v312\_vault\_matter.py (66 checks); the Public Information Request tests pass unchanged.
+
+## 3.11 - 12-10-2026
+
+**READY FOR GAM IN PROGRAM FILES; UPDATER SECURITY FIX.**
+
+- The GAM team is moving GAM's Windows installer from C:\\GAM7 to C:\\Program Files\\GAM7 (GAM issue #2091): a folder made at the top of C: can be changed by every signed-in user, so anyone could swap gam.exe there. An update of an install in C:\\GAM7 moves it.
+- GAMGUI finds GAM in the folder GAM's own installer reports, then C:\\Program Files\\GAM7, then C:\\GAM7.
+- Settings &gt; Set up GAM &gt; Install GAM7 finds gam.exe where the installer put it (it looked only in C:\\GAM7 before and would have called a good install a failure).
+- After Update GAM, if GAM moved, GAMGUI finds it again and saves the new place (desktop and browser).
+- The scheduled-script tip and the README no longer suggest C:\\GAM7\\... folders for scripts or for GAMGUI itself: keep them in a folder only you can change, such as one in your own profile.
+- SECURITY: when the installed (Program Files) copy updated itself, its updater ran as administrator and then reopened GAMGUI - preferring a portable copy in C:\\GAM7\\GAMGUI if one was there. Any signed-in user can put files in that folder, so a planted GAMGUI.exe would have run as administrator. updategamgui.ps1 2.4 starts only the installed copy from an administrator run, writes its log to %LOCALAPPDATA%\\GAMGUI\\Logs (not C:\\GAM7\\GAMGUI\\Logs), and installs nothing whose SHA-256 is not in the release notes. Each update runs the updater of the copy being replaced, so this protects the updates after 3.11.
+- Tests: tests\\test\_v311\_gam\_folder.py, tests\\test\_v311\_updater\_admin.py.
+
+## 3.10 - 12-09-2026
+
+**GAM 7.56: CURLY QUOTES AND THE YUBIKEY PIN PROMPT.**
+
+- Checked against GAM 7.56.00: every GAMGUI command is still accepted by GAM's parser, and no command or option GAMGUI uses changed. GAM 7.56 is mostly fixes (wrong items in sync license / group sync / user sync groups, a blank query selecting everyone, label IDs across users, transfer drive, transfer and claim ownership), so GAMGUI's own commands need no change.
+- Curly (smart) double quotes pasted from Word, Outlook or a chat now group words like straight quotes in the advanced box, Run ANY GAM command and an edited preview (desktop and browser): a pasted query "Fire Drill" typed with curly quotes is sent with straight ones. GAM 7.56 refuses an argument wrapped in curly quotes; before 7.56 it searched for the quote characters as text and found nothing.
+- New hints after a failed command: GAM's curly-quotes refusal (text boxes and CSV / batch files keep what you typed), and GAM 7.56's YubiKey PIN prompt, which needs a terminal (GAMGUI runs GAM without one).
+- Tests: tests\\test\_v310\_gam756.py.
+
+## 3.09 - 12-07-2026
+
+**WARNING BEFORE SERVICE ACCOUNT KEY COMMANDS.**
+
+- Rotate / create / update / replace / upload sakey now warn and ask first (GAM issue #2075): if the organization blocks service account key uploads, GAM writes an empty key over oauth2service.json, and the replace forms still delete the old keys at Google.
+- The Rotate task and the "key file is missing or damaged" hint say to copy oauth2service.json first.
+- GAM 7.55.00 (12-07-2026) fixes that problem and the ones in issue #2072, so both warnings now show only with an older GAM, or when the version cannot be read. A command that names no events is still questioned with every version.
+- Tests: tests\\test\_v309\_sakey.py.
+
+## 3.08 - 12-07-2026
+
+**GAM.CFG SETTINGS UPDATED FOR GAM 7.54.**
+
+- The gam.cfg editor knows GAM 7.54.00's new settings tls\_groups and tls\_non\_google\_groups (which TLS key- exchange / post-quantum groups GAM may use) and auto\_downgrade\_http2, with their defaults.
+- Corrected facts GAM changed: api\_calls\_rate\_limit now defaults to 100 (lowest 50), tls\_min\_version defaults to TLSv1\_3, people\_max\_results may be 0. Checked against GAM's own source, not only the wiki.
+- Checked against GAM 7.54.00: every GAMGUI command is still accepted by GAM's parser; nothing else needed a change.
+- Tests: tests\\test\_v308\_cfg\_vars.py. IMPORTANT FIX (Shared Drive members):
+- FIXED: "Sync Shared Drive members - exact match" had its two boxes labelled backwards. GAM changes the SECOND drive, but the FIRST box said "Shared Drive to CHANGE", so members were added to and removed from the other drive. The boxes now read "Copy the members FROM - not changed" and then "Shared Drive to CHANGE". The command itself is unchanged. SAFETY FIXES (calendar, device and message commands):
+- FIXED: "Remove an event from EVERYONE's calendar" and "Delete a user's own future events" also matched other addresses containing the typed one (ann@ matched joann@). GAM searches that field, so GAMGUI now sends the full address as an exact match and asks for a full address.
+- The advanced Delete / Purge / Move / Update event boxes must start by saying WHICH events; before, other text alone acted on every event.
+- One-device boxes (mobile and Cloud Identity) refuse a search such as 'query:'.
+- Trash / modify / ... message tasks refuse sendermatchpattern and labelmatchpattern: GAM ignores them there (GAM issue #2072).
+- Typed or edited commands that would act on far more than they look like are warned about first (GAM issue #2072), desktop and browser.
+- FIXED: "Calendar events - one attendee per row" with two or more addresses listed only the events that had ALL of them; it now lists events with ANY of them.
+- Tests: tests\\test\_v308\_safety.py.
+
+## 3.07 - 11-16-2026
+
+**RESET PASSWORD / CREATE USER: RANDOM PASSWORD SHOWN ONCE; CHANGE AT NEXT SIGN-IN IS A CHOICE.**
+
+- Reset password and Create user: leave the password blank and GAMGUI makes a random one (16 letters, digits and symbols, no look-alike characters), shows it to you once in its own window with a Copy button (browser version: a box to copy it from), and gives it to GAM. Before, a blank password let GAM make one that nobody ever saw unless a notify address was filled in - GAM prints only 'Updated'. The notify address still gets it; the session log shows \*\*\*\*\*\*\*\* instead. Run for each CSV row is unchanged (a blank row lets GAM make one).
+- New box 'Require a password change at next sign-in', Yes / No, default No (for accounts whose users may not change their own password, e.g. students). Yes adds 'changepasswordatnextlogin on'; No sends nothing. Tested: once Google has 'must change' on, sending 'off' leaves it on - the task description says so.
+- Tests: tests\\test\_v307\_passwords.py.
+
+## 3.06 - 11-16-2026
+
+**COPY ALL MAIL TO ANOTHER USER; UPDATES WORK ON LOCKED-DOWN PCs.**
+
+- New Gmail workflow (Messages in a mailbox): Copy all mail to another user - e.g. a departing staff member's mail into the mailbox of the person taking over. GAM has no single command for it: GAMGUI lists the messages and their labels, GAM saves each one as a .eml file (export messages), GAMGUI makes the labels in the target, then GAM imports each file (import message emlfile). Optional Gmail search to copy only some messages.
+- In the target everything goes under one label (blank = 'Mail from &lt;name&gt;'): the source's labels become its sublabels, Inbox / Sent / Drafts too; unread and starred stay; nothing lands in the target's inbox. The source mailbox is not changed; a suspended or archived source is switched on for the copy and set back afterwards.
+- The .eml working files hold the mail itself: deleted when every message was copied, kept (and said so) otherwise. A record CSV lists each message's id, Message-ID and labels - no message text.
+- Messages with 8-bit text are read in their own charset (GAM's default, ascii, refused them in testing).
+- Run live on test accounts: 9 of 9 messages copied with their labels, attachments and accented text.
+- Tests: tests\\test\_v306\_mailcopy.py.
+- updategamgui.ps1 2.3: works in PowerShell's Constrained Language Mode - the mode a portable copy's updater runs in on PCs with AppLocker / WDAC script rules. Before, it stopped on its first line there ('Cannot set property') without writing a log, so Help &gt; Check for updates and 'Install updates automatically' could not update a portable copy on such a PC. In Full Language nothing changes; in Constrained Language it uses Windows' own TLS setting, Invoke-WebRequest for the download and whoami /groups for the administrator check. The update log now names the PowerShell language mode.
+- Tested in Constrained Language Mode: a real update of a throwaway portable folder (download, SHA-256 check, install) and the failed-update path.
+- Tests: tests\\test\_v306\_updater\_clm.py.
+
+## 3.05 - 11-13-2026
+
+**COPY EMAIL ATTACHMENTS TO GOOGLE DRIVE.**
+
+- New Gmail task (Messages in a mailbox): Copy email attachments to the user's Google Drive - GAM's 'show messages ... uploadattachments'. Finds the matching messages and copies their attachments into the same user's Drive: the top of their My Drive, a folder (by folder ID) or the top of a Shared Drive (Pick... fills in its ID). Optional name pattern (GAM matches it from the start of the name, e.g. .\*\\.pdf$); the messages are not changed.
+- GAM 7.52.03 fixed a crash when an upload to a Shared Drive failed; the task says so.
+- New rule for task boxes: "at most one of these" - the task refuses a folder ID and a Shared Drive together.
+- A typed or edited 'show messages ... uploadattachments' command is now described as changing something in Google Workspace (it uploads files), not "only reads".
+- Tests: tests\\test\_v305\_uploadattachments.py.
+
+## 3.04 - 11-11-2026
+
+**INSTALL UPDATES AUTOMATICALLY; GAM 7.52.00 UPDATES ITSELF ON MACOS / LINUX.**
+
+- New: Help &gt; Install updates automatically (no question). Off by default. When on, an update the startup check finds is installed without asking: GAMGUI closes, updates and reopens by itself (Windows portable copy: the updater runs hidden; macOS app and Linux portable folder: the built-in updater). Switching it on also switches on both startup checks.
+- It still asks where an answer is needed: the installed (Setup.exe) copy (administrator approval), a .deb / .rpm (sudo), a pip or source copy, or while a command is running.
+- GAM too: a newer GAM is installed without asking when no administrator prompt is needed - a GAM folder from the Windows zip that you can write to, pip, or macOS / Linux GAM 7.52.00 or newer. GAM from GAM's Windows installer still asks.
+- If an automatic update does not finish, the updater reopens the old copy and GAMGUI says so once (with the log to look at); it asks before trying that version again, so it never loops.
+- GAM 7.52.00: on macOS / Linux, Update GAM now uses GAM's own 'gam version update' (it checks the download's SHA-256, runs the new GAM once and puts the old one back if anything fails) instead of GAM's install script. Older GAMs still use the script.
+- GAM 7.52.02: on Windows too, a GAM 7.52.02 or newer in a folder you can write to (like C:\\GAM7) is updated with GAM's own 'gam version update' - also a GAM from GAM's installer, with no administrator prompt, so it can be automatic. (Windows' installed-apps list then keeps showing the old version until GAM's installer runs again.) A GAM in Program Files still uses the installer.
+- updategamgui.ps1 2.2: with -Launch it reopens GAMGUI even when the update fails.
+- Tests: tests\\test\_v304\_silent\_update.py.
+
+## 3.03 - 11-10-2026
+
+**GAM 7.51.00: CHOOSE WHICH FILES IN A FOLDER MOVE; CHANGE AN ATTENDEE DOMAIN.**
+
+- Drive &gt; Move a file/folder: new box 'Files inside a folder that move' - all of them (as before), only the ones this user owns, or only the ones other people own. Handy when a folder going into a Shared Drive holds files other people own: move the user's own and leave the rest (GAM then keeps the original folders, holding the files that did not move). Needs GAM 7.51.
+- New: Calendars &gt; Change an attendee domain on events (e.g. after a domain rename). Attendees' addresses in the old domain become the new domain on the primary calendars you choose - only events from a date on (default now), with an attendee in the old domain, that the calendar's owner organized (nobody else can change an event's guest list). Attendees get no email unless you choose to tell them. Undo: run it again with the domains swapped. Needs GAM 7.51.
+- An older GAM: GAMGUI says first that these need 7.51.
+- Every GAMGUI command was read by GAM 7.51.00's own parser.
+- Tests: tests\\test\_v303\_gam751.py.
+
+## 3.02 - 11-06-2026
+
+**CLEAN UP USERS' CONTACTS; REMOVE A PERSON FROM EVERYONE'S CONTACTS.**
+
+- New: Contacts &gt; Clean up users' contacts (workflow). Finds entries in users' contacts that point to people who are gone - addresses in your own domains that are no longer an active user, alias or group (suspended accounts count as gone) - or Other contacts with a name such as 'Unknown Unknown', or the addresses you list. Reads the Other contacts Gmail saves by itself AND the contacts users saved. The result is a report you check; Clean (you type CLEAN) deletes those Other contacts and takes only the listed addresses out of saved contacts - a saved contact that also has, say, a home address keeps it; one left with no address is deleted.
+- New: Contacts &gt; Remove a person from everyone's contacts. Exact address, plus the account's aliases while it still exists; Other contacts entries deleted, the address taken out of saved contacts. Google is searched once per user, so a whole domain takes a few minutes.
+- Delete user and Suspend / unsuspend user: new box 'Also remove them from everyone's contacts' (No by default). Yes runs the task's own command first, then the removal
+- only if the command worked (aliases are read before a deleted account's are gone). Browser version too.
+- Staff departure hand-off: new step 'Remove them from everyone's contacts' (No by default).
+- Remove a bad address from EVERYONE's 'Other contacts' is unchanged (it takes a pattern); the new task matches one exact address.
+- Run live on throwaway accounts: removal, Find + Clean, and Delete user with the removal; Find's verdicts on a real account's 266 departed addresses all checked against the directory. Every command read by gam.exe's own parser (GAM 7.50.00).
+- Tests: tests\\test\_v302\_contacts.py, tests\\test\_v302\_ascii.py (every source and document file stays plain ASCII; look-alike characters a test needs are written as \\u escapes).
+
+## 3.01 - 11-02-2026
+
+**GAM 7.50.00: GOOGLE SHEET NUMBER AND WRAP SETTINGS.**
+
+- Settings &gt; Edit gam.cfg: two settings GAM 7.50.00 added, next to the other Google Sheet settings - How Google Sheet output shows numbers (todrive\_cellnumberformat: text keeps long IDs and serial numbers from turning into 1.23E+15) and How Google Sheet output fits long text in a cell (todrive\_cellwrap: wrap, clip or overflow). Blank = the Sheet's own setting. An older GAM does not offer them.
+- Tests: tests\\test\_v301\_cfg\_todrive.py.
+- FIX (tests): test\_v297\_websetup.py failed now and then - when Windows did not answer Python's version question in time, Python ran 'ver', and the test's stand-in counted it as a GAM command.
+
+## 3.00 - 10-30-2026
+
+**SECURITY SETTINGS BY OU; CHROMEBOOKS FROM A CSV OR SHEET.**
+
+- New: Access &amp; Identity &gt; Security settings by OU (CSV), read-only. Every OU's security settings in plain words, including the ones it inherits from a parent OU: may people turn on 2-Step Verification, is it required (and since when), which 2-Step Verification methods, the new-user grace period, password rules, session length, less secure apps and account recovery. One CSV row per OU with the settings each OU sets itself.
+- The output names the OUs where 2-Step Verification stops being required, where less secure apps or weak passwords are allowed, and 2-Step Verification that is scheduled to start.
+- Two read-only GAM commands (print policies with the Security filter, print orgs). What applies to each OU is worked out the way Google documents it: the policy with the greatest sort order wins, setting by setting. Google's own defaults that differ by license show as 'depends on license'.
+- Tests: tests\\test\_secreview.py.
+- Chromebooks: every bulk action (move to an OU, set fields, disable / re-enable, deprovision, reboot, powerwash, wipe users, download device files, count) and Retire Chromebooks can now take the devices from a CSV file or a Google Sheet: Target devices by 'Serial numbers in a CSV file' (Browse...) or 'Serial numbers in a Google Sheet' (paste its address with the right tab open). The column defaults to serialNumber - the column of GAM's own Chromebook list, so a list can be trimmed and fed back; a column named deviceId means device IDs. The Sheet is read as the account GAM signs in as unless another account is named.
+- FIX: Retire Chromebooks stopped before deprovisioning ANY device when Google refused the powerwash for even one (e.g. 2 of 77: 'Cannot issue a new command, while there are commands still pending'), and its advice to run it again could not work - Google refuses a new command until the pending one has run. Now it deprovisions the devices whose powerwash Google accepted, lists the refused ones with the reason and saves them to Retire-NOT-retired-....csv (in the Logs folder) to retire later.
+- Tests: tests\\test\_v300\_cros\_csv.py.
+
+## 2.99 - 10-30-2026
+
+**CLOUD IDENTITY POLICIES: CHOOSE WHICH SETTINGS.**
+
+- Access &amp; Identity &gt; List Cloud Identity policies now asks Which settings: Security (2-Step Verification, passwords, session length, account recovery - the default), 2-Step Verification only, Gmail, Drive and Docs, Data protection (DLP) rules, Google Chat, Google Meet, Classroom, Gemini and AI apps, Takeout (people downloading their data), Third-party app access, or Every setting. No filter syntax to type; a custom filter still works and replaces the choice.
+- New box: Only these OUs - a pattern for the whole OU path, e.g. .\*Student.\* (GAM's 'ou' option).
+- Security alone is about five times faster than every setting (20 seconds instead of 97 on a district with 1,309 policies).
+- Tests: tests\\test\_v299\_policies.py.
+- Cloud Identity Devices &gt; List devices: new choice Repeated records - Leave out repeats uses GAM 7.49.04's deleteduplicates (GAM #2015). Repeats are only left out of the list, nothing is deleted in Google, and GAM stops if Google repeats its pages. The default (Keep what Google sends) works with any GAM.
+- Tests: tests\\test\_v299\_devices\_dupes.py.
+- Drive &gt; Copy a file/folder: new choice Protected ranges in Google Sheets - Copy them and who may edit them (GAM's copysheetprotectedranges; Drive's own copy does not bring over who may edit them). For a folder this needs GAM 7.49.05, which stopped it failing on Sheets without protected ranges. The default changes nothing.
+- Tests: tests\\test\_v299\_copy\_protected.py.
+
+## 2.98 - 10-29-2026
+
+**ADMIN ROLE REVIEW.**
+
+- New: Admin Roles &amp; Privileges &gt; Admin role review (CSV), read-only. Three GAM commands - print admins, and print users for the super admins (isAdmin) and the delegated admins (isDelegatedAdmin) with suspended, 2-Step Verification and the last sign-in - make one CSV row per role assignment, Super Admin first: role, who, type (user / group / service account / unknown), scope (whole organization or the OU), expires, suspended, twoStepEnrolled, twoStepEnforced, lastSignIn, notes.
+- The output points out what is worth a second look: admins without 2-Step Verification (super admins first), suspended accounts that still hold a role, a role held by an account that no longer exists (GAM's assignedToUnknown), admins who have not signed in for the days you choose (90 by default) or never, one account with ten or more roles, fewer than two super admins (Google recommends a backup), temporary roles.
+- Built-in roles show readable names (\_SEED\_ADMIN\_ROLE = Super Admin, \_HELP\_DESK\_ADMIN\_ROLE = Help Desk Admin...).
+- Built from what GAM 7.49.02 printed live (read-only) on 10-28-2026; run live end to end the same day.
+- Tests: tests\\test\_v298\_adminreview.py; the workflow list in tests\\test\_v284\_workflows.py (42).
+
+## 2.97 - 10-28-2026
+
+**SET UP GAM: INSTALL GAM7, CREATE THE PROJECT, AUTHORIZE.**
+
+- New Settings &gt; Set up GAM (install / authorize)...: GAM's own first-time setup in one window, in GAM's order: 1 Install GAM7 (Windows: GAM's installer, SHA-256 checked, administrator approval; macOS / Linux: GAM's install script), 2 Create project (gam create project), 3 Authorize admin (gam oauth create) and Add or remove scopes (gam oauth update), 4 Check service account (gam user &lt;regular user&gt; check serviceaccount). Each step shows whether it is done.
+- Steps 2-4 open their own terminal window (GAM opens a browser and asks questions) - now also on macOS (Terminal) and Linux, and so do the OAuth Setup tasks (they were Windows-only).
+- The window opens by itself only when needed: GAM not found, no admin sign-in yet, or (asked once per session) after a command failed because of the sign-in - expired, missing scopes, no client access, no service account key.
+- The browser version (gam\_web) has it too: a Set up GAM... link in the GAM line; Install GAM runs on the server as a job (only when it has no GAM); steps 2-4 are shown as commands to paste into a terminal on the server (a web page cannot answer GAM's questions). Opens by itself when something is missing; offered once after a sign-in error.
+- GAM's GAMCFGSECTION environment variable is respected: when it is set, GAM uses that gam.cfg section for every command and refuses 'select', so the Section dropdown now shows that section, locked, and GAMGUI adds no 'select' (before, every command failed with "select Not Allowed").
+- The browser version now has a dark mode: it follows the computer's light / dark setting (as M365GUI's browser version does).
+- Ready for GAM 7.49.01: GAM removed the 'expire' option from 'create browsertoken' (in its code, not its release notes), so Chrome Browsers &amp; Policies &gt; Create a browser enrollment token no longer has expiry boxes - with GAM 7.49.01 they would make the command fail. The token does not expire; revoke it when it is no longer needed. GAM 7.49.01's other change - 'all' as well as 0 for "no limit" in max\_to\_... options - needs nothing: GAMGUI's max boxes are safety limits with a set number. Every GAMGUI command was read by gam.exe 7.49.01.
+- GAM 7.49.02 (10-28-2026) only improves Gmail error handling in print\|show messages: no command or option changed in its notes, GamCommands.txt or its code, so GAMGUI needs nothing (GAM-Change-Watch baseline accepted).
+- Tests: tests\\test\_v297\_setup.py, tests\\test\_v297\_websetup.py, tests\\test\_v297\_gam74901.py, tests\\test\_v297\_webdark.py, tests\\test\_v297\_envsection.py.
+
+## 2.96 - 10-26-2026
+
+**READY FOR GAM 7.49.00'S NEW CHROME BROWSER COMMANDS.**
+
+- GAM 7.49.00 manages Chrome browsers and their enrollment tokens with Google's Chrome Management API. A browser's ID is now its browserPermanentId (the browser list has no deviceId column any more) - the browser tasks' ID boxes now say which column to copy.
+- If a Chrome browser task fails with a permission error after updating GAM, run 'gam oauth update' once (OAuth Setup &gt; Update / add scopes to a GAM account) and tick 'Chrome Management API - Browsers' and 'Chrome Management API - Enrollment Tokens'. Each of the 8 tasks says so.
+- Every GAMGUI command was checked against GAM 7.49.00: the renamed commands (browser -&gt; chromebrowser, browsertoken -&gt; chromebrowsertoken, crostelemetry -&gt; chrometelemetry) still accept the old words.
+- Tests: tests/test\_v296\_browser\_scopes.py.
+
+## 2.95 - 10-23-2026
+
+**WHAT'S NEW WORKS IN INSTALLED COPIES.**
+
+- Help &gt; What's new (and the window shown after an update) said "The list of changes is not available in this copy" in every installed or downloaded GAMGUI: the installers were built without the list of changes inside them. They now include it, so What's new shows what each update changed. Copies run from source were not affected.
+- Tests: tests/test\_v295\_whatsnew\_build.py.
+
+## 2.94 - 10-21-2026
+
+**LIST DEVICES BY TYPE AND OWNER; ROW-FILTER TASKS SAVE TO CSV.**
+
+- Cloud Identity Devices &gt; List devices: new choices - Which devices (all, company-owned or personal), Device type (ChromeOS, Windows, Mac, iOS, Android, Linux) and whether to look up each device's users (leaving them out is much faster on a big domain). The type is kept by filtering GAM's results, because Google's own 'type:' search does not work for ChromeOS - it never finishes (reported from GAMGUI, GAM issue #2015).
+- Fixed: the tasks that keep only some rows (Empty groups, Users who are in no group, Users who are in many groups, Groups with ONLY outside members) failed with 'Invalid choice (config)' when 'Save results to' was a CSV file. GAM needs its 'config' part before 'redirect csv'; GAMGUI now builds them in that order. Screen and Google Sheet output were not affected.
+- Tests: tests/test\_v294\_devices.py, tests/test\_v294\_redirect\_order.py.
+
+## 2.93 - 10-20-2026
+
+**PASTED CURLY QUOTES AND INVISIBLE CHARACTERS ARE CLEANED.**
+
+- An address, group, OU or ID pasted from Word, Outlook, a web page or a chat often carries curly quotes ("..." as typographic quotes) or an invisible zero-width space. GAM then answers 'does not exist' for an account that does exist (GAM issue #1623). GAMGUI now removes them from address and ID boxes before building the command - the preview shows the cleaned command. Subjects, messages, names and passwords keep every character. Same in the browser version and in Run for each CSV row.
+- Calendars: the three 'from a CSV' tasks (Bulk GRANT / REMOVE calendar access, Bulk show/hide calendars) now default the column to 'calendarId' - the column GAM's calendar export ('List a user's calendars') really has. They said 'id', which that export does not have.
+- Licenses: GAM 7.48.31 added Additional Storage 100GB / 1TB (reported from GAMGUI, GAM issue #2011) and renamed the 10TB one - GAMGUI's license names follow. Those two are still sent in the form every GAM version accepts.
+- Tests: tests/test\_v293\_lookalike.py, tests/test\_v293\_calcol.py.
+
+## 2.92 - 10-19-2026
+
+**BROWSER VERSION: RUN FOR EACH CSV ROW; BLANK REALLY MEANS 'LEAVE IT AS IT IS'; RUN ASKS BEFORE ANYTHING DESTRUCTIVE.**
+
+- Browser version: 'Run for each CSV row...' - the desktop's way to run any ordinary task once per row of a CSV file (each box takes a CSV column or the form value, 'Test run' for the first N rows, Preview (dry run) for every row). The CSV is a path on the machine running GAM, or upload one from your own computer: it is saved in GAMGUI's Records\\uploads folder there (CSV only, up to 10 MB). Uploads are deleted automatically after 7 days (when the browser version starts, and after each upload) - they can hold staff or student lists.
+- Public Information Requests: Check now writes 'Files.csv' in the request's folder - every downloaded file with its size and SHA-256 checksum taken when it was downloaded, so you can show later that what was handed over is exactly what Vault exported. Files downloaded before 2.92 get their checksum the next time Check runs, dated when it was taken.
+- Public Information Requests: 'Check a request' &gt; 'Package the request for hand-over' makes ONE .zip in the request's folder - every downloaded file, Request summary.txt and Files.csv (request.json, with its internal Vault IDs, is left out) - and writes the zip's SHA-256 beside it. Only when every export is in.
+- Desktop: when Start, Check, Finish or Package ends, GAMGUI offers to open the request's folder in Explorer.
+- Files an export unzips into sub-folders are now recorded (and checksummed) too.
+- Licenses: every license box now takes any product GAM knows - its name (e.g. 'Google AI Pro for Education'), GAM's short alias (e.g. geminiedu) or its SKU id. GAMGUI used to refuse 43 of them (Gemini and AI for Education, Endpoint Education Upgrade, archived-user licenses, AppSheet, Colab...). Additional Storage 100 GB / 1 TB (on Google's list but not GAM's) now work too.
+- Settings &gt; Edit gam.cfg: new 'Use the older HTTP/1.1 connections instead of HTTP/2' (force\_http11). GAM 7.48.30 talks HTTP/2; turn this on only if a firewall or web filter has trouble with it.
+- Reports &gt; 'Activity report (advanced)' now offers every activity log GAM reads (38, was 13): Classroom, Classroom assignments, Gmail, Chrome, Vault, Takeout, Context-Aware Access, Gemini in Workspace apps, user account changes, Keep, Tasks, Contacts and more.
+- In the browser version, an optional dropdown with no default started on its FIRST choice instead of blank. So 'Change a group's settings' (and its two BULK versions), left as they opened, would have changed all seven settings - who can join, see the members, read, contact the owners, find the group, moderation and who can post
+- even though each box says 'blank = leave it as it is'. 'Who can post - every group' was filtered too, and the Find sharing reports' 'who' box. These boxes now start blank, as they always did in the desktop app.
+- Desktop app: those boxes now also have a blank entry in their list, so a choice can be put back to 'leave it as it is' without reopening the task.
+- Browser version: Run now asks first when a task that is not itself destructive builds a destructive command - e.g. 'Suspend / unsuspend user' set to Suspend ran with no question in the browser (the desktop always asked).
+- Tests: tests/test\_v292\_websel.py, tests/test\_v292\_webask.py, tests/test\_v292\_webbulk.py.
+
+## 2.91 - 10-16-2026
+
+**PUBLIC INFORMATION REQUESTS: START NOW DOWNLOADS TOO.**
+
+- 'Start a request' no longer stops once the exports are made: by default it waits for Vault, checking every minute, and downloads each export into the request's folder as soon as it is ready (up to 2 hours; Stop is safe - 'Check a request' finishes later). Choose 'Stop - I will download them later' for the old behaviour.
+- 'Finish the request' (in Check a request) also waits and downloads once it has made what was missing.
+- An export that found nothing now says 'nothing found' (it said '? items'), and counts as done even when Vault sends no files for it.
+- GAMGUI's log now names a request only by its Vault matter ID - never the request's name, which can be a person's name.
+- Desktop app: a dropdown now starts on the task's own default. Before, a required dropdown always started on its FIRST choice, so 38 boxes opened wrong - e.g. 'My Drive files shared with anyone' opened on 'Shared Drives' + 'Shared OUTSIDE your domains', 'Users who are in many groups' on 5 instead of 10, and Start a request with Calendar, Groups and Gemini included. The browser version was always right.
+- Tests: tests/test\_v291\_pir.py, tests/test\_v291\_defaults.py.
+
+## 2.90 - 10-16-2026
+
+**PUBLIC INFORMATION REQUESTS; BETTER 'GAM DOCS' LINKS; TRACE THE SUSPICIOUS ADDRESSES.**
+
+- New section 'Public Information Requests' (right after Vault). 'Start a request' takes the request number, the services to search - any mix of Gmail, Drive, Chat, Calendar, Groups and Gemini (Vault alone does one at a time) - whose data (people, a CSV column, a group's members, an OU or everyone), search words, dates and, for Gmail, From / To / Subject. It creates ONE Vault matter, a saved search per service, an optional hold, counts for Gmail and Groups and an export per service, and keeps a record (request.json + 'Request summary.txt') in the request's own folder. 'Check a request' shows each export's status and the days left before Vault deletes it, downloads the finished ones (one folder per service); 'Finish the request' makes anything a stopped Start did not and redoes failed exports. 'Close a request' (type CLOSE) removes the holds and closes the matter, and warns first about exports not downloaded yet. 'List requests' shows every request matter GAMGUI started. While these run, GAMGUI's log records only which commands ran - never the requestor, the search words or whose data was searched.
+- 'GAM docs' on the multi-step tasks (workflows) now opens the GAM wiki page for what the task does - e.g. Trace an IP address opens Reports, Empty a Shared Drive opens Drive Cleanup, Who sends the most mail opens Gmail Messages - instead of the section's general page (69 more tasks have their own page).
+- After 'Respond to a compromised account', when Google flagged any sign-in as suspicious, GAMGUI offers to open 'Trace an IP address' with those addresses filled in - in the browser version too (a button under the run).
+- New Compromised Account &gt; 'Sign-ins from outside your countries - whole domain': every successful sign-in from a country other than yours (e.g. US) in the last few days, with IP address, country and Google's suspicious flag, plus one row per account. It remembers the country list you last ran it with (desktop: gamgui.ini; browser version: that browser).
+- New Compromised Account &gt; 'Google Takeout exports - whole domain' and 'Password, recovery and 2SV changes - whole domain' (read-only reports).
+- The command preview (and Copy) now puts double quotes around any value with a character the Windows command prompt treats specially - &amp; \| &lt; &gt; ^ ( ) % ! - not only values with spaces. A password like P@ss&amp;word! pasted into cmd used to reach GAM as 'P@ss' (cmd cut it at the &amp;); now it arrives whole. Running from GAMGUI was never affected (GAMGUI hands GAM each value separately, no command prompt in between). PowerShell users: paste into cmd, or put single quotes around values with $.
+- 'Update GAM' (desktop and browser) works with GAM 7.48.29, which GitHub tagged '20261015.233203' instead of 'v7.48.29': GAMGUI now reads GAM's version from the release name (or its file names), so it finds gam-7.48.29-windows-x86\_64.exe and compares 7.48.29 with the installed version correctly.
+- Tests: tests/test\_v290.py, tests/test\_v290\_pir.py, tests/test\_v290\_gamtag.py.
+
+## 2.89 - 10-15-2026
+
+**THE REST OF ROSS SCROGGS' SCRIPTS: CHROME EXTENSIONS, QUIET GROUPS, ATTENDEES, GUARDIANS, CLEAN-UPS, CSV TOOLS.**
+
+- New Chrome Browsers &amp; Policies &gt; 'Chrome extensions on managed browsers': for Chrome browsers managed with Chrome Browser Cloud Management, every extension with how many machines have it, how it got there (forced by policy, added by the user, sideloaded), its permissions, its Web Store link and the machine names. Can list only extensions NOT installed by policy, or only sideloaded ones, and one row per version. Very long machine lists continue in machineNames\_2... (Excel's cell limit). Ross's BrowserExtensions.py.
+- New Groups &gt; 'Last message sent to each group': for the groups you list, a CSV column of groups, or every group - the newest message that came through each group, who sent it and how many days ago, groups nobody uses first. Google keeps no 'last post' date, so GAM looks in the members' mailboxes (slow for big groups). Ross's GetLastGroupEmail.py.
+- New Calendars &gt; 'Calendar events - one attendee per row': events on the calendars you pick with one row per attendee (event, start, organizer, then the attendee's email, name and answer); optionally only attendees in some domains or some addresses. Ross's MakeOneAttendeePerRowEvents.py.
+- Classroom &gt; List guardians can now show each student's email address next to the student ID (GAM's showstudentemails), and pick accepted guardians, pending invitations or both. This replaces Ross's GetGuardianStudentEmails.py.
+- All four also appear in GAM Scripts (Ross Scroggs) under the scripts' names. All are read-only.
+- New Contacts &gt; 'Remove old addresses from users' contacts': finds the contacts in users' own Contacts that hold an old address (e.g. staff who left, listed from their OU, a CSV column, or typed) as a report; then deletes the contacts in that report after you type DELETE. Ross's DeleteOldContacts.py.
+- New Gmail &gt; 'Plain-text vacation replies to HTML': finds auto-replies saved as plain text, converts them to HTML after you type CONVERT (line breaks kept; subject, dates and on/off unchanged), and 'Put back' restores the original text from the same report. Ross's UpdateVacationToHTML.py.
+- New Google Sheets &amp; Docs &gt; 'Protected ranges in Google Sheets': lists the protected ranges in the Sheets a user owns (who may edit, which cells); removes the ones in the report after you type REMOVE, and 'Put back' adds them again. Also copies who may edit each protected range from a Sheet to its copy (a copy keeps the ranges but only its owner can edit them). Ross's DeleteProtectedRanges.py / ExtractProtectedRanges.py.
+- New Bulk / Batch &gt; CSV tools - ten local tools that read CSV files and write a NEW file (nothing in Google changes): join two files on a column, add each user's OU, add Chromebook device IDs from serial numbers, combine rows (one row per key, values joined - e.g. one row per course with its students), count rows per value, count rows, remove duplicate rows, values found in every file, JSON column to a .json file, and one row per numbered item (parents.0, parents.1...). Ross's AddOrgUnit, AddCrosIDfromSN, MergeUserData, AppendUserData, MergeGroupInfoMembers, CSVKMD, CombineKeyValues, CombineCourseParticipants, CountKeyValues, CountCSVRows, DeleteDuplicateRows, FindCommonEmails, ConvertCSVtoJSON, MakeOneParentPerRow.
+- Three asks from the GAM discussion group, all done by GAM itself: Gmail &gt; 'Delete labels whose name matches a pattern' and 'Delete ALL of a user's labels' (the messages stay; only the labels go). Drive &gt; 'Files in a user's Shared with me' - name, type, owner and folder path, for one user or many. Shared Drives &gt; 'Empty a Shared Drive': saves a record of everything in it, then - after you type EMPTY - moves its top-level files and folders to the Shared Drive's trash (30 days); 'Put back' with the record undoes it. The Shared Drive itself is not deleted.
+- Compromised Account, from MOREnet's 'Detailed Tips for Investigating a Google Account Compromise': The guided response now also saves the account-change log (password, recovery, 2-Step Verification), the Takeout, SSO, contacts and device logs, the links the user clicked in mail, their drafts, mail moved to the Trash and the Google Sites they own - and ends with FINDINGS: every sign-in IP address with its country, first / last time and whether Google flagged it suspicious (SignInIPs.csv). New 'Trace an IP address': every account an address touched and what it did - sign-ins, SSO to other systems, Takeout exports, Drive and Gmail activity, app authorizations, account changes, Admin console actions. New 'Who clicked a phishing link': the Gmail log's link clicks matched by the email's subject words or Message-ID - who, when, from which IP. New 'Suspicious sign-ins - whole domain'. New 'Lock out several compromised accounts at once' (a record first, then block sign-in and sign out after you type LOCK; optionally suspend) and 'Sign out many users at once'. The checklist of steps GAM cannot do is grouped (the user and their devices / investigate / stop the spread / notify / harden afterwards) and adds the Admin-console steps: the link-blocking compliance rule, the Drive trust rule for a phishing sharer, offline access, the Investigation tool and Vault, how to word notices to other organizations, reporting, spoofing protection, SPF/DKIM/DMARC, session length, alert rules, passkeys.
+- Tests: tests/test\_v289\_school.py, tests/test\_v289\_cleanup.py, tests/test\_v289\_csvtools.py, tests/test\_v289\_groupasks.py, tests/test\_v289\_compromised.py, tests/test\_no\_duplicate\_defs.py.
+
+## 2.88 - 10-14-2026
+
+**UPDATE GAM THE WAY IT WAS INSTALLED; GMAIL LABEL COUNTS.**
+
+- GAMGUI now knows HOW GAM was installed - the GAM7 Windows installer (or the older MSI), the Windows zip, pip (GAM as a Python library), or GAM's macOS / Linux download - and, once a day, asks GitHub for GAM's newest version. When there is one it asks you, and on a yes updates GAM the SAME way: runs GAM's installer (Windows asks for administrator approval), replaces gam.exe and lib in the zip's folder, runs pip, or runs GAM's own install script in update mode. Every Windows download is checked against the SHA-256 GitHub publishes. Nothing changes without a yes; 'No' means not asked again for that version.
+- New Settings &gt; Update GAM... (check now), and Help &gt; Check for new GAM versions (once a day) to switch the daily check off.
+- When a task needs a newer GAM, the question now offers to update GAM first.
+- The browser version (GAM Web, e.g. in Google Cloud Shell) does the same: the GAM line at the top says when a newer GAM is out, and 'Update GAM...' updates GAM on that server the way it was installed - in Cloud Shell normally with GAM's own install script - showing the output, with Stop. Works the same when GAMGUI or GAM were installed with pip.
+- New Gmail &gt; 'Labels with message counts': every label with its ID and how many messages (and unread) it holds
+- Gmail's own counts, quick even for a big mailbox.
+- New Gmail &gt; 'Count matching messages per label': for the messages a search finds (e.g. everything from one sender), how many are in each label, one label per row (GAM 7.48.25+; label IDs too with GAM 7.48.26+).
+- 'Add or remove a label on matching messages' can now use the label's ID - quicker, GAM looks nothing up (GAM 7.48.25+).
+- With an older GAM, GAMGUI says which GAM version these need before running.
+- Find sharing has two new choices: sharing with SUSPENDED or ARCHIVED users (their aliases count too), and files shared ONLY with suspended or archived users (nobody active can open them but the owner). Both feed 'Remove outside sharing listed in a report'. Three more of Ross Scroggs' scripts in GAM Scripts: GetSuspendedUserSharedDriveACLs / GetTeamDriveSuspended- UsersACLs and GetSharedWithListOfDisabledUsers(Shared)- DriveACLs.
+- Find sharing: also 'Shared with people who have NO account here' (outside people, deleted users) - Ross's GetSharedWithNonAccountUsersDriveACLs.
+- New Drive &gt; 'Who has access to each file - one row per file': for every shared file the user(s) own, the users, groups, domains and 'anyone' links that can open it, grouped by Viewer / Commenter / Editor / Content manager / Manager, with counts if you like (Ross's GetSharedFilePermissionsTypeRoleLists).
+- Groups: new 'Group reports &amp; clean-up' - empty groups, groups a user owns, every user with their groups, users in no group, users in many groups, users' groups and the groups above them, group members outside your domains, groups with ONLY outside members, how many users and groups are in each group, and how many groups a domain has - each one GAM command now (Ross's Groups scripts). Plus 'Compare users (an OU, a query...) with a group's members': who is in the users but not the group, and in the group but not the users (Ross's CheckMembership / GetUsersNotInGroup / CheckOUGroupMembership).
+- Org Units: new 'Users and Chromebooks per OU - counts': every OU (empty ones too) with its users, suspended users, and Chromebooks by status (Ross's GetOrgUnitUserCounts / GetOrgUnitCrOSCounts / GetOrgUnitUserCrOSCounts).
+- Drive: new 'Sharing counts per user - inside vs outside your domains' for any set of users, optionally with a total row (Ross's GetUserShareCounts / GetExternalShareCounts). Licenses: new 'Licenses held by a set of users' (Ross's GetLicenseHolders).
+- Gmail: new 'Gmail filters that forward mail outside your domains' - a common sign of a taken-over account. Finds them (read-only report: who, what the filter matches, where it forwards; look-alike domains are caught), and can delete the filters left in the report after you type DELETE (Ross's GetNonDomainFilterForwards).
+- Calendars: new 'Delete a user's own future events' (meetings they organized, from a date on - with Preview (dry run)) and 'Remove a person from future events' (Ross's DeleteFutureEvents / DeleteCalendarAttendees - GAM does both now).
+- Gmail: new 'Who sends the most mail - messages per sender' - every sender address with its message count, most first (Ross's CountFroms).
+- Drive: new 'Duplicate files in My Drive': finds copies with the same name, type and folder (the newest is kept), and can move the older copies to the TRASH after you type TRASH - and put them back from the same report. Ross's DeleteDuplicateFiles deleted them; GAMGUI trashes them, so they can be recovered for 30 days.
+- Drive: new 'Files created per day, by type' and 'Who appears on the most files - users and groups' (Ross's GetDailyMimeTypeCreations / GetUserGroupAccessCounts).
+- 'GAM docs' for most tasks in the GAM Scripts and Compromised Account sections opened the GAM wiki's home page; it now opens the wiki's Scripts page and the Signout / Turn off 2-Step Verification page.
+- Tests: tests/test\_v288\_labels.py, tests/test\_v288\_gaminstall.py, tests/test\_web\_gamupdate.py, tests/test\_v288\_fileroles.py, tests/test\_v288\_groups.py, tests/test\_v288\_oucounts.py, tests/test\_v288\_filterforwards.py, tests/test\_v288\_calendar.py, tests/test\_v288\_mailfroms.py, tests/test\_v288\_drivefiles.py.
+
+## 2.87 - 10-13-2026
+
+**ROSS SCROGGS' GAM SCRIPTS, PART 1: FIND SHARING.**
+
+- New Drive &gt; Find sharing (Shared Drives or users' My Drive) - CSV report: finds sharing outside your domains, with anyone, by link, findable, with chosen domains / groups / users (or a CSV list), with deleted users or groups, everything, or GUESTS (people, groups or domains with access to a Shared Drive's files who are not members of the drive). GAM does the filtering itself (permission matching), one permission per row; on Shared Drives you can leave out sharing the files inherit. Read-only. The report feeds 'Remove outside sharing listed in a report' and its undo, unchanged.
+- New section 'GAM Scripts (Ross Scroggs)': Ross's scripts from GAM-Scripts under their new names ('Team Drive' is now 'Shared Drive'), e.g. 'Shared Drive files shared with anyone' (was GetSharedWithAnyoneTeamDriveACLs.py). These 30 are now done by GAM's own commands, so no Python is needed - each opens its GAMGUI task already set up. Search by a script's old name finds it. Thanks to Ross for the OK to build his scripts into GAMGUI.
+- Shared Drives: new 'Members of every Shared Drive - one per row', 'Shared Drive members outside your domains', 'Shared Drive memberships of deleted users or groups' (each was a script of Ross's; GAM does them in one command now) and 'Shared Drives with no members or no organizers'.
+- Shared Drives: new 'Shared Drive reports' - over every Shared Drive at once: file counts and storage used, the most recently changed file, or every file with its folder path. Each drive is read as one of its organizers; drives with none are listed separately. (Ross's GetTeamDrive- FileCounts / CountsSize / StorageInfo / LastModified / FileLists scripts - GAM does them now.)
+- Drive: new 'Files that are shared - one row per file' and 'Files that are NOT shared with anyone' for a user, OU, group or everyone (Ross's GetSharedFiles / GetNonSharedFiles - one GAM command each now).
+- Drive: new 'Sharing with folder paths - one row per permission': every permission on the user(s)' files with the file's folder path and the owner's address in their own columns (Ross's GetPermissionsByPath / GetFilePermissionsWithPaths / UpdateOwnerFromPermissions).
+- Shared Drives: new 'Upgrade Shared Drive Contributors to Content managers (workflow)' - every Contributor of every Shared Drive (or the drives whose name contains your text) becomes a Content manager. The Contributors are listed and saved to a record file first; nothing changes until you type UPGRADE, and the record file puts them back ('Put them back as Contributors'). (Ross's UpgradeWritersToContentManagers - GAM does it now.)
+- Shared Drives: new 'Shared Drive members by role - one row per drive': Managers, Content managers, Contributors, Commenters and Viewers each in their own column (Google's or GAM's role names; users, groups or both; optional domain filter). Ross's GetTeamDriveMembersByRole, with two bugs fixed (several drives, and a domain member, made the script fail).
+- Shared Drives: new 'Shared Drive members with groups expanded': every member of every Shared Drive, with each group replaced by the people in it (groups inside groups too, with the level and subgroup) - who can really open each drive. Ross's ExpandSharedDriveGroupMembers / GetTeamDriveACLsExpandGroups.
+- Tests: tests/test\_v287\_findsharing.py, tests/test\_v287\_sdwriters.py, tests/test\_v287\_sdroles.py, tests/test\_v287\_sdexpand.py.
+
+## 2.86 - 10-08-2026
+
+**EDIT GAM.CFG WITHOUT EDITING THE FILE BY HAND; INSTALL GAMGUI AND GAM WITH PIP.**
+
+- New Settings &gt; Edit gam.cfg...: GAM's settings file for people who would rather not edit it by hand. Common settings (time zone, domain, threads, where downloads and Google Sheets go, GAM's own command log...) in plain words; All settings - every setting the installed GAM knows, with its default and allowed values; and Edit the file (expert) - gam.cfg as text.
+- Changes are saved THROUGH GAM ('gam select &lt;section&gt; config &lt;setting&gt; &lt;value&gt; save'), so GAM checks every value - and the command is shown first. GAM rewrites the whole file when it saves (comments are removed), so a backup copy is saved next to gam.cfg first, every time.
+- The expert editor keeps your text exactly as typed, checks it, saves a backup, and has GAM read it back - offering the backup if GAM cannot use it.
+- Passwords in gam.cfg (smtp\_password) are never shown or written to GAMGUI's log.
+- GAMGUI can be installed with pip, like GAM: python -m pip install "gamgui\[gam\] @ https://github.com/GuruGabe/ GAM-GUI-Overlay/archive/refs/heads/main.zip" - then run 'gamgui' (or 'gamgui-web' for the browser version). \[gam\] also installs GAM as a Python library. A pip install keeps its settings in a per-user folder and updates itself with pip.
+- GAMGUI finds GAM installed as a Python library (pip install gam7) on its own, and Settings &gt; Install or update GAM as a Python library (pip)... installs or updates it - from GAMGUI.exe too, using a Python 3.10+ found on the computer.
+- Tests: tests/test\_v286\_cfg.py, tests/test\_v286\_cfg\_gui.py, tests/test\_v286\_pip.py.
+
+## 2.85 - 10-07-2026
+
+**YEAR-END AND BULK IN THE BROWSER VERSION - EVERY WORKFLOW NOW WORKS THERE.**
+
+- Browser version (gam\_web.py): Archive ALL active Classrooms, Retire Chromebooks (wipe, then deprovision), and Bulk add/remove licenses from a CSV file or a Google Sheet - the same steps and typed confirmations as the desktop app (ARCHIVE, RETIRE, ADD / REMOVE).
+- Browser version: both Chromebook OU rollovers - 'Class of' OUs and grade-named OUs. Find reads the OU tree and counts the Chromebooks on the server, the plan is shown the same way as on the desktop, and Run (type ROLLOVER) works the plan out again on the server. The school year and the grade-OU steps that already ran are remembered on the server, so a finished step never runs twice.
+- The desktop app runs the same shared code for all of these (gam\_workflows.py) - nothing changes in how they look or work there.
+- Tests: tests/test\_web\_yearend.py, tests/test\_web\_rollover.py.
+
+## 2.84 - 10-07-2026
+
+**GMAIL MESSAGE TASKS WITHOUT SEARCH SYNTAX; COMPROMISED ACCOUNT, EMAIL SECURITY, DRIVE SHARING AND ACCOUNTS AND ADMINS WORKFLOWS IN THE BROWSER VERSION.**
+
+- Browser version (gam\_web.py): new 'Compromised account response' item, the same guided workflow as the desktop app (same steps, in the same order). The server checks the typed CONTAIN itself; 'Only collect the evidence' runs only read-only commands. Evidence, Summary.txt and NEXT-STEPS.txt are saved in a new folder on the server. If a phishing email started it, a button opens Incident response with its From and Subject filled in. The Compromised account checklist (steps GAM cannot do) is its own item there too.
+- Browser version: 'Find &amp; PERMANENTLY delete a message from ONLY the mailboxes that have it' (the same From / Subject / Message-ID / More boxes, the typed DELETE, and only the matched mailboxes are touched) and the read-only 'Mailbox takeover audit (one user)' (filters, forwarding, send-as, delegates) - the same commands as the desktop app.
+- Browser version: the Drive sharing workflows - Transfer My Drive, Move a user's Drive into a NEW Shared Drive, Find outside sharing on Shared Drives, Remove outside sharing listed in a report, Put back sharing from an undo file, PERMANENTLY delete a file from EVERYONE's Drive, and Remove access to an OUTSIDE file. Same forms and steps as the desktop app; questions (Yes / No, or a word to type) appear on the page, and Stop ends the running step.
+- Browser version: Staff departure hand-off, Set up an administrator (account, roles, OUs, a new custom role with picked privileges, an end date) and Edit a DLP detector's URL or word list - the same steps and checks as the desktop app. A new admin account's password is never shown in the output; its sign-in details are shown once at the end.
+- The Gmail category's message tasks (Search, Trash, Mark as spam, Restore from Trash, Add / remove a label, Forward, Export to .eml, Archive into a group) now ask for the From address, Subject words and Message-ID in plain boxes, like Email Cleanup. Dates, labels and other Gmail search words go in the optional More search words box. A blank search is refused.
+- Restore from Trash searches only the Trash by itself.
+- Groups: new 'Who can post to a group' section - see who may post (send email) to one group or to every group (optionally only the groups with one setting, e.g. open to anyone outside the organization), change it for one group, or change many groups at once from a CSV or a Google Sheet. The bulk tasks can use the same setting for every group or each row's own whoCanPostMessage column, so the every-group report can be edited and used again.
+- Groups: new 'Group settings' section for the everyday settings - who can join, see the members, read the conversations, contact the owners, find the group and post, and which messages are held for approval. See them for one group or every group, change any of them at once (blank = leave it as it is), or change many groups from a CSV or a Google Sheet - send the every-group report to a Sheet, change the cells, and apply it.
+- Tests: tests/test\_v284.py, tests/test\_web\_compromised.py, tests/test\_web\_email\_security.py, tests/test\_web\_drive\_workflows.py, tests/test\_v284\_workflows.py, tests/test\_web\_accounts.py, tests/test\_v284\_whopost.py, tests/test\_v284\_groupsettings.py.
+
+## 2.83 - 10-06-2026
+
+**COMPROMISED ACCOUNT SECTION; PICK... FOR COURSES, DEVICES.**
+
+- New 'Compromised Account' section. 'Respond to a compromised account (guided)' locks the account (a password nobody can type) and signs it out everywhere, saves the evidence to a folder (account details incl. recovery email / phone, filters, forwarding, delegates, send-as, auto-reply, app passwords, app access, mobile devices, mail sent recently, sign-in log with IP addresses, Drive and Gmail logs), removes app passwords / backup codes / app access, turns off IMAP / POP, and can turn off 2-Step Verification and suspend. You type CONTAIN first; 'Only collect the evidence' changes nothing. It ends with a checklist of what GAM cannot do (saved browser passwords, Chrome sync, malware scan, re-enrolling 2-Step Verification, warning recipients...) and, if a phishing email started it, offers to open the Full incident-response workflow with its From and Subject filled in. The checklist is also its own task.
+- Email Cleanup: every task now has the same plain boxes as the Full incident workflow - From address, Subject words, the Message-ID (most precise) and optional More search words - instead of one Gmail query box, so nobody has to remember from:x subject:"y". A blank search is refused (it would match every message).
+- New 'Pick...' button on every Course ID box (38 of them): find the course by its name, section, teacher or ID instead of running List courses first. Active courses load first; tick 'Include archived courses' for the rest. Delete course and Reactivate start with archived ones.
+- 'Pick...' also on the info / update / delete boxes for a Chrome browser, Chrome printer, building, room / resource and alias - choose by name instead of looking up the ID.
+- Mobile devices (info, approve, block, wipe, delete): type the start of the person's email address and Search - their phones and tablets are listed with model, OS, status and last sync.
+- The user picker is now also on the teacher / student boxes of Classroom tasks and the mail / contact delegate boxes; the group picker on the Cloud Identity group tasks (security groups, locks, expiring members).
+- GAM 7.48.19 - 7.48.22: nothing else GAMGUI uses changed (every command re-checked with gam.exe 7.48.20; 7.48.21 fixed purge without doit, 7.48.22 the SSO profile ID).
+- Linux installers are built on Ubuntu 24.04 by name (GitHub's 'ubuntu-latest' becomes Ubuntu 26 on 10-19-2026).
+- HOW-TO-GUIDE: how to use the Pick... buttons.
+- FIX: 'Delete event(s)' never deleted anything - GAM only deletes events with 'doit', which the task did not send. It now sends it, and (like Purge) it refuses to run without saying which events, because GAM would otherwise take EVERY event on the calendar. Its examples now show GAM's real syntax: query "Fire Drill" or eventid &lt;id&gt;.
+- 'Purge specific events permanently' now sends 'doit' too
+- needed from GAM 7.48.21 on, which fixed GAM's bug #1997: before 7.48.21, purge without doit STILL deleted the events while saying 'Not Deleted'. On older GAM, a command typed in Run ANY GAM command or the browser version's Custom command that does this now warns before running.
+- FIX: several examples for the advanced box were wrong and failed if copied: shared contacts and Create printer used single quotes (GAMGUI, like Windows, only groups words in DOUBLE quotes) and the contact email / organization needed 'primary'; Update / Move event(s) showed 'events id:&lt;eventId&gt;' (now eventid &lt;id&gt; or query "..."); the signature example now uses GAM's real tag syntax ({NAME} + replace NAME field:name.fullname); 'Collect orphaned files' and 'List groups with Cloud Identity details' examples corrected. Every example that can be checked safely now passes GAM's own parser.
+- FIX: boxes that ask for a Vault matter, a saved search or an admin role "(name or ID)" failed with "Does not exist" when given the ID - GAM needs it written id:&lt;ID&gt;. GAMGUI now adds the id: itself. Names work as before. Hold and export boxes now say to type id:&lt;ID&gt;.
+- FIX: SSO profile tasks given a profile's ID (or the full name 'inboundSamlSsoProfiles/...' that List SSO profiles shows) failed - they now send id:&lt;ID&gt;, which every GAM version accepts.
+- FIX: the Meet attendance / recordings / transcripts tasks given a bare conference ID failed - the conferenceRecords/ part is now added.
+- Calendar ID boxes (20) have Pick... too: people and rooms in one list, with a Type column - handy for sharing a room's calendar. (Not for deleting or transferring a secondary calendar.)
+- Chromebook serial-number boxes (13) have Pick... too: type the start of a serial number, an asset tag word or a user and click Search - the matching Chromebooks are listed with asset tag, user, OU, status and last sync.
+- Every Vault matter box (22) has Pick... too (open and closed matters).
+- Every Shared Drive box (14) has Pick... too: the drive is filled in by its ID, so two drives with the same name can never be mixed up.
+- Boxes that take a user OR a group (group members, admin role holders, Drive / Shared Drive sharing, Chat members, Keep notes, Drive labels, alias owner) get one list of users and groups with a Type column. New-owner boxes (Drive, calendar, Classroom) get the user list.
+- The browser version (gam\_web.py) has the same Pick... lists too - plus OUs and admin roles there.
+- Create a course: new optional Grade level(s) box (the same as Classroom's own grade-level setting, e.g. '9th Grade'). Update course details and Bulk create courses mention it.
+- A course's subject or grade levels need GAM 7.47.07 or newer; older GAM now gets a warning before it runs.
+- Tests: tests/test\_v283.py, tests/test\_v283\_course.py, tests/test\_v283\_ids.py, tests/test\_v283\_mobile.py, tests/test\_web\_pickers.py, tests/test\_v283\_members.py, tests/test\_v283\_compromised.py, tests/test\_v283\_compromised\_gui.py, tests/parse\_check\_gam.py --examples.
+
+## 2.82 - 10-05-2026
+
+**PLAIN-ENGLISH CHOICES EVERYWHERE.**
+
+- Every dropdown shows plain English instead of GAM's own words (group roles, alias type, out-of-office / working location / focus time, Classroom roles, report names...).
+- FIX: 'Who is GAM authorized as?' - showing every scope never worked; it does now.
+- 108 destructive tasks now say how to undo them (the task that puts it back) or that GAM has no undo - e.g. Delete label explains the messages themselves are kept.
+- Search understands everyday words: 'disable user' finds Suspend, 'mfa' / '2fa' find 2-Step Verification, 'ooo' or 'out of office' find the vacation tasks, 'erase chromebook' finds Powerwash, 'address book' finds the Global Address List, 'new hire' finds Create user.
+- New 'Pick...' button on boxes that take an existing user or group: a searchable list read once per Section with the read-only 'print users' / 'print groups' (first 500 matches shown; type to narrow). Create user / Create group boxes get none.
+- Releases now come once a day with the day's changes.
+- Tests: tests/test\_v282.py, tests/test\_v282\_picker.py.
+
+## 2.81 - 10-05-2026
+
+**CLEAR ON/OFF CHOICES; ARCHIVE USERS.**
+
+- Suspend / unsuspend user (and the address list, IMAP, POP, Chromebook disable) no longer offer a bare 'on' / 'off': each choice says what it does.
+- New: Archive / unarchive user, BULK archive / unarchive, Archived users report.
+- FIX: choosing Suspend (or another destructive choice) in a dropdown now asks "Are you sure?" before running.
+- Tests: tests/test\_v281.py.
+
+## 2.80 - 10-05-2026
+
+**TASKS GROUPED; CHROMEBOOKS IN GRADE-NAMED OUs.**
+
+- Inside each category, companion tasks now sit together under headings (e.g. Gmail: Delegates, Forwarding, Vacation / auto-reply, Signatures &amp; send-as...). Search still lists the matches. Favorites and Recent are unaffected.
+- New: Move Chromebooks up a grade in grade-named OUs - for OUs named 'Grade 5', '5th Grade', 'Kindergarten'. Highest grade first, never mixes two grades, never runs a finished step twice.
+- Tests: tests/test\_v280.py, tests/test\_v280\_groups.py.
+
+## 2.79 - 10-05-2026
+
+**DATA STUDIO NAME, POLICY FIX VERSION.**
+
+- Google renamed Looker Studio back to Data Studio: the four tasks are now 'Data Studio (Looker Studio)'. Favorites and Recent keep them.
+- Data transfers: 'Data Studio' added to the examples.
+- A policy aimed at an OU or group warns on GAM older than 7.48.02 (it always failed there).
+- Tests: tests/test\_v279.py.
+
+## 2.78 - 10-05-2026
+
+**GAM 7.48.17: CHAT MESSAGE SEARCH WITHOUT DEVELOPER PREVIEW.**
+
+- Search a user's Chat messages no longer needs Developer Preview settings with GAM 7.48.17 or newer; the task and the error hint say so.
+
+## 2.77 - 10-02-2026
+
+**CHROMEBOOK ROLLOVER: FIXES FROM THE LIVE TEST.**
+
+- FIX: right after a rollover, finding the class OUs again planned a second rollover (the window still showed last school year). GAMGUI now remembers the year it rolled the OUs to, and the confirmation shows both years.
+- FIX: the OU with the most Chromebooks now wins a grade, so a small alternative school can no longer take grades from the real campus. Double-click an OU to switch it either way.
+- Live-tested: the rollover on a fake district, and the Shared Drive scan / removal / put back on a temporary drive.
+
+## 2.76 - 10-02-2026
+
+**SHARED DRIVE SHARING, CHROMEBOOK ROLLOVER, RETIRE, DLP LISTS.**
+
+- New: Find outside sharing on Shared Drives - outside members of each drive and outside sharing on the files in it, in one report (read-only). Drives nobody in your domains organizes are listed separately instead of looking clean.
+- Remove outside sharing listed in a report now also takes the Shared Drive report (with an undo file, as before).
+- New: Move 'Class of' Chromebook OUs up a grade - finds the class OUs however they are named and nested, shows the plan for next school year (moves, the new incoming class with its extras, graduated classes), then does it after you type ROLLOVER. Running it again only does what is left.
+- New: Retire Chromebooks - powerwash, then deprovision.
+- New: Edit a DLP detector's URL or word list in a window.
+- GAM 7.48.15 / 7.48.16: only the organization's calendars; a Doc's suggested edits and comments when downloading it.
+- Tests: tests/test\_v276.py, tests/test\_v276\_gui.py; every new command checked with the real GAM.
+
+## 2.75 - 10-01-2026
+
+**ANSWERS TO QUESTIONS FROM THE GAM PUBLIC CHAT.**
+
+- New: List EVERYONE in a group, including nested groups - every person (listed once) or every nested group, even empty ones.
+- New: Move a user's events to another calendar - the events a leaving user organized go to their replacement's calendar. Asks "Are you sure?" first.
+- Calendar lists: a new box sets the name a calendar shows under in people's lists (one user or many).
+- Export all aliases: can list just one domain's aliases (e.g. an old domain), ready for the bulk delete.
+- File details also shows the Shared Drive's name.
+- Deprovision: tip to powerwash FIRST when the device should be wiped.
+- More plain-English error hints (damaged service account key, moving events, calendar owner, class owner suspended, group chat members, service not enabled, Google busy).
+- Tests: tests/test\_chat275.py; new syntax checked with the real GAM.
+
+## 2.74 - 10-01-2026
+
+**HAND A WHOLE SHARED FOLDER TO ONE ACCOUNT.**
+
+- Claim ownership of a file/folder: on a FOLDER it takes over everything inside it, every sub-folder down, whoever owns the items - e.g. a curriculum folder handed to a role account at the end of the school year. New boxes: what the previous owners keep (edit by default), other domains to include (e.g. a student domain), items in the trash, and folder paths in the Preview list.
+- It now asks "Are you sure?" before running (it can change the owner of thousands of items). Preview (dry run) shows the list first, as before.
+- Tests: tests/test\_completion270.py; the new options were also checked with the real GAM.
+
+## 2.73 - 09-30-2026
+
+**FIND FILES WITH COMMENTS.**
+
+- New: Drive &gt; Which of a user's Docs, Sheets and Slides have comments? - lists only the files with comments, and how many comments and replies each has.
+- List comments on a file can include deleted comments.
+- GAM docs for comment tasks now opens GAM's Comments page.
+- Google now lets programs ADD comments, replies and suggested edits in Docs, Sheets and Slides. GAM cannot do that yet; GAMGUI is watching for it and will add it once GAM does.
+- Tests: tests/test\_completion270.py (comment tasks and the wiki page).
+
+## 2.72 - 09-29-2026
+
+**FIXED 6 TASKS THAT GAM WOULD NOT ACCEPT.**
+
+- Every GAMGUI command was checked against the real GAM program (not just GAM's syntax file, which has a few mistakes). These now work: List coursework/assignments, List channel customer entitlements, List a user's Tag Manager accounts, Transfer a calendar to another user, and List alert feedback.
+- Sync Shared Drive members works again: GAM 7.48.14's own form of that command crashes, so GAMGUI now runs the equivalent form as an admin you name (new Admin email box).
+- Search a user's Chat messages now says up front that it needs a Google Developer Preview key in gam.cfg.
+- Clearer help when a user does not exist ("invalid\_grant: Invalid email or User ID" is not an expired sign-in) and when a Developer Preview key is needed.
+- Tests: tests/parse\_check\_gam.py (asks gam.exe about every task; nothing can change - see README.txt), plus checks in tests/test\_completion270.py that the rejected spellings never come back.
+
+## 2.71 - 09-28-2026
+
+**"ARE YOU SURE?" NOW COVERS EVERY DESTRUCTIVE COMMAND.**
+
+- A check of every task GAMGUI marks DESTRUCTIVE found commands that did NOT ask when typed into Run ANY GAM command: suspending accounts, retiring (deprovisioning) or wiping devices, turning off 2-Step Verification, destroying an encryption key pair, moving ownership, making a domain primary, and more. They all ask now.
+- 15 tasks that delete, remove or cancel something - for example Delete label, Delete filter, Remove member, Remove student from course - now ask "Are you sure?" before they run, like every other destructive task.
+- Better help for a common error: when GAM says both "Not Authorized" and "Reauthentication is needed", signing in again usually does NOT fix it - the hint now names the real causes (the service is not in GAM's sign-in, or the account lacks the admin role).
+- Tests: tests/test\_completion270.py (every DESTRUCTIVE task, typed by hand, must ask; no read-only command is flagged; the combined error message).
+
+## 2.70 - 09-28-2026
+
+**SAFER TYPED COMMANDS, A SYNTAX BUTTON, PLAIN-ENGLISH ERRORS, AND MORE.**
+
+- "Are you sure?" before ANY destructive command you type in Run ANY GAM command (or edit into a task's command box): anything that deletes, removes, wipes, trashes or syncs - or a batch file GAMGUI cannot see into. The output also says what the command does: only reads, changes something, or DESTRUCTIVE.
+- New Syntax button (next to GAM docs): the task's exact syntax from the GamCommands.txt that comes with YOUR GAM - it matches your version and works offline. Find searches every GAM command.
+- When a command fails, one line says what the error usually means and what to do (expired sign-in, missing admin role, service not approved, typo...).
+- The status line shows your GAM version, and GAMGUI warns before running an option your GAM is too old for.
+- New: Users &gt; Deprovision candidates - suspended or archived accounts, with the date each was turned off (30 days to 2 years).
+- New: Groups &gt; Let a group have outside (external) members / Block outside members.
+- Move a file/folder: choose the destination folder, and keep or remove the file's sharing (handy when moving into a Shared Drive).
+- Move a user's Drive INTO a NEW Shared Drive can remove the files' old sharing too - after saving a record of who every file was shared with (Records folder next to Logs), in case anyone asks later. No record, no move.
+- Create a course: Subject box. Optional extras: split group members into users / groups, only a user's own secondary calendars, and whether forwarding addresses are turned on.
+- Preview (dry run) now says plainly that it shows the PLANNED changes - Google can still refuse one on the real run.
+- No black console window flashes for background GAM runs.
+- New README screenshots of the current window.
+- Tests: tests/test\_completion270.py (typed-command safety, version needs, error hints, Syntax matching, every new task, the sharing record before the move - and no move without it), test\_update\_posix.py (Records kept on update), live read-only checks of every new GAM option against GAM 7.48.14, and the Windows updater's robocopy line keeping Records.
+
+## 2.69 - 09-28-2026
+
+**TURN OFF THE WHAT'S NEW POP-UP, AND A FIX FOR SET UP AN ADMINISTRATOR.**
+
+- The What's new window after an update can now be turned off: untick "Show this after every update" at the bottom of this window, or Help &gt; Show What's new after an update. Tick it again to turn it back on. It is on unless you turn it off, and Help &gt; What's new... always works.
+- Fixed: running Set up an administrator a second time stopped at "Create the admin role" when that custom role already existed. Google's answer ("Another role exists with the same role name") now counts as already done, so the run carries on. Found in a live test that created a test admin, role and OU and then removed them all.
+- Tests: tests/test\_whats\_new.py (box in the window, Help menu, saved setting, off = no pop-up but version still recorded, back on, unreadable value = on), tests/test\_new\_admin.py (existing custom role on a re-run) and tests/live\_new\_admin.py (real GAM: account in a new /Test OU, role all\_ou, limited to /Test, verified in Google, re-run all 'already set', then everything deleted and checked gone).
+
+## 2.68 - 09-28-2026
+
+**SET UP AN ADMINISTRATOR IN ONE PLACE, AND PICK OUs FROM A TREE.**
+
+- New: Admin Roles &amp; Privileges &gt; Set up an administrator (also under Users). One window: create the account (or use an existing one), tick admin roles from your domain's list or create a new custom role, and choose where they apply - the whole organization or only the OUs you pick - with an optional end date. It shows every command first, then runs them with a summary. A new account's password is shown once to copy and never logged.
+- New: Browse OUs... on every box that asks for an OU. See the OUs under the top level, open one to see the OUs inside it, or type part of a name to find it.
+- New: Pick... on every box that asks for an admin role, with your domain's roles (built-in ones by their readable name), and on the privileges boxes.
+- Fixed: Create custom admin role never worked - GAM needs a privileges value and the form had no box for it. It now defaults to all\_ou (everything that can be limited to an OU). Rename or edit a custom admin role can change privileges too.
+- Tests: tests/test\_new\_admin.py (OU / role / privilege lists, which boxes get a button, the plan for Ross's two commands, every refusal, the window end to end with a faked GAM: retry after "Does not exist", "already set" on a re-run, a failed account stops the run, ADMIN typed for Super Admin, the password never in the output or the log).
+
+## 2.67 - 09-28-2026
+
+**PREVIEW EVERY ROW OF A CSV BEFORE YOU RUN IT.**
+
+- "Run for each CSV row..." now works with Preview (dry run). Build the bulk command as usual, then click Preview (dry run): GAM shows what each row would change (add a member, trash messages, move a license...) and nothing is changed. Happy with it? Click Run.
+- Test run rows are respected, so you can preview just the first few rows.
+- A bulk dry run always prints to the screen, even if you chose a Google Sheet or CSV file for the results.
+- Tests: tests/test\_dry\_run.py (bulk dry run from the dialog, Run keeps doit, form change drops the bulk preview, Sheet choice ignored) and tests/live\_dry\_run\_bulk.py (real GAM).
+
+## 2.66 - 09-28-2026
+
+**PREVIEW (DRY RUN) - SEE WHAT A TASK WOULD CHANGE FIRST.**
+
+- New "Preview (dry run)" button next to Run, on 41 tasks. GAM lists what a real run would add, remove, move or delete, and nothing is changed. Try it on: group members (add, remove, change role, sync, remove all, bulk), a member who expires, licenses (add, remove, swap, sync), Drive ownership and orphans, transferring a whole Drive, Gmail message actions and mailbox cleanup, removing a calendar event, swapping an attendee, old file revisions, and Chromebook powerwash / wipe users (shows how many devices would be hit).
+- The dry run always comes from the form, never from edits to the command box, and it will not run if 'doit' was typed into Extra arguments - so a preview cannot become the real thing.
+- A plain-English line follows the exit code, because GAM ends many dry runs with a code that is not an error (60 = nothing matched).
+- Chromebook reboot, screenshot and volume have no dry run on purpose: GAM runs those even without 'doit'.
+- Also in the browser version.
+- Tests: tests/test\_dry\_run.py (which tasks, where 'preview' goes, no 'doit' in any dry run, every real command identical to 2.65, desktop button, browser version) and tests/live\_dry\_run.py (real GAM accepted every dry-run form).
+
+## 2.65 - 09-28-2026
+
+**SEE WHICH ACCOUNT GAM SIGNS IN AS.**
+
+- The status line now shows which Google account GAM signs in as, next to the gam.cfg in use. It is checked again when you pick another gam.cfg or Section (a Section can have its own credentials). Why it matters: results saved to a Google Sheet land in that account's Drive, and GAM emails it a link unless todrive\_noemail = true - two configs can look alike but sign in as different accounts.
+- Settings &gt; Where is my gam.cfg? now names the account too.
+- The status line has its own row under the top buttons, so a long network path or address can no longer push the Section dropdown off the screen.
+- Tests: tests/test\_account\_label.py (account shown, re-checked per Section with 'select &lt;section&gt;', failure message, a slow older answer ignored, and the real GAM).
+
+## 2.64 - 09-25-2026
+
+**WHAT'S NEW AFTER EVERY UPDATE.**
+
+- The first time GAMGUI opens after an update, a window lists what changed since the version you had. Help -&gt; What's new... shows the five newest versions any time. It reads the list of changes built into the app, so it works offline. A brand-new install does not pop it up.
+- Release notes on GitHub no longer end with "Installers ... are attached below once the build finishes" - that line was never removed after the build; it is gone from all 38 releases.
+- Tests: tests/test\_whats\_new.py (reading the changelog; first start after an update, a fresh install, the same version again, and the Help menu).
+
+## 2.63 - 09-25-2026
+
+**IN-APP UPDATES FOR macOS AND LINUX (no PowerShell needed).**
+
+- New gam\_update.py. macOS GAMGUI.app: download macOS.zip -&gt; SHA-256 vs release notes -&gt; ditto -&gt; codesign --verify -&gt; swap after GAMGUI closes (rollback on failure) -&gt; reopen. Linux portable: tar.gz (safe unpack) -&gt; swap files keeping gamgui.ini, gamgui\_tasklists.json, Logs (rollback on failure) -&gt; relaunch. Linux .deb/.rpm: verified download to \~/Downloads + the sudo command. From source / not writable: Releases page.
+- macOS settings moved to \~/Library/Application Support/GAMGUI (were inside GAMGUI.app - risky for the signature, and lost on update); old settings copied once, never overwriting newer ones.
+- FIX (tests): the .sh tests put stand-in tools on bash's PATH as C:/... paths, which bash splits on ':' - so the strict-POSIX awk and BSD-date stand-ins were NOT in use. Fixed, with a probe that proves they are; every .sh report check passes with them.
+- Worker threads now hand UI work to the UI thread through the output queue (tkinter must not be called from other threads).
+- Tests: tests/test\_update\_posix.py - pure functions, the Linux and macOS swap scripts run by real bash (waits for the running app, keeps settings, rollback, signature failure), the in-app flow with GitHub faked (SHA match / mismatch / release changed / package path), and the macOS data folder move.
+
+## 2.62 - 09-25-2026
+
+**REMOVE / PUT BACK SHARING: LIVE-TESTED, OWNER SAFEGUARD.**
+
+- Live test (Gabe approved): two throwaway accounts; three files shared with a person / anyone with the link / public on the web; the REAL report (Drive audit log, \~6 minutes later) fed the workflow; 3 of 3 removed, then only the owner had access; put back from the undo file restored the exact same sharing; accounts and OU deleted.
+- FIX: creating a file logs the owner being given access (new\_value 'owner'). The 'Files shared outside' report now drops those events, and 'Remove outside sharing' never removes the file owner's own access (listed as skipped).
+- Put back sharing: summary now counts what was added per kind.
+- Tests: test\_unshare.py adds the owner row and the put-back counts; tests/live\_unshare\*.py are the live harness (not in the repo).
+
+## 2.61 - 09-25-2026
+
+**COUNTERMEASURE: REMOVE OUTSIDE SHARING FROM A REPORT (719 tasks).**
+
+- New Drive -&gt; Remove outside sharing listed in a report (workflow="unshare"): reads a trimmed 'Files shared outside' report CSV; removes outside people, public / anyone-with-link links, or both, as each file's owner (one gam csv loop); writes an undo file first; typed REMOVE; skipped rows listed with the reason; summary counts Deleted / already gone / other.
+- New Drive -&gt; Put back sharing from an undo file (workflow="reshare"): re-adds people with their recorded role and links as view-only; typed RESTORE; no emails.
+- Report 'Files shared outside your domains': drops events where outside access was removed (new\_value none) and keeps the new\_value (role) column. Live: 262 rows, none internal.
+- Command grammar confirmed with real GAM against a file ID that does not exist (nothing changed): csv \~column substitution, delete drivefileacl &lt;email\|anyonewithlink&gt;, add drivefileacl user/anyone withlink/allowfilediscovery.
+- Tests: tests/test\_unshare.py (plan, undo commands, both workflows in the real window with GAM recorded).
+
+## 2.60 - 09-25-2026
+
+**SECURITY: BACKUP CODES NO LONGER WRITTEN TO THE LOG.**
+
+- Every line a command prints was copied to the session log (Logs\\GAMGUI\_\*.log) with only passwords masked, so "Show backup codes" / "Generate backup codes" left working 2-Step Verification codes in a plain-text file. Now the output of any command with backupcodes / verificationcodes is shown on screen only; the log records "OUTPUT NOT LOGGED". Logging resumes with the next command.
+- Found while reviewing a script that published every user's backup codes to a Google Sheet.
+- Tests: tests/test\_secret\_output.py (stand-in gam printing codes the way GAM does; codes on screen, not in the log; the next command logs normally).
+
+## 2.59 - 09-25-2026
+
+**REPORT: FILES SHARED OUTSIDE YOUR DOMAINS (17 scheduled reports).**
+
+- New Report builder report (Drive sharing): files shared with people outside your own domains, plus files opened to anyone with the link / the web. Options: your domains (sub-domains included), partner domains to ignore, include link sharing.
+- Built from a live read-only look at a real tenant's Drive audit log: Google's 'visibility\_change = external' flag is not reliable (it marked 401 of 426 shares to people inside the domain), and the JSON form of csv\_output\_row\_drop\_filter was silently ignored - the plain list form works and is used.
+- Live run through the real cmd.exe: 264 rows for one day, no internal recipients.
+- Tests: test\_reports.py / test\_reports\_sh.py cover the filters (escaping, lower-casing, sub-domains) and domain validation.
+
+## 2.58 - 09-25-2026
+
+**STAFF HAND-OFF: FIXES FROM THE LIVE TEST.**
+
+- Live test (Gabe approved): two throwaway accounts in a test OU, four runs (kept active, suspended, re-run, re-run from suspended), every result checked with separate read-only GAM commands plus one real test message; accounts and OU deleted.
+- FIX: 'Kept ACTIVE but locked' used 'deprovision ... turnoff2sv', which fails (exit 50) where 2-Step Verification is enforced by policy. Now 'deprovision popimap signout' (the random password locks the account). The two 'Deprovision user' tasks now say the 2SV part fails in such domains while the rest still works.
+- FIX: right after a suspended account is switched on, Gmail may still answer "Delegator user is disabled"; the step is retried every 15 seconds, up to 4 times (Stop still works).
+- FIX: re-running a hand-off reported FAILED for a delegate or forwarding address that was already there ("already exists", exit 50); now "OK (was already set)".
+- Tests: test\_handoff.py adds the retry and already-set cases; tests/live\_handoff.py is the live harness (not in the repo).
+
+## 2.57 - 09-25-2026
+
+**STAFF DEPARTURE HAND-OFF WORKFLOW (717 tasks, 38 categories).**
+
+- New Users -&gt; Staff departure hand-off (workflow="handoff"), based on Gabe's GAM-Transfer-To-New-Staff.bat: mailbox delegation, calendar editor, forwarding (keep a copy), auto-reply template (#old# / #new#), Drive via Google Data Transfer, optional removal from all groups - each a Yes/No.
+- Afterwards: kept ACTIVE but locked (random password + deprovision popimap signout turnoff2sv), SUSPENDED, or put back. Google documents that new mail to a suspended user is blocked, so suspend + forwarding / auto-reply gets a warning.
+- A suspended / archived account is enabled only when a step acts as the old user; any early stop restores the original state. Both accounts are checked first; typed HANDOFF confirmation; OK / FAILED summary.
+- Every command checked against GAM's GamCommands.txt; the plan is a pure function (gam\_catalog.handoff\_plan).
+- Tests: tests/test\_handoff.py (plan + the real window's workflow with GAM replaced by a recorder: order of enable / steps / afterwards / restore, Stop part-way, decline, missing account).
+
+## 2.56 - 09-25-2026
+
+**FOUR NEW REPORTS + A SHEETS FIX (16 scheduled reports).**
+
+- New reports: Admin role changes (alert), App access and SSO changes (alert: API client access / domain-wide delegation, OAuth app trust / limits / blocks, SAML and SSO profiles), Account changes (created / deleted / restored / suspended / renamed / archived / moved / admin password change), and Accounts using the default profile picture (optional OU + sub-OUs; skips suspended accounts via ou\_and\_children\_ns / all users\_ns). Each of the 36 event names was checked against the live Reports API (an unknown name fails the whole report with 'not found in manifest').
+- FIX (2.54): with a Google Sheet chosen, 'todrive' was placed right after the file name; GAM wants it LAST among the redirect options (after 'multiprocess'). It now goes after multiprocess / append / noheader. Live-tested with the new multiprocess photo report.
+- Tests: test\_reports.py (todrive order, OU validation), test\_reports\_sh.py and test\_report\_gui.py cover the new reports; live read-only run on a real tenant.
+
+## 2.55 - 09-24-2026
+
+**REPORT BUILDER FOR macOS / LINUX (.sh for cron).**
+
+- New Script type in the Report builder: Windows batch file (.bat) or macOS / Linux shell script (.sh). Defaults to this computer's kind; either can be made anywhere. 'Open a saved report script...' reads both and keeps the type.
+- The .sh does everything the .bat does (dated folders, per-admin split, Google Sheet tabs, summary + email, clean-up, log, exit codes 0-4) with only what a stock Mac has: bash 3.2, POSIX awk, and BSD or GNU date. After saving, GAMGUI shows the cron line.
+- Shared validation for both formats (gam\_reports.\_prepare).
+- Report builder window text updated; GAMGUI.py header block brought up to date.
+- Tests: tests/test\_reports\_sh.py (real bash; awk as 'gawk --posix'; a BSD-date stand-in; scan for bash-4+ features; quoted commas / quotes / line breaks in the split; clean-up precision; Sheets and email arguments; exit codes), plus test\_report\_gui.py. Live read-only run on a real tenant: 67,048 admin events -&gt; 13 files, 0 misfiled.
+
+## 2.54 - 09-24-2026
+
+**LOCATE gam.cfg, SECTION DROPDOWN, REPORTS TO SHEETS + EMAIL.**
+
+- Suggestions from GAM developer Ross Scroggs: \* New "Locate gam.cfg..." button (top right; also in Settings): pick the gam.cfg FILE; GAMGUI sets GAMCFGDIR to its folder. A file not named gam.cfg is refused (GAM would ignore it). Replaces the 2.52 folder picker. The top bar now shows the full gam.cfg path in use and why. \* The "Domain:" dropdown is now "Section:" - it picks a gam.cfg section. Docs updated to match.
+- Report builder: any report can also replace one tab of an existing Google Sheet (link or file ID + tab; 'Sheets account' = tduser). Uses todrive ... tdupdatesheet ... tdlocalcopy true (without tdlocalcopy GAM writes no local CSV). Live-tested: tab read back == local CSV; a bad ID fails fast with exit 2.
+- Report builder: email summary (Never / Every run / Only when an alert report finds something) via gam sendemail - row count per report, optional attachments (CSVs with rows, &lt;= 5 MB). Live-tested (one email to Gabe). No SMTP password stored.
+- Every report run writes Logs\\&lt;name&gt;-summary.txt and logs each report's row count.
+- Tests: test\_reports.py (61 checks incl. sheet args, email args, alerts-only logic, oversize/empty attachments, validation), test\_report\_gui.py, test\_cfgdir\_gui.py updated.
+
+## 2.53 - 09-24-2026
+
+**REPORT BUILDER (716 tasks, 38 categories + 12 scheduled reports).**
+
+- New Reports -&gt; Report builder...: tick reports, save ONE .bat for Task Scheduler; each report -&gt; &lt;root&gt;\\&lt;report&gt;\\&lt;MM-DD-YYYY&gt;\\\*.csv. Idea and report list from Gabe's daily own scripts.
+- 12 reports (new module gam\_reports.py): admin activity one file per admin (+ automatic-... files), group membership changes, password changes, sign-ins outside allowed countries (networkInfo.regionCode
+- no third-party IP lookup), leaked-password lockouts, suspicious sign-ins, users with &gt;= N failed sign-ins, storage per user, active accounts not signed in for N days, no 2SV, suspended accounts, Chromebooks not synced for N days. All verified read-only against a real GAM7.
+- 'config timezone local' on every command: 'yesterday' is the local day (GAM default = UTC day), local times in the CSVs.
+- Per-admin split = one GAM call + PowerShell Group-Object; paths go to PowerShell in environment variables, never in its code.
+- Optional clean-up of dated folders older than N days (only MM-DD-YYYY folders inside the script's own report folders).
+- Log + exit codes (0 ok, 1 a report failed - the rest still run, 2 no gam, 3 no gam.cfg, 4 no date). Settings stored in the script; 'Open a saved report script...' edits it; last choices remembered.
+- Save as script and Report builder warn before saving a .bat in a folder whose path has &amp; ( ) % ^ ! (Task Scheduler's cmd /c drops the quotes around such a path).
+- Tests: tests/test\_reports.py (real cmd.exe + PowerShell, stand-in gam, nasty folder names, split totals, clean-up precision, failure handling, validation), tests/test\_report\_gui.py; a live read-only run of all 12 reports against a real tenant.
+
+## 2.52 - 09-24-2026
+
+**GAM CONFIG FOLDER + GAM AUTO-DETECT (716 tasks, 38 categories).**
+
+- Reported by a macOS user: apps opened from Finder do not get the Terminal's PATH or a GAMCFGDIR from \~/.zshrc, so gam or its gam.cfg could not be found.
+- New Settings menu: Locate gam..., GAM config folder (gam.cfg)..., Use GAM's default config folder, Where is my gam.cfg?
+- The config folder is saved (gamgui.ini gam\_cfg\_dir) and set as GAMCFGDIR for every gam GAMGUI starts; clearing it restores the GAMCFGDIR GAMGUI started with. Choosing a folder without gam.cfg asks first (default No). The Domain list reads the same gam.cfg and refreshes on change.
+- Top bar shows the config folder and its source (GAMGUI setting / GAMCFGDIR / GAM default).
+- gam auto-detect adds GAM7's default folders: C:\\GAM7 (Windows), \~/bin/gam7/gam, \~/bin/gam/gam, /usr/local/bin/gam, /opt/homebrew/bin/gam. The Mac "Locate gam" picker no longer filters on a Windows file name.
+- Save as script writes SET "GAMCFGDIR=..." (.bat) / export GAMCFGDIR="..." (.sh) when the setting is used, and stops with exit code 3 if gam.cfg is missing there. Paths with non-ASCII characters or line breaks are refused with a clear message (they were previously written as '?').
+- FIX: the script's error/done messages printed paths without quotes, so a folder name containing '&amp;' split the ECHO line and cmd.exe tried to run the rest as a command. Now quoted.
+- Tests: tests/test\_script\_export.py (real cmd.exe + bash: config folder with (x86) &amp; % %TEMP%, $ \` ' " \\; missing gam.cfg; '&amp;' in gam path); tests/test\_cfgdir\_gui.py (setting, persistence, Domain refresh, clear/restore, and a REAL gam reporting the chosen gam.cfg as its Config File).
+
+## 2.51 - 09-25-2026
+
+**SAVE AS SCRIPT (716 tasks, 38 categories).**
+
+- New "Save as script..." button: saves the previewed command as a .bat (Windows: header block, SETLOCAL, editable GAM path, Logs\\&lt;name&gt;.log with MM-DD-YYYY HH:MM:SS start/end + output, exit code passthrough, CRLF) or .sh (macOS/Linux) - for Task Scheduler / cron.
+- Escaping: each argument is quoted for the Windows C runtime, then cmd.exe operators outside quotes get ^ and % is doubled. The log redirection is placed at the START of the line so an argument with an odd number of quotes cannot swallow it (found by the real-cmd.exe test). The 'gam not found' check uses GOTO, not an IF (...) block, so a path like 'Program Files (x86)' cannot break it.
+- Warns (default No) before saving a command that contains a password or a destructive task. Includes the Domain choice.
+- Tests: tests/test\_script\_export.py runs generated .bat files through the real cmd.exe (arguments with &amp; \| &lt; &gt; ^ ( ) % quotes, trailing backslashes, empty args; gam path with '(x86)', '%' and '&amp;'); tests/test\_script\_gui.py covers the button and warnings; the .sh was checked with bash.
+
+## 2.50 - 09-25-2026
+
+**MACOS FIX: "GAMGUI is damaged" (no feature changes; 716 tasks).**
+
+- CAUSE: the macOS build stamped the version into the app's Info.plist AFTER PyInstaller had signed the app. The signature covers Info.plist, so every DMG shipped with a broken seal, which macOS reports as "damaged" (no way to open it from Finder).
+- FIX (installer/build-macos-dmg.sh): stamp, then RE-SIGN the app (ad-hoc), then VERIFY with codesign --verify --deep --strict - on the app, on the app inside the finished DMG, and (in the workflow) on the app extracted from the zip. A broken signature now fails the build instead of shipping. The macOS zip is now built after signing with 'ditto' (Apple's recommended bundle zipper), so it also carries the version number.
+- macOS still shows the normal one-time "cannot be verified" warning, because the app is not signed with a paid Apple Developer ID or notarized. README / README.txt explain how to open it (Open Anyway on macOS 15+, right-click -&gt; Open on 14 and earlier, or xattr).
+- Release notes now list a SHA-256 for EVERY download (macOS and Linux too, not just Windows).
+
+## 2.49 - 09-24-2026
+
+**FIND IT FASTER + LAST RAW DATES (716 tasks, 38 categories).**
+
+- Search matches every typed word against the task's name, category, description, and GAM command (e.g. "cigroup", "vacation", "reset password").
+- Shortcuts: Ctrl+F search, Enter opens the first match, Esc clears search, Ctrl+Enter Run, F1 GAM docs.
+- "Save output..." button saves the output pane to a .txt.
+- Security &gt; Create an email monitor: local end date/time, converted to UTC 'YYYY-MM-DD HH:MM' (new {utcminute:} token; GAM passes it verbatim to the Email Audit API, whose docs use UTC). Blank = GAM's default (30 days).
+- Users &gt; Dormant users report: the cutoff date also accepts MM-DD-YYYY / M/D/YYYY (new {key!isodate} placeholder option for dates inside a larger GAM argument).
+- The browser version's time-zone handling covers the new token too (gam\_catalog.uses\_local\_time).
+
+## 2.48 - 09-24-2026
+
+**BROWSER VERSION (gam\_web.py): SECURITY + FIXES + CATCH-UP.**
+
+- SECURITY: gam\_web.py accepted POSTs to /api/run from ANY web page open in the same browser (a cross-site "simple" request needs no CORS approval), and DNS rebinding could reach it too. Now every API call must carry a per-start random session token (X-GAMWeb-Token) that is embedded in GAM Web's own page, POSTs must be application/json, the Host header must be localhost / 127.0.0.1 / a Cloud Shell preview host / GAMWEB\_ALLOWED\_HOSTS, and bodies are capped at 1 MB. The desktop app is not affected (no web server).
+- FIX: live preview requests could return out of order, so the preview - and the argv Run used - could be an OLDER command than what was typed. Builds are now numbered and only the newest applies; Run waits for it.
+- FIX: date/time tasks converted local times in the SERVER's zone (UTC on Cloud Shell). The browser now sends its IANA time zone; if the server cannot resolve it and its offset differs, the build is refused with a clear message.
+- Added task search, GAM docs links, and pre-filled defaults; the page's HTML escaping now covers quotes.
+- Builder: build\_command / build\_bulk\_command take tz=.
+
+## 2.47 - 09-24-2026
+
+**RUN ANY TASK FOR EVERY ROW OF A CSV (716 tasks, 38 categories).**
+
+- New "Run for each CSV row..." button: pick a CSV, map each box to a column (auto-matched by name) or keep the form value, optionally limit to the first N rows for a test, and GAMGUI builds gam csv &lt;file&gt; \[maxrows N\] gam &lt;task&gt; with \~Column / \~\~Column\~\~ substitutions. The command goes in the preview; Run and the destructive confirmation work as usual.
+- Output to the screen, or ONE CSV / ONE Google Sheet for all rows (redirect csv ... multiprocess outside the loop, as the GAM wiki documents). The Domain dropdown is applied inside the loop (GAM does not carry an outer 'select' without 'save' into it).
+- Dropdowns, the advanced box, and translated boxes (licenses, dates/times, scope pickers) stay form values.
+- Reads only the CSV header (Excel's UTF-8 BOM handled); GAM reads the rows. Verified with the real GAM csv loop (local-only 'gam version' command, path with spaces, maxrows honored).
+
+## 2.46 - 09-24-2026
+
+**LOCAL DATE/TIME EVERYWHERE (no new tasks; 716 total, 38 categories). The friendly entry from the temporary admin roles (local date + optional local time in, UTC "Zulu" out) now replaces every raw timestamp box:**
+
+- Groups &gt; Add a member who expires on a date (was "+90d or 2027-06-30T00:00:00Z"); must be in the future.
+- Chrome Browsers &amp; Policies &gt; Create a browser enrollment token: optional expiration date/time; must be in the future.
+- Calendars &gt; Create focus time: one date plus local start and end times (was two timestamps with a UTC offset).
+- Google Tasks &amp; Keep &gt; Create a task: the due date is typed as a normal date and written as midnight UTC with NO time-zone shift (Google Tasks stores only the date; a shift would move it to the previous day west of UTC).
+- Builder: {zulu:DATE:TIME:RULE} rules any / future / year; new {utcdate:KEY} token; a REQUIRED time field left blank is an error instead of midnight; optional \[..\] segments now recognize the field keys inside special tokens.
+
+## 2.45 - 09-24-2026
+
+**TEMPORARY ADMIN ROLES (Google, September 2026). 2 new tasks, 716 total across 38 categories.**
+
+- Admin Roles &amp; Privileges: "Assign a TEMPORARY admin role" (whole domain / scoped to an OU) - the role ends on its own at the expiration (gam create admin ... expires).
+- Enter the expiration as a LOCAL date (YYYY-MM-DD, MM-DD-YYYY, or M/D/YYYY) and an optional LOCAL time (17:30 or 5:30 PM; blank = midnight at the start of the date). GAMGUI converts it to a UTC "Zulu" timestamp (e.g. 2026-10-31T22:00:00Z) with the daylight-saving offset of THAT date, and refuses past dates or dates more than one year out. The form shows this computer's time zone. Verified in GAM's source that 'expires' passes a full timestamp straight to the Directory API (expirationDetails.expireTime). Needs GAM 7.48.06+.
+- The regular "Assign admin role" tasks now say they accept a user, group, or service account.
+
+## 2.44 - 09-24-2026
+
+**WORK-FASTER RELEASE (no task changes; 714 tasks, 38 categories).**
+
+- LIVE COMMAND PREVIEW: the preview rebuilds a moment after you type in any box (it used to need the Build button).
+- FAVORITES: "+ Favorite" button and right-click menu; pinned tasks appear in a Favorites group at the top of the tree.
+- RECENT: the last 10 tasks you ran, under Favorites. Right-click the Recent heading to clear it. Both lists are saved in gamgui\_tasklists.json next to gamgui.ini.
+- TEXT SIZE: View -&gt; Larger / Smaller / Normal text size (Ctrl +, Ctrl -, Ctrl 0), remembered in gamgui.ini - for projectors, demos, and high-DPI screens. The task list row height and the description wrapping follow the size.
+- GAM DOCS button (and right-click item): opens the GAM wiki page for the open task - a specific page where one exists (Gmail filters, delegates, S/MIME, Chrome profiles, Keep notes...), otherwise the category's page. Every page name is checked against the wiki.
+- Browse... file pickers for non-CSV files now show All files with a neutral "Select file" title. UPDATER (updategamgui.ps1 v2.1): the portable update mirrors the new release with robocopy /MIR, which deletes files not in the release - gamgui\_tasklists.json is now excluded alongside gamgui.ini and Logs, so Favorites / Recent survive every future update. Tested on a scratch folder. FIX: eight broken GAM-wiki links in README.md (e.g. Administrator-Roles, Custom-User-Schemas, Calendar-Resources, Vault) now point at the real pages.
+
+## 2.43 - 09-24-2026
+
+**COMPLETENESS SWEEP: 35 new tasks, 714 total across 38 categories - the remaining real gaps from the GAM command reference after Tiers 1-3.**
+
+- Users: hide / show in the directory, directory profiles, is a user suspended. Aliases: move an alias to another user or group. Groups: sync a user's groups (exact list).
+- Gmail: create a draft; archive messages into a group.
+- Calendars: show out-of-office / working location / focus time; event details.
+- Drive: upload a file (optionally convert to Docs / Sheets / Slides); full file details; folder tree; apply / remove a Drive label. Shared Drive details.
+- Chromebooks: telemetry, remote-command result, device count. Delete a Cloud Identity device user.
+- Org Units: is this OU empty. Custom Schemas: add / remove a field. Delete a room feature.
+- Contacts: replace an old domain; copy / move Other contacts. Classroom student-group members / clear.
+- Vault: copy a saved search. Tasks / Keep details, move a task. Create a spreadsheet from JSON. Domain alias info, change the primary domain. Chat message details. What stays console-only is listed in README.txt section 1.
+
+## 2.42 - 09-23-2026
+
+**GAP-CLOSING TIER 3 (collaboration and reseller management): 54 new or rebuilt tasks, 679 total across 38 categories.**
+
+- Google Chat (rebuilt): every space in the organization (admin), members, messages, search; create / rename / delete spaces; add / remove members and roles; post / edit / delete messages as a user or as GAM's Chat bot; Chat status; custom emoji.
+- Google Meet: create meeting spaces with join rules, change settings, space info, end a running meeting.
+- Google Forms: create, rename, open / close for responses.
+- Google Docs: download a Doc as JSON.
+- Reseller / Channel: customer info / create / update; subscription info / create; seats, plan, renewal; suspend / activate / start paid; cancel / downgrade / transfer.
+- Marketing &amp; Analytics: Tag Manager containers, workspaces, tags, permissions; share / unshare Looker Studio assets; Search Console sites; web resources; Business Profile.
+- Vault: download / copy Google Takeout export buckets and download a Cloud Storage file.
+- Chrome version history; show a signature; Gmail filter details. FIX: 'List all Chat spaces (admin)' and 'List members of a Chat space' used GAM's Chat-BOT form, which only sees spaces the bot belongs to; they now use an admin's 'asadmin' access. 'List a user's Chat messages' left out the required space and always failed; it is now 'List messages in a Chat space'.
+
+## 2.41 - 09-23-2026
+
+**GAP-CLOSING TIER 2 (security and identity): 89 new tasks, 628 total across 38 categories. Every command checked against GamCommands.txt and the GAM wiki.**
+
+- NEW category Chrome Browsers &amp; Policies: show / set / remove Chrome policies per OU, schema lookup; managed browsers (info, move, annotate, delete); enrollment tokens; managed Chrome profiles (incl. clear cache / cookies); installed-extension audit; policy images; networks.
+- NEW category Access &amp; Identity (SSO, CAA, Policies): SAML SSO profiles, IdP certificates, SSO on/off per OU or group; Context-Aware Access levels; Cloud Identity policies (JSON); allowlisted domains.
+- Groups: security / dynamic / locked groups, members that expire on a date, Cloud Identity group and member views.
+- Security: S/MIME certificates, Gmail client-side encryption, Alert Center Pub/Sub settings and feedback, email monitors, delete backup codes.
+- Drive labels, Shared Drive member copy/sync, Chromebook device-file download, domain verification, and GAM service-account key show / rotate (OAuth Setup). SECURITY FIX: passwords were written in plain text to the session log (Logs\\GAMGUI\_\*.log) - for example the password typed into Create user or Reset password. The log now masks the value after any 'password' keyword as \*\*\*\*\*\*\*\*. The command that runs and the on-screen preview are unchanged. Existing logs from earlier versions may still contain passwords - review and delete old Logs\\GAMGUI\_\*.log files. FIX: time examples now match GAM's formats - a Google Tasks due date is 2027-01-15T00:00:00Z (a bare date was shown), focus-time and event times include a time zone, and the 'Add event' all-day example now uses 'start allday &lt;date&gt;'.
+
+## 2.40 - 09-23-2026
+
+**GAP-CLOSING TIER 1 (everyday jobs): 74 new tasks, 539 total across 36 categories. Every command checked against the GAM7 command reference (GamCommands.txt) and the GAM wiki.**
+
+- NEW category Google Tasks &amp; Keep: create / complete / rename / delete tasks and task lists, clear completed tasks; create / delete / share / unshare Keep notes and download attachments. (The 3 existing Tasks/Keep list tasks moved here from Users.)
+- NEW category Google Sheets &amp; Docs: read a range, show a spreadsheet's tabs, append rows / write values from a JSON file, clear a range.
+- Gmail: restore (untrash) messages, mark as spam, add/remove a label on matching messages, forward, export to .eml, import an .eml, rename a label, rename/merge labels by pattern, send email as a user, BULK email every user in a scope.
+- Drive: restore a trashed file or all matching a query, purge a trashed file, create a nested folder path, create a shortcut, rename, replace a file's contents from this PC.
+- Users: download / set / delete a profile photo, BULK set photos from a folder, check / send / show / cancel an invitation to an unmanaged (personal) account.
+- Calendars: swap an attendee on every matching event, purge selected events, import an event by iCalUID, create out-of- office / working location / focus time, and remove them.
+- Groups: is-a-user-in-these-groups check (optionally nested), a user's membership details in a group.
+- Org Units: OU info. Classroom: sync / clear a student's guardians. Licenses: BULK exact-match license sync. Contacts: dedup, contact delegates (list/add/remove). Admin Roles: role privileges, edit / delete a custom role. Buildings/Rooms: building info + update, rename a feature, resource info + update. Chrome Printers: update a printer. Reports: usage reports for a date range (users or whole org), usage parameters. Security: Alert Center alert details / delete / restore. FIX: "Delete old file revisions" (Drive) never deleted anything - GAM only deletes revisions when 'doit' is given, and the task left it off. Its example selector 'allexceptnewest' was also invalid. It now uses a dropdown of GAM's real selectors (all except the newest N, oldest N, before/after a date, one revision ID) and includes doit. SAFETY: a REQUIRED free-text box (for example the event selector on "Purge specific events") can no longer be left empty - the command is refused instead of silently dropping it (GAM's purge with no selector purges EVERY event). Profile photos: the BULK target picker gained "A single user (email)".
+
+## 2.39 - 09-23-2026
+
+**NEW categories for the wider GAM community (not just K-12): Reseller / Channel and Marketing &amp; Analytics. 14 new tasks, 465 total across 34 categories.**
+
+- Reseller / Channel (for resellers / MSPs): list reseller subscriptions, channel customers, entitlements, offers, products, and SKUs.
+- Marketing &amp; Analytics: list a user's Google Analytics accounts / summaries / properties / data streams; Tag Manager accounts; Looker Studio (Data Studio) permissions and assets; and YouTube channels. (Note: GAM has no Google Voice management - Voice is only license SKUs, already covered under Licenses.)
+
+## 2.38 - 09-23-2026
+
+**NEW categories: Google Meet, Google Forms, Google Chat. 9 new tasks, 451 total across 32 categories:**
+
+- Google Meet: list a user's conferences; participants (attendance); recordings; transcripts.
+- Google Forms: show a form's questions; export a form's responses (quiz results / survey) to a Sheet or CSV.
+- Google Chat: list spaces; list a space's members; list a user's messages (discovery / records requests). (These services were previously left out as "niche" during the coverage sweep; added back for completeness.)
+
+## 2.37 - 09-23-2026
+
+**NEW: 2 tasks, 442 total.**
+
+- Contacts: import shared contacts from a CSV (bring a board / vendor directory into everyone's auto-complete).
+- Reports: failed sign-in attempts (7 days) - spot brute-force or a locked-out user. QA: the full catalog validates clean (442 tasks / 29 categories); validator taught the crosscope/userscope tokens.
+
+## 2.36 - 09-23-2026
+
+**NEW: security-posture reports. 3 new tasks, 440 total:**
+
+- 2-Step Verification (2SV) enrollment report - who has 2FA enrolled / enforced (the report for a security review).
+- Suspended users report - every locked account with OU and last login.
+- Dormant / never-signed-in users report - accounts not used since a date you choose (reclaim licenses, security cleanup).
+
+## 2.35 - 09-23-2026
+
+**NEW: BULK License + Custom Schema actions. 4 new tasks, 437 total:**
+
+- Licenses: assign / remove / swap a license across an OU, group, query, CSV, or everyone (enter a license NAME or SKU)
+- e.g. give Education Plus to a whole OU, or upgrade a grade from Fundamentals to Plus.
+- Custom Schemas: set a schema field (e.g. SIS.StudentID) for many users from a CSV, a different value per row.
+
+## 2.34 - 09-23-2026
+
+**NEW: BULK Calendar, Org Unit, and Alias actions. 6 new tasks, 433 total:**
+
+- Calendars: subscribe / unsubscribe many users to a calendar (by OU / group / query / CSV / ALL) - e.g. push the district calendar onto every staff list; show/hide/recolor it for a whole scope.
+- Org Units: create OUs from a CSV; delete OUs from a CSV.
+- Aliases: create aliases from a CSV (e.g. a firstname.lastname alias for everyone).
+
+## 2.33 - 09-23-2026
+
+**NEW: BULK Shared Drive actions (from a CSV). 5 new tasks, 427 total:**
+
+- Create Shared Drives from a CSV
+- Delete Shared Drives from a CSV
+- Add a member to Shared Drives from a CSV of drive IDs
+- Remove a member from Shared Drives from a CSV of drive IDs
+- Move Shared Drives to an OU from a CSV Feed these with the CSV output of 'List Shared Drives' or 'List Shared Drive memberships'.
+
+## 2.32 - 09-23-2026
+
+**NEW: BULK Gmail actions + more Drive actions. 10 new tasks, 422 total. BULK Gmail (apply the same setting to a whole scope - an OU / OU+sub-OUs / a group / a query / a CSV column / ALL):**
+
+- Set email signature for many users (district footer rollout)
+- Set vacation / auto-reply for many users (summer reply)
+- Turn OFF vacation / auto-reply for many users
+- Turn OFF auto-forwarding for many users (security cleanup)
+- Add a delegate to many mailboxes
+- Remove a delegate from many mailboxes Drive:
+- Bulk SHARE files matching a query (add a person)
+- Bulk UNSHARE files matching a query (remove a person)
+- Delete empty folders in a user's Drive (cleanup)
+- Collect orphaned files into a folder (recover lost files)
+
+## 2.31 - 09-23-2026
+
+**FIX + NEW: self-update fix + BULK Drive actions. 5 new tasks, 412 total. FIX (built-in update from the installed copy): when you ran the in-app update from the Setup.exe (Program Files) install, it could update the portable copy instead of the installed one and leave the installed version unchanged. The app now decides which copy it is by the REGISTRY (HKLM\\SOFTWARE\\GAMGUI), not by whether the folder is writable (an admin can write to Program Files, which fooled the old check). The installed copy now updates by re-running the installer elevated (a UAC prompt); a portable copy updates in place as before. NEW BULK Drive actions:**
+
+- Empty a user's Drive trash
+- Empty EVERYONE's Drive trash (reclaim storage)
+- Transfer a user's ENTIRE Drive to another user (offboarding)
+- Transfer ownership of files matching a query
+- Trash files matching a query (bulk cleanup)
+
+## 2.30 - 09-23-2026
+
+**NEW: BULK Users actions. 6 new tasks, 407 total. Scope-based (pick an OU / OU+sub-OUs / a group / a query / a CSV column / ALL):**
+
+- Suspend users (offboarding / lockout)
+- Unsuspend users
+- Move users to an OU (e.g. grade promotion)
+- Change users - any attribute (the power tool) CSV-driven (per-row values):
+- Create users from a CSV (start-of-year account creation; note - the CSV holds plaintext passwords, handle it safely)
+- Update users from a CSV (a different value per row)
+
+## 2.29 - 09-23-2026
+
+**NEW: BULK Groups actions. 6 new tasks, 401 total.**
+
+- Add members to a group (from a group / OU / CSV) - adds only, no removals
+- Remove members from a group (from a group / OU / CSV)
+- Add ONE user to MANY groups (from a CSV of groups)
+- Remove ONE user from MANY groups (from a CSV of groups)
+- Create groups from a CSV (start-of-year distribution lists)
+- Delete groups from a CSV The member-source fields accept a single email, a whole group (group &lt;email&gt;), an OU (ou &lt;path&gt;), or a CSV column (csvfile &lt;file&gt;:&lt;col&gt;). The remove tasks offer "Any role" to remove someone regardless of the role they hold.
+
+## 2.28 - 09-23-2026
+
+**NEW: more Classroom actions. 7 new tasks, 395 total.**
+
+- Edit or publish an announcement
+- Delete an announcement
+- Rename a student group
+- Remove a member from a student group
+- Sync a student group's members (exact match)
+- Accept a course invitation for a user
+- Cancel a user's course invitation Also FIXED: the "Add members to a student group" task (from v2.27) mis-quoted a group &lt;email&gt; or ou &lt;path&gt; value as a single argument; the member/source field is now tokenized so a single email, a group, or an OU all work.
+
+## 2.27 - 09-23-2026
+
+**NEW: built-in update check + more Classroom actions. 6 new tasks, 388 total. BUILT-IN AUTO-UPDATE (new):**
+
+- GAMGUI now checks GitHub for a newer release when it starts (if online) and offers to update itself - it closes, runs the bundled updater, and reopens on the new version. It NEVER updates without you clicking Yes.
+- Works for both install types: a portable copy updates itself; the Program Files (Setup.exe) install re-runs the installer with an admin prompt.
+- New Help menu: "Check for updates now...", a "Check for updates at startup" toggle (saved in gamgui.ini), and About.
+- Any network problem is ignored so an offline machine still starts normally. Classroom actions:
+- Invite a user to a course (invitation they accept)
+- Post an announcement to a class
+- Create a course topic's counterpart: Delete a course topic
+- Create / add members to / delete a student group
+
+## 2.26 - 09-23-2026
+
+**NEW: more Classroom actions + a smarter auto-updater. 6 new tasks, 382 total. Classroom actions:**
+
+- Add students from an OU (adds only)
+- Add teachers from an OU (adds only)
+- Bulk add teachers from a CSV (adds only)
+- Sync teachers from an OU (DESTRUCTIVE - exact match)
+- Create a course topic
+- Bulk invite guardians from a CSV (start-of-year guardian onboarding; each guardian still accepts the emailed invite) AUTO-UPDATER (updategamgui.ps1) rewritten to v2.0:
+- Now detects HOW GAMGUI is installed - portable Zip copy, Setup.exe (Program Files) install, or BOTH - and updates each one that is behind. Before, it only updated the portable folder, so an installed copy could be left stale.
+- Portable copies update as before (zip + robocopy, settings and Logs preserved). Setup.exe installs update by silently re-running the new signed installer (needs admin; skipped with a clear message when not elevated).
+- New -InstallType switch (auto/zip/exe/both) to force a mode.
+- Verifies each download against a per-asset SHA-256 published in the release notes (zip AND Setup.exe). Releases now publish the Setup.exe SHA-256 in addition to the Windows zip SHA-256.
+
+## 2.25 - 09-23-2026
+
+**NEW: Chromebook + Classroom ACTIONS (not just reports). 14 new tasks, 376 total. Chromebooks - BULK actions that target MANY devices at once via a new device-scope picker (serial list / an OU / an OU + sub-OUs / a device query / ALL):**
+
+- BULK move devices to an OU
+- BULK set device fields (asset tag / user / location / notes)
+- BULK update asset tags from a CSV (per-device, one pass)
+- BULK disable / re-enable devices
+- BULK deprovision devices (retire)
+- BULK reboot devices
+- BULK powerwash devices
+- BULK wipe users from devices (Destructive ones - disable, deprovision, powerwash, wipe - are flagged so the GUI warns before running.) Classroom - roster + lifecycle actions:
+- Add students from a group (adds only, no removals)
+- Add teachers from a group (adds only)
+- Bulk add students from a CSV (adds only)
+- Remove course alias
+- Reactivate (restore) an archived course
+- Bulk create courses from a CSV (start-of-year)
+
+## 2.24 - 09-23-2026
+
+**NEW tasks (sixth coverage-audit gap batch). 3 new tasks, 362 total:**
+
+- Calendars: "Show a user's out-of-office / working location / focus time" - pick which Calendar status to view.
+- Users: "List a user's Google Keep notes".
+- Data Transfers: "List transferable apps" - the app names / IDs whose data can be transferred between users. (The audit also flagged 'print othercontacts' as a gap, but it was already covered - no duplicate added.)
+
+## 2.23 - 09-23-2026
+
+**NEW tasks (fifth coverage-audit gap batch - the smaller, everyone-benefits read tasks). 9 new tasks, 359 total:**
+
+- Gmail: "Show a user's Gmail profile (message/thread counts)".
+- Drive: "How big is a folder? (disk usage)"; "Show a user's Drive settings" (quota/usage/limits).
+- Calendars: "Show a user's calendar settings (timezone etc)".
+- Users: "List a user's Google Tasks"; "List a user's Google Tasks lists".
+- Chromebooks: "List enrolled Chrome BROWSERS (not Chromebooks)" - Chrome Browser Cloud Management (CBCM).
+- Classroom: "Show a user's Classroom profile".
+- Licenses: "List available license SKUs (names GAM accepts)".
+
+## 2.22 - 09-22-2026
+
+**NEW tasks (fourth coverage-audit gap batch - remaining useful read/export tasks). 7 new tasks, 350 total:**
+
+- Gmail: "Who has auto-reply ON? (whole domain)" - catch stale or attacker-set vacation replies.
+- Gmail: "Export IMAP access status (whole domain)" and "Export POP access status (whole domain)" - security-posture review of who can connect over POP/IMAP.
+- Gmail: "Show a user's language setting" - confirm an account's language before changing it.
+- Drive: "Sharing counts per user (sharing / DLP audit)" - how much each user has shared, internal vs external.
+- Drive: "Find dormant Drives (last-modified per user)" - spot abandoned Drives before archiving / reclaiming.
+- Users: "List pending user invitations" - unaccepted invites to join the organization.
+
+## 2.21 - 09-22-2026
+
+**NEW tasks (third coverage-audit gap batch, focused on the Chromebook + Classroom areas Gabe uses most). 6 new tasks, 343 total:**
+
+- Chromebooks: "Auto-Update Expiration (AUE) dates" - when each model stops getting ChromeOS updates; drives device retirement and replacement budgeting.
+- Chromebooks: "Check serial number validity (enrollable?)" - confirm Google recognizes a serial before/at enrollment.
+- Classroom: "List student work submissions" (who turned in what, state, grade).
+- Classroom: "List course materials" (attachments/links/files posted to courses).
+- Classroom: "List pending Classroom invitations" - invited students/teachers who have not joined yet.
+- Calendars: "Who can access a user's calendar? (ACLs)" - starts from the person (defaults to their primary calendar); useful for auditing who can see an admin's calendar.
+
+## 2.20 - 09-22-2026
+
+**NEW tasks (second coverage-audit gap batch). 6 new tasks, 337 total:**
+
+- Drive: "What has a user been doing in Drive? (activity log)" - files created/edited/shared/moved/trashed and by whom, for investigations.
+- Drive: "Find empty folders in a user's Drive" - tidy up or reclaim before archiving an account.
+- Drive: "List comments on a file" - who said what and when.
+- Shared Drives: "List Shared Drives grouped by OU" - see which campus/department OU each Shared Drive belongs to.
+- Chromebooks: "Device counts (by OU / model / version)" - quick fleet sizing per campus / per model.
+- Classroom: "Count courses per student or teacher" - spot students in no classes or teachers with an unusual load; handy at rollover.
+
+## 2.19 - 09-22-2026
+
+**NEW tasks (closing the highest-value gaps found by the coverage audit against the full GAM command list). 13 new tasks, 331 total:**
+
+- Groups: "What groups is a user in? (their memberships)" - the everyday help-desk lookup of one person's group memberships and role in each (Screen/Sheet/CSV).
+- Groups: "Show a group's nested tree (sub-groups)" - the full membership hierarchy of a group (Screen/Sheet/CSV).
+- Drive: "Who owns this file? (by ID)" and "(by name)" - district-wide owner lookup without knowing whose Drive it is in (feeds the malicious-file / lost-file investigations).
+- Drive: "Where does a file live? (its folder path)".
+- Gmail: "Is mail being auto-forwarded out? (security check)" and "Check auto-forwarding for EVERYONE (security sweep)" - catch a compromised account quietly forwarding mail out.
+- Gmail: "Show a mailbox's vacation / auto-reply".
+- Chromebooks: "Telemetry report (battery/CPU/network/ storage)", "Devices needing attention", and "ChromeOS version report (patch compliance)".
+- Security: "Show security &amp; admin alerts" (Alert Center).
+- Users: "Export EVERY address in the domain (users+groups+ aliases)".
+
+## 2.18 - 09-22-2026
+
+**NEW (Reports): "ALL users - usage &amp; activity report (CSV/Sheet)" - the all-users version of the per-user usage snapshot (storage, Gmail/Drive counts, last-activity times). From the GAM group thread "Request for Google Workspace Application Usage &amp; Last Activity". 318 tasks.**
+
+
+## 2.17 - 09-22-2026
+
+**NEW tasks (added from reading the GAM Google Group - the "what command does X" threads - to widen guided coverage):**
+
+- Users: "Bulk delete users from a CSV".
+- Calendars: "Remove an event from EVERYONE's calendar (phishing invite)" - deletes a calendar invite from every user's primary calendar, matched by the organizer's email.
+- Contacts: "Remove a bad address from EVERYONE's 'Other contacts'" - scrub a spoofed/phishing address so it stops auto-completing in everyone's Compose box.
+- Groups: "Sync group members from a CSV" (exact-match sync).
+- Shared Drives: "List Shared Drive organizers/managers". 317 tasks.
+
+## 2.16 - 09-22-2026
+
+**NEW (Groups): "List members by ROLE (one or more groups) - CSV/Sheet". Lists the members of ONE group or SEVERAL (comma separated), filtered to the role(s) you pick - Members, Managers, Owners, or a combination - to the screen, a Google Sheet, or a CSV file. Output has 'group' and 'role' columns so you can tell which group each person is in. Also: the existing "List members" task can now export (Screen / Sheet / CSV) too. 312 tasks.**
+
+
+## 2.15 - 09-22-2026
+
+**FIX + IMPROVE (both from Gabe's testing):**
+
+- WORKFLOW PREVIEWS now show the ACTUAL gam commands. The recent workflows (targeted email cleanup, delete-file-from- everyone, remove-external-file-access, and the full incident response) showed only a prose description when you clicked Build; they now display the real gam commands they run (find command + action command) so you can read and learn them. The preview box is taller to fit them. (The \~305 regular tasks were already the exact, editable command.)
+- FIX incident Drive sweep over-matching: it searched EVERY mailbox for the attachment filename, so it matched unrelated files that merely share the name - owned by people who never got the email, including accounts disabled for over a year. It now searches ONLY the mailboxes that matched the email (writes AffectedUsers.csv and scopes the Drive search to them), and Phase 4 prints each file's NAME and owner as it trashes it, not just the file ID.
+
+## 2.14 - 09-22-2026
+
+**NEW Drive workflow "Remove access to an OUTSIDE file (not owned by us) - by name or ID". For a malicious file OWNED BY AN EXTERNAL user and shared with your people (no email to clean up). Two-phase: finds EVERY internal user in the chosen scope (one or more users / domain / OU+sub-OUs / group / everyone) who can see the file - by NAME or file ID - lists them and saves WhoHasTheFile.csv, then (type DELETE) removes each user's access (gam user \~user delete drivefileacl id:\~\~fileid\~\~ \~user, verified working end-to-end). IMPORTANT platform limit: Google only lets a user drop their own access when they had EDIT rights; VIEW-ONLY external shares cannot be removed via the API (GAM reports "Does not exist" for those) - use the Admin console Security Investigation Tool ("Remove access") for them. The who-has-it CSV is exactly what that tool needs. 311 tasks.**
+
+
+## 2.13 - 09-21-2026
+
+**CHANGE: the two targeted "malicious content" workflows added in 2.12 now PERMANENTLY delete instead of offering a Trash option. Per request - these are for malicious mail/files, so no recovery is wanted. "Find &amp; PERMANENTLY delete a message from ONLY the mailboxes that have it" uses gam delete messages (does not go to Trash); "PERMANENTLY delete a file from EVERYONE's Drive" uses gam delete drivefile ... purge (verified it removes the file, not trashes it). The typed-DELETE confirmation and the search-first preview remain as the safeguards. The regular "Trash from mailboxes" and per-file Drive tasks still offer recoverable trash.**
+
+
+## 2.12 - 09-21-2026
+
+**NEW two-phase "search once, act on only the matches" workflows:**
+
+- Email Cleanup &gt; "Find &amp; remove a message from ONLY the mailboxes that have it (fast)": searches mailboxes, shows the count, then (type DELETE) TRASHES or permanently DELETES it from ONLY the matched mailboxes - the lightweight targeted version of the full incident workflow (no Drive sweep, no audit).
+- Drive &gt; "Delete a file from EVERYONE's Drive (by name or ID)": searches Drives across the domain for a file of ANY type by NAME or file ID, shows how many owned copies matched, then (type DELETE) TRASHES or permanently DELETES each owned copy. Only the Drives that have the file are touched. Both save evidence CSVs to a timestamped folder under Logs and require a typed DELETE confirmation. Desktop app (the browser version hides multi-step workflows). 310 tasks.
+
+## 2.11 - 09-21-2026
+
+**NEW + FIX:**
+
+- NEW "Bulk delete aliases from a CSV" (Aliases category): deletes every alias listed in a CSV, one per row (GAM detects user vs group automatically). Point it at the column holding the alias addresses.
+- FIX (incident response audit): the Gmail audit report sent gmaileventtypes 7,15-19,28,31,32, but GAM's number RANGES use a slash, not a hyphen ("Invalid argument: Expected NumberRangeList"). Corrected to 7,15/19,28,31,32 in both the desktop and web versions.
+- FASTER incident response (desktop + Cloud Shell web): the delete phase now deletes ONLY from the mailboxes discovery matched. It writes a small targets CSV (user + Message-ID) and runs one parallelized pass (gam csv ... gam user \~user delete messages query rfc822msgid:\~msgid) instead of re-scanning EVERY mailbox with "all users" once per Message-ID. On a large domain it skips every mailbox that never received the message - a big speedup. Evidence file DeleteTargets.csv is saved in the incident folder. 09-17-2026 FIX (gam\_web / Cloud Shell): the browser front-end showed only "{}". The HTTP router matched the root with an exact self.path == "/" check, but Cloud Shell's Web Preview requests "/?authuser=0", so the query string made it miss and fall through to the 404 handler, whose body is "{}". Now routes on the path only (query string ignored), so "/?authuser=0" serves the page and "/api/tasks?..." serves the catalog. (This was the "{}" screen; the apostrophe fix below is a separate JS bug on the page.) 09-17-2026 FIX (gam\_web / Cloud Shell): the browser front-end showed a blank task list ("Pick a task on the left..."). A stray "owner\\'s" inside the page's JavaScript collapsed to a bare apostrophe when Python built the HTML, breaking the whole &lt;script&gt; with a SyntaxError so boot() never ran and no tasks rendered. Escaped it correctly ("owner\\\\'s"). The task list, the "Save results to" CSV/Sheet dropdown, and the rest of the UI now load.
+
+## 2.10 - 09-16-2026
+
+**FIX: an INSTALLED copy (Program Files) crashed at startup with "Access is denied: ...\\Program Files\\GAMGUI\\Logs". GAMGUI wrote its Logs folder and gamgui.ini next to the exe, which standard users cannot do inside Program Files. It now keeps that data next to the app ONLY when that folder is writable (portable use, e.g. C:\\GAM7\\GAMGUI - unchanged); otherwise it uses a per-user folder, %LOCALAPPDATA%\\GAMGUI. Writability is checked with a real write probe (os.access is unreliable on Windows). 09-16-2026 TOOL: the Build installers workflow now produces real INSTALLERS for each OS, not just portable archives: Windows - GAMGUI-&lt;tag&gt;-Setup.exe (Inno Setup). Installs to Program Files, adds a Start Menu shortcut AND an always-created all-users desktop shortcut (also in silent installs), an uninstaller, and registers Add/Remove Programs under HKLM\\...\\CurrentVersion\\Uninstall (DisplayName/Version/ Publisher/UninstallString) plus an explicit HKLM\\SOFTWARE\\GAMGUI\\Version key. macOS - GAMGUI-&lt;tag&gt;.dmg (drag GAMGUI.app to Applications; version set in the app's Info.plist). Linux - gamgui\_&lt;tag&gt;\_amd64.deb and gamgui-&lt;tag&gt;-1.x86\_64.rpm (register with dpkg/rpm so the OS tracks name+version); installs to /opt/GAMGUI with a /usr/bin/gamgui launcher and a desktop entry. The portable zip/tar archives are still built too (the auto-updater uses the Windows zip). New files: installer/ gamgui.iss, installer/build-macos-dmg.sh, installer/build-linux-packages.sh.**
+
+
+## 2.9 - 09-16-2026
+
+**NEW: every task that could send results to a Google Sheet can now ALSO save a local CSV file. The old "Send to Google Sheet?" box is now a "Save results to" dropdown: Screen (default), Google Sheet, or "CSV file on this PC" (which reveals a Save-As file picker and runs gam with a 'redirect csv &lt;path&gt;' prefix). Applies to all 54 export/list tasks; the browser front-end gets it too. BUILD/RELEASE: added a GitHub Actions workflow (.github/workflows/build-installers.yml) that builds the app for Windows, macOS, and Linux and attaches them to a release - run it from the Actions tab with the release tag (see docs/RELEASING.md).**
+
+
+## 2.8 - 09-10-2026
+
+**NEW: Dark mode. View menu &gt; "Dark mode" toggles a soft, low- contrast dark gray theme (easy on the eyes, deliberately not pure black); the choice is remembered in gamgui.ini and restored on next launch. Light mode restores the native Windows look exactly. FIX: "Bulk show/hide calendars in a user's list from a CSV" used a csvfile form the real gam binary rejects in the user context ("Invalid argument"); switched it to the reliable per-row loop (gam csv &lt;file&gt; gam user &lt;email&gt; update calendars \~&lt;idcol&gt; ...). The admin-form Bulk REMOVE/GRANT tasks were already correct. Also: the fix for removing yourself from hundreds of Classroom calendars is to HIDE them - Google's API refuses to let you delete your own owner ACL. 09-10-2026 TOOL: added updategamgui.ps1 - a PowerShell auto-updater. It checks the GitHub repo for the newest release and, if it is newer than the installed version, downloads the Windows zip, VERIFIES its SHA-256, and installs it over the app folder while preserving gamgui.ini and the Logs folder. Doubles as a first-time installer; refuses to overwrite a running instance; logs to Logs\\GAMGUI-Update.log. Switches: -InstallRoot, -Force, -Quiet (for scheduled tasks), -Launch. Build-EXE.bat now copies the updater into dist\\GAMGUI so future zips ship with it. See the README "Keep it up to date" section.**
+
+
+## 2.7 - 09-10-2026
+
+**NEW: "Bulk show/hide calendars in a user's list from a CSV" (Calendars). Shows/hides/recolors many calendars in one user's list at once from a CSV of IDs - the reliable way to declutter. Reason it exists: Google's Calendar API refuses to let you remove your OWN owner access ("Cannot change your own access level"), so if a program made you owner of hundreds of Classroom calendars, you can't delete-acl yourself off them - but you CAN hide them from your list (set Hide=Yes, Show=No). Runs under the default account (acts as the named user). Also updated "Bulk REMOVE calendar access" to note the self-removal restriction (only another owner can remove you). 307 tasks.**
+
+
+## 2.6 - 09-10-2026
+
+**NEW: two bulk calendar-sharing tasks in the Calendars category that read a whole column of calendar IDs from a CSV in ONE gam run (native csvfile selector - fast, parallelized):**
+
+- "Bulk REMOVE calendar access from a CSV" - drop one person/ group/domain from EVERY calendar in the list. Built for the case of removing yourself as owner from hundreds of Google Classroom calendars at once; other owners are left intact.
+- "Bulk GRANT calendar access from a CSV" - share every listed calendar with someone at a chosen level. Both warn to pick the Domain (config section) that OWNS the calendars first (your own account, not the default GAM account) and to test on a one-row CSV. 306 tasks / 29 categories.
+
+## 2.5 - 09-10-2026
+
+**NEW/COVERAGE: closed high-value gaps found by the coverage audit and made dropdown wording match what admins see in the Google product, not the raw API value. Now 304 tasks / 29 categories (was 254/28).**
+
+- Human-readable dropdowns: Calendar sharing now reads "See only free/busy (hide details)", "See all event details", etc. (Google's exact labels); "show in list / hide" are Yes/No instead of true/false; calendar Color is a dropdown of Google's 24 named colors (Tomato, Blueberry, Sage ...). Vault "Data type" reads Gmail/Drive/Groups/Calendar/Chat/ Voice (was mail/hangouts\_chat/...); matter State reads Open/Closed/Deleted.
+- Contacts: update shared contact; list a user's personal contacts, "Other contacts", and contact groups (CSV/Sheet); create/delete a contact group; list domain contacts (People API).
+- NEW "Cloud Identity Devices" category (the newer device API, separate from Mobile Devices): list devices and device users; info; approve/block a device user; wipe/cancel-wipe a device user or a whole device; delete a device; register a company-owned device by serial number.
+- Classroom: create a course; update course details; course info; sync teachers from a group; list coursework, announcements, topics, and student groups (CSV/Sheet); remove a guardian link; cancel a pending guardian invite.
+- Gmail: update/info a send-as identity; forwarding-address info, delete, and a whole-domain export (spot unexpected auto-forwarding).
+- Vault: create/list/info/delete saved search queries; count matching items before an export (size it first). Every remaining GAM7 command is still reachable through the "Run ANY GAM command" console and each task's advanced box.
+
+## 2.4 - 09-10-2026
+
+**FIX/NEW: Calendars was incomplete - rebuilt it to full GAM7 coverage (22 tasks). Added: transfer a calendar to another user; show/hide and recolor a calendar in a user's list (selected/hidden true/false); change/remove sharing and export sharing to CSV/Sheet; update/delete/move/wipe events and empty calendar trash; create/modify/delete a secondary calendar; show calendar settings; calendar info. NEW "Bulk / Batch" category: run ANY gam command once per row of a CSV or Google Sheet (gam csv ... gam ... with \~Column substitution), giving bulk to every command in the tool. Now 254 tasks / 28 categories.**
+
+
+## 2.3 - 09-09-2026
+
+**NEW: "OAuth Setup" category at the top - authorize/refresh the account GAM runs as without leaving the GUI. "Create / authorize a GAM admin account" and "Update / add scopes" launch in their own console window (they need a browser sign-in and GAM's scope menu); they honor the Domain dropdown, so you can authorize a specific config section. Also includes "oauth info" and "check serviceaccount". New T() flag interactive=True (launches gam in a new console); excluded from the browser version. Advanced box can pass 'scopes ...' to pre-set scopes.**
+
+
+## 2.2 - 09-04-2026
+
+**NEW: The Full incident-response workflow can now also hunt the phishing ATTACHMENT in Drive and remove it (desktop AND the browser version). Turn on "Also sweep Drive for the attachment" and either auto-detect the filename from the caught emails or type it. It searches Drive across the same scope for OWNED copies of a file with that exact name, shows the match count at the DELETE confirmation, and (on that same confirmation) moves each match to its owner's Drive Trash - recoverable, not a permanent purge, because filename matching can have false positives. Matching is by exact FILENAME. Evidence CSV: DriveAttachmentMatches.csv in the incident folder. Verified the gam syntax (print messages showattachments; print filelist query "name = '...'" showownedby me; trash drivefile).**
+
+
+## 2.1 - 09-04-2026
+
+**NEW: Email Cleanup can now be SCOPED and sped up. Every task in the section (Search / Trash / Delete, and the full incident-response workflow, on desktop AND the browser version) got a "Search scope" selector - All mailboxes, specific domain(s), an OU and its sub-OUs, or a group - plus a "Speed: parallel threads" box. Scoping to fewer mailboxes is the main speedup; the threads box raises GAM's concurrent mailbox count for the run (blank = gam.cfg default). Built on a new {mailscope:...} template token; verified that GAM needs "config num\_threads" BEFORE "redirect". FIX: The Domain dropdown no longer lists gam.cfg sections that are not real separate tenants. It now shows only sections that define their OWN config\_dir (their own credentials), so preset sections that merely set other variables (e.g. cros-reporting shortcuts) no longer appear as if they were other domains.**
+
+
+## 2.0 - 09-03-2026
+
+**MAJOR: Full GAM7 command coverage. The task catalog grew to 233 guided tasks across 26 categories, aiming to make every GAM7 command reachable. Highlights:**
+
+- NEW dedicated Vault section (matters, holds, exports - full lifecycle).
+- NEW multi-domain dropdown: pick which gam.cfg section (tenant) each command runs against, for admins/MSPs who manage several domains from one GAM install. Uses a verified one-shot "gam select &lt;section&gt;" that never disturbs your saved default.
+- NEW "Extra arguments (advanced)" box on essentially every task - appends any raw gam flag, so rare options are reachable without a dedicated field.
+- The "Custom command" item is now the headline "Run ANY GAM command (advanced)" console.
+- NEW search box above the task tree (filters 233 tasks live).
+- NEW pinned "Common Tasks" category for quick access/demos.
+- NEW categories: Domains &amp; Domain Aliases, Shared Drives (dedicated), Mobile Devices, Custom Schemas, Contacts, Admin Roles &amp; Privileges, Data Transfers, Chrome Printers, Buildings/Features/Rooms, Customer/Settings. Expanded: Users, Groups, Gmail, Chromebooks, Calendars, Drive, Classroom, Licenses, Reports, Security, Diagnostics.
+- The command catalog + builder moved into gam\_catalog.py so the desktop app and the browser/Cloud Shell version (gam\_web.py) share one source; the web version inherits all 226 guided tasks automatically.
+- Add/Remove license now accept a friendly license NAME (not just a SKU).
+- FIXES: multi-user OU move (used singular "user"); Chromebook powerwash/wipe targeted a serial with an id query; verified all command syntax against C:\\GAM7\\GamCommands.txt. Internal: headless catalog validator (tests/validate\_catalog.py) gates every task; unit tests for the builder, rawappend, and the domain selector.
+
+## 1.18 - 08-07-2026
+
+**NEW: Licenses &gt; "List users with a specific license" - lists everyone who has a given license (gam print licenses skus &lt;SKU&gt;). Enter a friendly license NAME (e.g. "Education Plus") or a SKU id; optional Google Sheet output. Uses a new {license:field} template token that translates a name to its SKU. Requested by Gabe.**
+
+
+## 1.17 - 08-07-2026
+
+**NEW: Licenses &gt; "Bulk add/remove licenses" from a CSV file or a Google Sheet. Reads 'Email' and 'License' columns (case-insensitive); the License cell can be a friendly NAME (e.g. "Google Workspace for Education Plus", or just "Education Plus") OR a SKU id (e.g. 1010310008) OR a GAM alias - names are translated to SKUs from Google's official Products &amp; SKUs list. Lists the changes, asks you to type ADD or REMOVE, then applies them via 'gam csv' (gam runs them in parallel). The CSV field has a Browse button; the Sheet version reads the tab by exporting it to CSV first. New field options: filepicker (Browse button) and the license name-&gt;sku map. Requested by Gabe.**
+
+
+## 1.16 - 08-07-2026
+
+**IMPROVED: "Add member to Shared Drive" now accepts EITHER the Shared Drive's name OR its ID in one field - it auto- detects which (IDs start with "0A" and have no spaces) and uses the matching gam keyword (shareddriveid for an id, shareddrive for a name). Requested by Gabe. Powered by a new {shareddrive:field} template token that expands to the right keyword + value.**
+
+
+## 1.15 - 08-07-2026
+
+**FIX: "Add member to Shared Drive" used the NAME keyword (shareddrive) with an ID field, so entering the Shared Drive ID failed "Does not exist" (GAM looked for a drive NAMED that id); entering the name worked. Now uses the ID keyword (shareddriveid) so the ID works. Reported by Gabe. IMPROVED: Drive-sharing role dropdowns now show Google's own names - Shared Drive: Viewer / Commenter / Contributor / Content Manager / Manager; file share: Viewer / Commenter / Editor - and map to the gam values (reader, commenter, writer, contentmanager, organizer) behind the scenes via a new optional field "valuemap" (friendly name -&gt; gam value).**
+
+
+## 1.14 - 08-07-2026
+
+**DEPLOY FIX: the build no longer ships the 83 Tcl encoding files (\_internal\\\_tcl\_data\\encoding\\\*.enc). Endpoint security (e.g. CrowdStrike) blocks the .enc extension - it looks like ransomware output - so copying the app to other machines failed with "permission denied" for EVERY account (an EDR sensor sits below the account layer, so admin rights cannot override it). Tcl 9 also keeps these encodings inside tcl90.dll and falls back to them at runtime, so extract\_tcl.py now removes the loose .enc files. Verified: 0 .enc files shipped, app launches/runs normally.**
+
+
+## 1.13 - 08-07-2026
+
+**FIX: the "Send to Google Sheet?" dropdown on the five export tasks (users, groups, Chromebooks, Shared Drives, courses) produced a doubled "todrive todrive" - the template held both the literal flag and the field value (which is also "todrive"). Templates now use \[{todrive}\] so the flag appears once. Reported by Gabe on Classroom "List courses". (Other \[flag {value}\] tasks were fine - only the todrive dropdown's value equals its flag word.)**
+
+
+## 1.12 - 08-07-2026
+
+**NEW: Classroom &gt; "Archive ALL active Classrooms (end of year)" workflow - dynamically finds EVERY active Google Classroom (no hardcoded course-id list to maintain), shows the count and a sample, requires typing ARCHIVE, then archives them all via 'gam csv' (gam parallelizes). The full list is saved to Logs as a record. Also generalized the typed-confirmation dialog to accept any keyword (DELETE / ARCHIVE). Replaces the static end-of-year batch of \~490 hardcoded course ids.**
+
+
+## 1.11 - 08-07-2026
+
+**FIX (important): Drive transfers now handle SUSPENDED and ARCHIVED old accounts. GAM cannot transfer Drive files out of a disabled account, so both "Transfer My Drive to another user" and the "Move ... into a NEW Shared Drive" workflow now detect the old account's state, temporarily enable it (unsuspend/unarchive), do the transfer/move, then RESTORE the exact original state - active stays active, suspended is re-suspended, archived is re-archived. Also fixes a latent bug where the Shared Drive workflow always re-suspended (would wrongly suspend an account that started active). Restore runs even if you hit Stop, so an account is never left enabled. (Mirrors the enable-transfer-disable logic from the original offboarding batch script.)**
+
+
+## 1.10 - 08-07-2026
+
+**NEW: Drive &gt; "Move a user's Drive INTO a NEW Shared Drive" workflow - ported from the Move-UserDrive-to-SharedDrive batch: unsuspend old user, create a Shared Drive, move their My Drive into it, make the new user a manager, remove the temporary admin/old-user access, re-suspend. Reads the new Shared Drive id from the create output. IMPROVED: "Transfer My Drive to another user" now documents that GAM already lands the files in a subfolder named "&lt;old user&gt; old files" (not the root) and adds an optional folder-name field (targetuserfoldername; tags #user# / #username#). Clarifies the benign "Permission ID ... Does not exist" (rc 56) that can appear during a transfer - it is a stale-permission cleanup notice, not a transfer failure.**
+
+
+## 1.9 - 08-06-2026
+
+**FIX (startup crash): app failed to launch with "FileNotFoundError: Tcl data directory \_tcl\_data not found" (reported by Gabe, seen repeatedly). Root cause: Python 3.14 ships Tcl/Tk 9, which stores its script library INSIDE the DLL as a zip filesystem (//zipfs:/...); PyInstaller 6.21 bundles the Tcl/Tk DLLs but NOT that library, so \_tcl\_data was absent and tkinter could not initialize - every launch crashed. (Earlier "intermittent" successes were the windowed crash DIALOG keeping the process alive, fooling the alive-check.) Fix: (1) switched from one-file to ONE-FOLDER packaging (also removes the fragile extract-to-%TEMP% behavior), and (2) added extract\_tcl.py to pull the Tcl/Tk libraries out of the zipfs and bundle them via --add-data as \_tcl\_data/\_tk\_data. Verified: 7/7 clean launches. Build-EXE.bat updated to v2.0 (runs the extract step). New launch path: C:\\GAM7\\GAMGUI\\GAMGUI.exe (or the "Launch GAMGUI" shortcut).**
+
+
+## 1.8 - 08-06-2026
+
+**HARDEN: \_poll\_output (the UI output loop) could die and/or deadlock. If the DELETE-confirmation dialog ever threw, its event was never set (worker thread hung forever, app looked frozen) AND the exception escaped the poll method, skipping the reschedule and killing all further output + printing a traceback. Now: the confirm branch always releases its event (finally), any poll-loop error is caught/logged, and the 100ms reschedule always runs (finally). Investigated after Gabe reported a Python error on screen; no traceback was found in the app logs (most likely an open instance being force-killed during a rebuild), but this closes the real latent crash/freeze path that v1.7 first made reachable.**
+
+
+## 1.7 - 07-23-2026
+
+**FIX: "Full incident-response workflow" aborted mid-run with "\[workflow stopped: discovery failed or canceled\]" even though nothing was canceled. Cause: a domain-wide "all users print messages" returns a NONZERO exit code whenever ANY mailbox fails the query, and on a large domain some always do (suspended/unlicensed/unprovisioned mailboxes). The Phase 1 check treated any nonzero exit as fatal. Reproduced: a 2-user search with one failing user returned rc 50 yet still wrote the results CSV. Fix: Phase 1 now aborts only on a real user cancel or a missing results file; a nonzero exit with results present is reported as a normal "some mailboxes skipped" note and the workflow continues. Found by Gabe in live use.**
+
+
+## 1.6 - 07-23-2026
+
+**DIAGNOSED (not a GAMGUI bug): an "&amp;" subject returning 0 matches is GMAIL search behavior, not truncation - a read-only probe showed gam receives the full query with the &amp; intact. FIX: the incident workflow now groups subject words as subject:(...) instead of quoting the whole phrase, which Gmail matches far more reliably and tolerates punctuation like &amp;. (Discovery stays broad on purpose; deletion is still by exact Message-ID.) NEW (Security): "Mailbox takeover audit (one user)" - one-click read-only sweep of Gmail filters, forwarding addresses, send-as, and delegates (the footholds an attacker leaves after phishing an account). Plus "Show mailbox rules (Gmail filters)". Note: Gmail's API has no filter creation timestamp, so "freshly created" cannot be isolated - the audit lists all current rules to spot what does not belong. All four show-commands verified against real gam (rc=0). NEW: HOW-TO-GUIDE.txt - full plain-English guide for non-technical coworkers who have never used GAM or a CLI.**
+
+
+## 1.5 - 07-23-2026
+
+**NEW: the incident-response workflow is now BUILT IN (requested by Gabe - previous version launched a batch script that only exists on his machine). Four phases: domain-wide discovery to an evidence CSV, typed-DELETE confirmation showing hit counts, deletion by exact Message-ID (query fallback), and Gmail/Drive audit report pulls. Evidence lands in Logs\\Incident\_&lt;stamp&gt;\\ with a Summary.txt. Stop cancels between phases and kills the current step. CSV column names verified against real gam output (Message-ID). The external script launcher task was removed. Not ported from the batch original: attachment hash/Drive-presence correlation (see README Known Limitations).**
+
+
+## 1.4 - 07-23-2026
+
+**FIX: an "&amp;" (or other shell-special character) in a subject/query silently cut the command in half - cmd.exe does not understand the \\" escapes, saw the quote as closed, and treated &amp; as a command separator. Found by Gabe: delete ran with a truncated query AND without its doit/max arguments. Commands now run WITHOUT a shell: the form builds a real argument list passed straight to gam, so &amp; \| &gt; &lt; ^ and quotes in values are plain text. Edited previews / Custom commands are parsed with Windows-rule splitting (win\_split). Side effect: shell pipes and &gt; redirection are no longer available in Custom mode - use GAM's own redirect/todrive (noted in the UI and README). IMPROVED: every query/ID/OU prompt now shows an inline example (e.g. Gmail query, OU paths, SKU, Course ID) for operators who do not know GAM syntax.**
+
+
+## 1.3 - 07-23-2026
+
+**FIX: message trash/delete tasks put "doit" before "max\_to\_trash/max\_to\_delete"; GAM requires doit at the end and errored asking for it. All four affected templates corrected (order now matches the proven EmailCleanup batch script). Found by Gabe in live testing of a single-user delete.**
+
+
+## 1.2 - 07-23-2026
+
+**NEW: "Email Cleanup" category (requested by Gabe): domain-wide message search preview, domain-wide trash/ delete with max-per-mailbox seatbelt, single-mailbox delete, and a launcher for the incident-response workflow (GAM7-Workspace-Email-Cleanup.bat) which opens in its own console because it is interactive. FIX: command builder stripped embedded double quotes, breaking Gmail queries like subject:"Gift Card". Inner quotes are now escaped as \\" per GAM convention. Now 75 gam tasks + 1 external workflow in 14 categories.**
+
+
+## 1.1 - 07-23-2026
+
+**FIX: Stop button did not actually stop the running gam command. shell=True wraps gam in cmd.exe and proc.kill() only killed the wrapper, orphaning gam.exe. Stop now kills the full process tree (taskkill /T /F on Windows, process-group SIGKILL on macOS/Linux) and reports honestly if the stop fails. Reported by Gabe; repro and fix verified with a synthetic child-process test. (A Ctrl+C-style graceful interrupt is not possible from a windowed app - console control events need a console.)**
+
+
+## 1.0 - 07-23-2026
+
+**Initial release. 71 tasks / 13 categories + custom mode. Threaded runner, session logs, destructive confirmations, gam auto-detect, PyInstaller build script.**
