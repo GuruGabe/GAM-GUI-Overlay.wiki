@@ -1,5 +1,13 @@
 What changed in each version of GAMGUI, newest first. In the program: **Help > What's new**.
 
+## 3.18 - 12-23-2026
+
+**FOUR NEW LICENSES (GAM 7.57.02 AND 7.57.03).**
+
+- The license boxes and the License column of a CSV file accept the four products GAM added: Gemini Team Standard, Gemini Team Premium, Google Chat Interoperability and AppSheet User Pass - by name, by GAM's short name (gts, gtp, chatinterop, appsheetuserpass) or by SKU number. They are sent in a form that older GAM versions accept too.
+- Checked against GAM 7.57.03: every GAMGUI command still parses (tests/parse\_check\_gam.py).
+- Test: tests/test\_v318\_licenses.py.
+
 ## 3.17 - 12-21-2026
 
 **HELP &gt; MANUAL.**

@@ -1,1 +1,1 @@
-GAMGUI 3.17 - [Home](Home) - [Download the PDF](https://github.com/GuruGabe/GAM-GUI-Overlay/wiki/GAMGUI-Manual.pdf) - [Releases](https://github.com/GuruGabe/GAM-GUI-Overlay/releases/latest) - [Report a problem](https://github.com/GuruGabe/GAM-GUI-Overlay/issues)
+GAMGUI 3.18 - [Home](Home) - [Download the PDF](https://github.com/GuruGabe/GAM-GUI-Overlay/wiki/GAMGUI-Manual.pdf) - [Releases](https://github.com/GuruGabe/GAM-GUI-Overlay/releases/latest) - [Report a problem](https://github.com/GuruGabe/GAM-GUI-Overlay/issues)

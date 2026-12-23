@@ -41,6 +41,8 @@ Double-click the one you want. You can also type the path yourself. It always st
 - **Several values:** separate them with commas unless the label says otherwise.
 - **File or folder ID:** the long code in the web address of a Drive file, between `/d/` and the
   next slash. For a folder it is the last part of the address.
+- **License:** the license's name (`Google Workspace for Education Plus`), GAM's short name for it
+  (`gwep`) or its SKU number (`1010310008`). A License column in a CSV file takes the same.
 - **Search or query:** Google's own search language, for example `in:trash from:boss@example.com`
   in Gmail or `name contains 'Budget'` in Drive. The label shows an example. **GAM docs** opens the
   page that explains it.

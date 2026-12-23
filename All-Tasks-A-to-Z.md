@@ -1,4 +1,4 @@
-Every task in GAMGUI 3.17, in alphabetical order, with the section it is in. In the program, type part of the name in the **Search** box instead.
+Every task in GAMGUI 3.18, in alphabetical order, with the section it is in. In the program, type part of the name in the **Search** box instead.
 
 
 ## 0-9
